@@ -19,9 +19,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Whalebone.Core;
 using Whalebone.Systems.Save;
+using Whalebone.Systems.Navigation;
 
 namespace Whalebone.Gameplay.UI
 {
@@ -67,6 +70,17 @@ namespace Whalebone.Gameplay.UI
         // ---- 控件缓存 ----
         private InputField _captainInput;
         private Button _continueBtn;
+        private Button _newButton;
+        private GameObject _overwrite;
+        private Text _overwriteText;
+        private Button _keepButton;
+        private SavePreview _preview;
+        private bool _submitting;
+        private bool _windowFocused = true;
+        private bool _suspended;
+        private int _resumeAfter;
+        private int _lastClickFrame = -100;
+        private GameObject _returnFocus;
         private Text _continueHintText;
         private Text _newGameErrorText;
         private Dropdown _langDropdown;
@@ -85,12 +99,15 @@ namespace Whalebone.Gameplay.UI
             BuildCanvas();
             BuildMainMenu();
             BuildNewGamePanel();
+            BuildOverwrite();
+            BuildMigration();
             BuildSettingsPanel();
             BuildAboutPanel();
 
             SettingsStore.ApplyAll();   // 启动应用持久化设置
             RefreshAllTexts();          // 初始语言应用
-            RefreshContinueState();     // 继续按钮初始状态
+            RefreshContinueState();
+            SelectDefault();
             Debug.Log("[MainMenu] UI 初始化完成：主菜单已显示");
         }
 
@@ -106,6 +123,7 @@ namespace Whalebone.Gameplay.UI
             var cameraGo = new GameObject("MainMenuCamera");
             cameraGo.transform.SetParent(transform, false);
             var camera = cameraGo.AddComponent<Camera>();
+            if (!FindFirstObjectByType<AudioListener>()) cameraGo.AddComponent<AudioListener>();
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.025f, 0.055f, 0.09f, 1f);
             camera.cullingMask = 0;
@@ -125,7 +143,7 @@ namespace Whalebone.Gameplay.UI
             var scaler = _rootCanvas.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.matchWidthOrHeight = 1f;
             _rootCanvas.AddComponent<GraphicRaycaster>();
 
             // 不再 DestroyImmediate 旧 EventSystem：Play Mode 下销毁旧对象可能让
@@ -206,29 +224,41 @@ namespace Whalebone.Gameplay.UI
         {
             _mainMenuPanel = CreateFullRect(_rootCanvas, "MainMenu").gameObject;
 
-            CreateLocalizedText(_mainMenuPanel, "Title", "title", 96, new Vector2(0, 300));
+            var title = CreateLocalizedText(_mainMenuPanel, "Title", "title", 82, new Vector2(0, 280));
+            title.color = MenuTheme.Ivory;
+            title.rectTransform.sizeDelta = new Vector2(1000, 164);
+            var sea = CreateText(_mainMenuPanel, "Era", "C A R I B B E A N    /    1 6 7 5", 23, new Vector2(0, 184));
+            sea.color = MenuTheme.Brass;
+            var rose = new GameObject("Compass", typeof(RectTransform), typeof(CompassRose));
+            rose.transform.SetParent(_mainMenuPanel.transform, false);
+            rose.GetComponent<CompassRose>().raycastTarget = false;
+            ((RectTransform)rose.transform).anchoredPosition = new Vector2(0, 410);
+            ((RectTransform)rose.transform).sizeDelta = new Vector2(108, 108);
 
             CreateMenuButton(_mainMenuPanel, "BtnNewGame", "menu_new_game", new Vector2(0, 80), () => OpenPanel(_newGamePanel));
             CreateMenuButton(_mainMenuPanel, "BtnContinue", "menu_continue", new Vector2(0, 0), () => TryContinue());
             CreateMenuButton(_mainMenuPanel, "BtnSettings", "menu_settings", new Vector2(0, -80), () => OpenPanel(_settingsPanel));
             CreateMenuButton(_mainMenuPanel, "BtnAbout", "menu_about", new Vector2(0, -160), () => OpenPanel(_aboutPanel));
 
-            _continueHintText = CreateText(_mainMenuPanel, "ContinueHint", "", 26, new Vector2(0, -230));
-            _continueHintText.color = new Color(1f, 0.6f, 0.3f);
+            _continueHintText = CreateText(_mainMenuPanel, "ContinueHint", "", 26, new Vector2(0, -316));
+            _continueHintText.color = MenuTheme.Brass;
+            _continueHintText.rectTransform.sizeDelta = new Vector2(1110, 200);
+            _continueHintText.supportRichText = false;
         }
 
         private void CreateMenuButton(GameObject parent, string name, string textKey, Vector2 pos, UnityEngine.Events.UnityAction onClick)
         {
-            var rt = CreateAnchoredRect(parent, name, new Vector2(320, 64), pos);
+            var rt = CreateAnchoredRect(parent, name, new Vector2(448, 68), pos);
 
             var img = rt.gameObject.AddComponent<Image>();
             img.sprite = UiSprites.White;
-            img.color = new Color(0.15f, 0.28f, 0.4f, 0.92f);
 
             var btn = rt.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
+            MenuTheme.Apply(btn);
             btn.onClick.AddListener(onClick);
 
+            if (name == "BtnNewGame") _newButton = btn;
             if (name == "BtnContinue") _continueBtn = btn;
 
             // 按钮文字（本地化注册）
@@ -255,7 +285,7 @@ namespace Whalebone.Gameplay.UI
             var inputGo = new GameObject("CaptainInput", typeof(RectTransform), typeof(Image), typeof(InputField));
             inputGo.transform.SetParent(_newGamePanel.transform, false);
             var inputRt = (RectTransform)inputGo.transform;
-            inputRt.anchoredPosition = new Vector2(80, 70);
+            inputRt.anchoredPosition = new Vector2(96, 70);
             inputRt.sizeDelta = new Vector2(460, 48);
             inputGo.GetComponent<Image>().sprite = UiSprites.White;
             inputGo.GetComponent<Image>().color = new Color(0.12f, 0.18f, 0.24f, 0.95f);
@@ -273,6 +303,8 @@ namespace Whalebone.Gameplay.UI
             inputText.color = Color.white;
             inputText.alignment = TextAnchor.MiddleLeft;
             inputText.raycastTarget = false;
+            inputText.supportRichText = false;
+            _captainInput.characterLimit = 32;
             _captainInput.textComponent = inputText;
 
             var placeholder = new GameObject("Placeholder", typeof(RectTransform));
@@ -280,53 +312,180 @@ namespace Whalebone.Gameplay.UI
             var phRt = (RectTransform)placeholder.transform;
             phRt.anchorMin = Vector2.zero; phRt.anchorMax = Vector2.one;
             var phText = placeholder.AddComponent<Text>();
+            phRt.offsetMin = phRt.offsetMax = Vector2.zero;
             phText.font = Fonts.Default;
             phText.fontSize = 26;
+            phText.alignment = TextAnchor.MiddleLeft;
             phText.color = new Color(0.7f, 0.7f, 0.7f, 0.8f);
             phText.raycastTarget = false;
             _captainInput.placeholder = phText;
             _captainInput.textComponent.text = "";
             _localized.Add(new LocalizedText { Text = phText, Key = "newgame_placeholder_name" });
 
-            _newGameErrorText = CreateText(_newGamePanel, "ErrorText", "", 28, new Vector2(0, 40));
-            _newGameErrorText.color = Color.red;
+            _newGameErrorText = CreateText(_newGamePanel, "ErrorText", "", 26, new Vector2(0, -30));
+            _newGameErrorText.rectTransform.sizeDelta = new Vector2(1120, 132);
+            _newGameErrorText.fontSize = 24;
+            _newGameErrorText.supportRichText = false;
+            _newGameErrorText.color = MenuTheme.Brass;
+            CreateLocalizedButton(_newGamePanel, "BtnConfirm", "newgame_confirm", new Vector2(-164, -142), PrepareNew);
+            CreateLocalizedButton(_newGamePanel, "BtnCancel", "newgame_cancel", new Vector2(164, -142), () => ClosePanel(_newGamePanel));
+        }
 
-            CreateLocalizedButton(_newGamePanel, "BtnConfirm", "newgame_confirm", new Vector2(-100, -110), () =>
+        private GameObject _migration;
+        private Text _migrationSummary;
+        private Text _migrationError;
+        private Button _migrationCancel;
+        private Button _migrationConfirm;
+
+        private void BuildMigration()
+        {
+            _migration = CreatePanel("MigrationPanel");
+            CreateLocalizedText(_migration, "Title", "migration_title", 44, new Vector2(0, 225));
+            _migrationSummary = CreateText(_migration, "MigrationSummary", "", 28, new Vector2(0, 69));
+            _migrationSummary.rectTransform.sizeDelta = new Vector2(1120, 202);
+            _migrationSummary.supportRichText = false;
+            _migrationError = CreateText(_migration, "MigrationError", "", 23, new Vector2(0, -95));
+            _migrationError.rectTransform.sizeDelta = new Vector2(1120, 108);
+            _migrationError.color = MenuTheme.Brass;
+            _migrationError.supportRichText = false;
+            _migrationCancel = CreateLocalizedButton(_migration, "MigrationCancel", "migration_cancel",
+                new Vector2(-192, -218), CancelMigration);
+            _migrationConfirm = CreateLocalizedButton(_migration, "MigrationConfirm", "migration_confirm",
+                new Vector2(192, -218), ConfirmMigration);
+            _migrationConfirm.GetComponent<RectTransform>().sizeDelta = new Vector2(336, 64);
+            _migrationCancel.GetComponent<RectTransform>().sizeDelta = new Vector2(336, 64);
+        }
+
+        private void OfferMigration(SavePreview preview)
+        {
+            _preview = preview;
+            _lastClickFrame = Time.frameCount;
+            _migrationConfirm.interactable = true;
+            _migrationSummary.text = string.Format(Localization.Get("migration_summary"),
+                preview.Captain, preview.Version);
+            _migrationError.text = "";
+            OpenPanel(_migration);
+            EventSystem.current.SetSelectedGameObject(_migrationCancel.gameObject);
+        }
+
+        private void CancelMigration()
+        {
+            if (_submitting || _suspended || !_migration.activeSelf) return;
+            HidePanel(_migration);
+            _returnFocus = _continueBtn.gameObject;
+            ClosePanel(_migration);
+        }
+
+        private void MigrationFailure(string key, bool changed = false)
+        {
+            _submitting = false;
+            _migrationConfirm.interactable = !changed;
+            _migrationError.text = Localization.Get(key);
+            EventSystem.current.SetSelectedGameObject(_migrationCancel.gameObject);
+        }
+
+        private void ConfirmMigration()
+        {
+            if (_suspended || _submitting || !_migration.activeSelf || !_migrationConfirm.interactable ||
+                Time.frameCount == _lastClickFrame || GameManager.Instance.IsLoading) return;
+            _lastClickFrame = Time.frameCount;
+            if (!GameManager.Instance.CanEnterHarbor)
             {
-                // 诊断日志（2026-08-09 统筹）：确认回调触发即打印，用于定位"点了没反应"
-                Debug.Log("[MainMenu] 确认按钮被点击");
-                string name = _captainInput.text.Trim();
-                if (name.Length == 0)
-                {
-                    // 输入框为空 → 自动填默认值"新船长"（不阻塞流程；2026-08-08 统筹）
-                    name = "新船长";
-                    _captainInput.text = name;
-                }
-                _newGameErrorText.text = "";
+                MigrationFailure("load_failed");
+                return;
+            }
+            _submitting = true;
+            var result = SaveSystem.UpgradeAndLoad(_preview);
+            if (!result.Succeeded)
+            {
+                bool changed = result.Status == SaveMigrationStatus.Changed ||
+                    result.Status == SaveMigrationStatus.Blocked;
+                MigrationFailure(changed ? "save_changed" : result.Status == SaveMigrationStatus.BackupFailed
+                    ? "migration_backup_failed" : "migration_failed", changed);
+                return;
+            }
+            HidePanel(_migration);
+            ShowPanel(_mainMenuPanel);
+            RefreshContinueState();
+            EnterHarbor();
+        }
 
-                // P0 契约：只调用 SaveSystem 公开接口
-                try
-                {
-                    SaveSystem.NewGame(new NewGameParams
-                    {
-                        CaptainName = name,
-                        ShipTypeId = "small_fishing"   // M0 固定小渔船
-                    });
-                    Debug.Log("[MainMenu] NewGame 已发起：" + name);
 
-                    // 关闭 NewGame 面板（修复 P1A 漏调用 ClosePanel 导致面板不退出的 bug；2026-08-08 统筹）
-                    ClosePanel(_newGamePanel);
-                    // P1C 场景未实现时 LoadInitialHarbor 只打日志不崩溃（GameManager 已容错）
-                    GameManager.Instance.LoadInitialHarbor();
-                }
-                catch (System.Exception ex)
-                {
-                    _newGameErrorText.text = "创建失败：" + ex.Message;
-                    Debug.LogError("[MainMenu] NewGame 异常：" + ex);
-                }
-            });
+        private void BuildOverwrite()
+        {
+            _overwrite = CreatePanel("OverwritePanel");
+            CreateLocalizedText(_overwrite, "Title", "overwrite_title", 48, new Vector2(0, 185));
+            _overwriteText = CreateText(_overwrite, "Summary", "", 28, new Vector2(0, 25));
+            _overwriteText.supportRichText = false;
+            _overwriteText.rectTransform.sizeDelta = new Vector2(1100, 210);
+            _keepButton = CreateLocalizedButton(_overwrite, "Keep", "keep_save", new Vector2(-164, -142), CancelOverwrite);
+            CreateLocalizedButton(_overwrite, "Replace", "overwrite", new Vector2(164, -142), () => SubmitNew(_preview.Revision));
+        }
 
-            CreateLocalizedButton(_newGamePanel, "BtnCancel", "newgame_cancel", new Vector2(100, -110), () => ClosePanel(_newGamePanel));
+        private void PrepareNew()
+        {
+            if (_suspended || _submitting || !_newGamePanel.activeSelf || GameManager.Instance.IsLoading) return;
+            _preview = SaveSystem.Preview();
+            if (_preview.Status == SaveStatus.Ready)
+            {
+                _lastClickFrame = Time.frameCount;
+                var site = IslandChart.Find(_preview.Location);
+                string location = site == null ? Localization.Get("sea") : HarborChart.SiteName(site);
+                _overwriteText.text = string.Format(Localization.Get("overwrite_body"),
+                    _preview.Captain, location, _preview.PlaySeconds / 60);
+                if (_preview.RequiresUpgrade) _overwriteText.text += "\n" + Localization.Get("migration_replace");
+                HidePanel(_newGamePanel);
+                ShowPanel(_overwrite);
+                EventSystem.current.SetSelectedGameObject(_keepButton.gameObject);
+            }
+            else if (_preview.Status == SaveStatus.Missing || _preview.Status == SaveStatus.Empty)
+                SubmitNew(null);
+            else
+                _newGameErrorText.text = RecoveryHint("save_" + _preview.Status);
+        }
+
+        private void CancelOverwrite()
+        {
+            if (_submitting) return;
+            HidePanel(_overwrite);
+            ShowPanel(_newGamePanel);
+            EventSystem.current.SetSelectedGameObject(_captainInput.gameObject);
+        }
+
+        private void SubmitNew(string revision)
+        {
+            if (_suspended || _submitting || GameManager.Instance.IsLoading || Time.frameCount == _lastClickFrame) return;
+            if (revision == null ? !_newGamePanel.activeSelf : !_overwrite.activeSelf) return;
+            if (!GameManager.Instance.CanEnterHarbor)
+            {
+                CancelOverwrite();
+                _newGameErrorText.text = Localization.Get("load_failed");
+                return;
+            }
+            _lastClickFrame = Time.frameCount;
+            _submitting = true;
+            var name = _captainInput.text.Trim();
+            if (name.Length == 0) name = Localization.Get("default_captain");
+            try
+            {
+                SaveSystem.NewGame(new NewGameParams
+                {
+                    CaptainName = name, ShipTypeId = "small_fishing", ConfirmedRevision = revision,
+                    ConfirmedLegacy = revision != null && _preview.RequiresUpgrade ? _preview : null
+                });
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning("[MainMenu] " + ex.GetType().Name);
+                _submitting = false;
+                CancelOverwrite();
+                _newGameErrorText.text = RecoveryHint(SaveSystem.Preview().Revision == revision ?
+                    "save_failed" : "save_changed");
+                return;
+            }
+            HidePanel(_overwrite);
+            ClosePanel(_newGamePanel);
+            EnterHarbor();
         }
 
         // ============================================================
@@ -345,21 +504,22 @@ namespace Whalebone.Gameplay.UI
             // 画质
             CreateLocalizedText(_settingsPanel, "QualityLabel", "settings_quality", 26, new Vector2(-330, -100));
             var qualityDropdown = CreateDropdown(_settingsPanel, new Vector2(0, -100), new[] { "quality_low", "quality_medium", "quality_high" });
-            qualityDropdown.Dropdown.value = SettingsStore.QualityLevel;
+            qualityDropdown.Dropdown.SetValueWithoutNotify(SettingsStore.QualityLevel);
             qualityDropdown.Dropdown.onValueChanged.AddListener(v =>
             {
                 SettingsStore.QualityLevel = v;
-                QualitySettings.SetQualityLevel(v, true);
+                SettingsStore.ApplyAll();
             });
 
             // 语言
             CreateLocalizedText(_settingsPanel, "LangLabel", "settings_language", 26, new Vector2(-330, -170));
             _langDropdown = CreateDropdown(_settingsPanel, new Vector2(0, -170), new[] { "lang_zh", "lang_en" }).Dropdown;
-            _langDropdown.value = SettingsStore.Lang == "en" ? 1 : 0;
+            _langDropdown.SetValueWithoutNotify(SettingsStore.Lang == "en" ? 1 : 0);
             _langDropdown.onValueChanged.AddListener(v =>
             {
                 SettingsStore.Lang = v == 1 ? "en" : "zh";
-                RefreshAllTexts();   // 即时生效
+                RefreshAllTexts();
+                RefreshContinueState();
             });
 
             // 键位说明（只读）
@@ -388,6 +548,7 @@ namespace Whalebone.Gameplay.UI
             bg.transform.SetParent(sliderGo.transform, false);
             var bgRt = (RectTransform)bg.transform;
             bgRt.anchorMin = new Vector2(0, 0.25f); bgRt.anchorMax = new Vector2(1, 0.75f);
+            bgRt.sizeDelta = Vector2.zero;
             bg.GetComponent<Image>().sprite = UiSprites.White;
             bg.GetComponent<Image>().color = new Color(0.12f, 0.18f, 0.24f, 0.8f);
 
@@ -405,19 +566,38 @@ namespace Whalebone.Gameplay.UI
 
         private LocalizedDropdown CreateDropdown(GameObject parent, Vector2 pos, string[] optionKeys)
         {
-            var go = new GameObject("Dropdown", typeof(RectTransform), typeof(Image), typeof(Dropdown));
+            var go = DefaultControls.CreateDropdown(new DefaultControls.Resources
+            {
+                standard = UiSprites.White, background = UiSprites.White, mask = UiSprites.White,
+                checkmark = UiSprites.White
+            });
             go.transform.SetParent(parent.transform, false);
             var rt = (RectTransform)go.transform;
             rt.anchoredPosition = pos;
-            rt.sizeDelta = new Vector2(300, 42);
+            rt.sizeDelta = new Vector2(350, 52);
             go.GetComponent<Image>().sprite = UiSprites.White;
             go.GetComponent<Image>().color = new Color(0.12f, 0.18f, 0.24f, 0.95f);
 
             var dropdown = go.GetComponent<Dropdown>();
 
-            var label = CreateText(go, "Label", "", 24, Vector2.zero);
-            label.alignment = TextAnchor.MiddleCenter;
-            dropdown.captionText = label;
+            dropdown.options.Clear();
+            foreach (string key in optionKeys) dropdown.options.Add(new Dropdown.OptionData(Localization.Get(key)));
+            foreach (var t in go.GetComponentsInChildren<Text>(true))
+            {
+                t.font = Fonts.Default;
+                t.fontSize = 24;
+                t.color = t == dropdown.captionText ? MenuTheme.Ivory : Color.black;
+            }
+            dropdown.template.sizeDelta = new Vector2(0, 156);
+            var content = dropdown.itemText.transform.parent.GetComponent<RectTransform>();
+            content.sizeDelta = new Vector2(0, 49);
+            ((RectTransform)content.parent).sizeDelta = new Vector2(0, 52);
+            var marker = go.transform.Find("Arrow").GetComponent<Image>();
+            marker.sprite = UiSprites.White;
+            marker.color = MenuTheme.Brass;
+            marker.rectTransform.sizeDelta = new Vector2(11, 11);
+            marker.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            dropdown.RefreshShownValue();
 
             var result = new LocalizedDropdown { Dropdown = dropdown, Keys = optionKeys };
             _localizedDropdowns.Add(result);
@@ -466,11 +646,16 @@ namespace Whalebone.Gameplay.UI
         {
             // 修复 P1A 单 SetActive(false) 在 Canvas 嵌套下失效导致双面板显示（2026-08-08 统筹）
             // 改用 CanvasGroup.alpha + blocksRaycasts 双保险（Unity 6 推荐方式，alpha 0 立即隐藏内容）
+            if (_suspended || _submitting || !_mainMenuPanel.activeSelf) return;
+            _returnFocus = EventSystem.current.currentSelectedGameObject;
+            _newGameErrorText.text = "";
             HidePanel(_mainMenuPanel);
             HidePanel(_newGamePanel);
             HidePanel(_settingsPanel);
             HidePanel(_aboutPanel);
             ShowPanel(panel);
+            EventSystem.current.SetSelectedGameObject(panel == _aboutPanel ?
+                panel.transform.Find("BtnClose").gameObject : panel.GetComponentInChildren<Selectable>().gameObject);
             // 强制 Canvas 立即重绘（避免下一帧才生效）
             Canvas.ForceUpdateCanvases();
         }
@@ -506,6 +691,12 @@ namespace Whalebone.Gameplay.UI
         {
             panel.SetActive(false);
             ShowPanel(_mainMenuPanel);
+            if (panel == _settingsPanel) PlayerPrefs.Save();
+            RefreshContinueState();
+            if (_returnFocus && _returnFocus.activeInHierarchy &&
+                _returnFocus.TryGetComponent<Selectable>(out var item) && item.IsInteractable())
+                EventSystem.current.SetSelectedGameObject(_returnFocus);
+            else SelectDefault();
             Canvas.ForceUpdateCanvases();
         }
 
@@ -515,12 +706,12 @@ namespace Whalebone.Gameplay.UI
             go.transform.SetParent(parent.transform, false);
             var rt = (RectTransform)go.transform;
             rt.anchoredPosition = pos;
-            rt.sizeDelta = new Vector2(800, size + 24);
+            rt.sizeDelta = new Vector2(900, size * 2);
             var text = go.GetComponent<Text>();
             text.font = Fonts.Default;
             text.fontSize = size;
             text.alignment = TextAnchor.MiddleCenter;
-            text.color = Color.white;
+            text.color = MenuTheme.Ivory;
             text.text = content;
             // 文本只负责显示，不能覆盖按钮/输入框的 GraphicRaycaster 命中区域。
             text.raycastTarget = false;
@@ -540,13 +731,13 @@ namespace Whalebone.Gameplay.UI
             go.transform.SetParent(parent.transform, false);
             var rt = (RectTransform)go.transform;
             rt.anchoredPosition = pos;
-            rt.sizeDelta = new Vector2(280, 58);
+            rt.sizeDelta = new Vector2(280, 64);
             var img = go.GetComponent<Image>();
             img.sprite = UiSprites.White;
-            img.color = new Color(0.2f, 0.36f, 0.52f, 0.95f);
 
             var btn = go.GetComponent<Button>();
             btn.targetGraphic = img;
+            MenuTheme.Apply(btn);
             btn.onClick.AddListener(onClick);
 
             var label = CreateText(go, "Label", "", 26, Vector2.zero);
@@ -562,31 +753,158 @@ namespace Whalebone.Gameplay.UI
         // ============================================================
         // 继续按钮逻辑（SaveSystem 调用，P0 契约）
         // ============================================================
-        private void TryContinue()
+        private void SelectDefault()
         {
-            if (!SaveSystem.HasSave())
+            EventSystem.current.SetSelectedGameObject((_continueBtn.interactable ? _continueBtn :
+                _newButton.interactable ? _newButton : _mainMenuPanel.transform.Find("BtnSettings").GetComponent<Button>()).gameObject);
+        }
+
+        // 失焦期间先阻断事件系统，再等待重新聚焦时残留的按键释放。
+        // 直接恢复上次选中的 Replace 会让 Alt+Tab 后的 Enter 意外覆盖原档。
+        private void OnApplicationFocus(bool focused)
+        {
+            _windowFocused = focused;
+            if (!_rootCanvas) return;
+            if (!focused)
             {
-                _continueHintText.text = Localization.Get("menu_no_save");
+                _suspended = true;
+                var group = GetOrAddCanvasGroup(_rootCanvas);
+                group.interactable = group.blocksRaycasts = false;
+                if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+            }
+            else if (_suspended) _resumeAfter = Time.frameCount + 1;
+        }
+
+        private void RestoreAfterFocus(Keyboard keys)
+        {
+            var mouse = Mouse.current;
+            var pad = Gamepad.current;
+            if ((keys != null && (keys.enterKey.isPressed || keys.numpadEnterKey.isPressed ||
+                    keys.spaceKey.isPressed || keys.escapeKey.isPressed || keys.tabKey.isPressed))
+                || (mouse != null && mouse.leftButton.isPressed)
+                || (pad != null && (pad.buttonSouth.isPressed || pad.buttonEast.isPressed)))
+            {
+                _resumeAfter = Time.frameCount + 1;
                 return;
             }
-            bool ok = SaveSystem.Load();
-            if (ok)
+            if (Time.frameCount <= _resumeAfter || !EventSystem.current) return;
+            _suspended = false;
+            var group = GetOrAddCanvasGroup(_rootCanvas);
+            group.interactable = group.blocksRaycasts = true;
+            if (_migration.activeSelf)
             {
-                Debug.Log("[MainMenu] 存档加载成功，进入游戏");
-                GameManager.Instance.LoadInitialHarbor();
+                if (!_preview.SameSource(SaveSystem.Preview())) MigrationFailure("save_changed", true);
+                else EventSystem.current.SetSelectedGameObject(_migrationCancel.gameObject);
             }
+            else if (_overwrite.activeSelf)
+            {
+                if (!_preview.SameSource(SaveSystem.Preview()))
+                {
+                    CancelOverwrite();
+                    _newGameErrorText.text = RecoveryHint("save_changed");
+                }
+                else EventSystem.current.SetSelectedGameObject(_keepButton.gameObject);
+            }
+            else if (_mainMenuPanel.activeSelf)
+            {
+                RefreshContinueState();
+                SelectDefault();
+            }
+            else if (_newGamePanel.activeSelf)
+                EventSystem.current.SetSelectedGameObject(_captainInput.gameObject);
             else
             {
-                _continueHintText.text = Localization.IsEnglish ? "Load failed" : "读取失败";
+                var panel = _settingsPanel.activeSelf ? _settingsPanel : _aboutPanel;
+                EventSystem.current.SetSelectedGameObject(panel.transform.Find("BtnClose").gameObject);
             }
         }
 
+        private void Update()
+        {
+            var keys = Keyboard.current;
+            if (_submitting || !_windowFocused || !Application.isFocused) return;
+            if (_suspended) { RestoreAfterFocus(keys); return; }
+            if (keys == null) return;
+            foreach (var item in _localizedDropdowns)
+                if (item.Dropdown.GetComponentInChildren<Toggle>() != null) return;
+            if (keys.escapeKey.wasPressedThisFrame && string.IsNullOrEmpty(Input.compositionString))
+            {
+                if (_migration.activeSelf) CancelMigration();
+                else if (_overwrite.activeSelf) CancelOverwrite();
+                else if (_newGamePanel.activeSelf) ClosePanel(_newGamePanel);
+                else if (_settingsPanel.activeSelf) ClosePanel(_settingsPanel);
+                else if (_aboutPanel.activeSelf) ClosePanel(_aboutPanel);
+            }
+            if (!keys.tabKey.wasPressedThisFrame) return;
+            var choices = new List<Selectable>();
+            foreach (var item in _rootCanvas.GetComponentsInChildren<Selectable>())
+                if (item.isActiveAndEnabled && item.IsInteractable()) choices.Add(item);
+            if (choices.Count == 0) return;
+            var current = EventSystem.current.currentSelectedGameObject;
+            int index = choices.FindIndex(c => c.gameObject == current);
+            int next = (index + choices.Count + (keys.shiftKey.isPressed ? -1 : 1)) % choices.Count;
+            EventSystem.current.SetSelectedGameObject(choices[next].gameObject);
+        }
+
+        private void TryContinue()
+        {
+            if (_suspended || _submitting || !_mainMenuPanel.activeSelf || GameManager.Instance.IsLoading) return;
+            var preview = SaveSystem.Preview();
+            if (preview.RequiresUpgrade)
+            {
+                OfferMigration(preview);
+                return;
+            }
+            _submitting = true;
+            if (GameManager.Instance.CanEnterHarbor && SaveSystem.LoadCurrent(preview)) EnterHarbor();
+            else
+            {
+                _submitting = false;
+                RefreshContinueState();
+                if (_continueBtn.interactable) _continueHintText.text = RecoveryHint("load_failed");
+                // 档案在菜单显示后变坏，原焦点可能已经不可点击。
+                SelectDefault();
+            }
+        }
+
+        private void EnterHarbor()
+        {
+            if (GameManager.Instance.LoadInitialHarbor())
+            {
+                _continueHintText.text = Localization.Get("loading");
+                var group = GetOrAddCanvasGroup(_mainMenuPanel);
+                group.interactable = group.blocksRaycasts = false;
+                return;
+            }
+            _submitting = false;
+            _continueHintText.text = Localization.Get("load_failed");
+            SelectDefault();
+        }
+
+        private static string RecoveryHint(string key) =>
+            Localization.Get(key) + "\n" + Localization.Get("save_folder") + "  " + Application.persistentDataPath;
+
         private void RefreshContinueState()
         {
-            bool has = SaveSystem.HasSave();
-            if (_continueBtn != null) _continueBtn.interactable = has;   // 无存档置灰
-            if (!has && _continueHintText != null)
-                _continueHintText.text = Localization.Get("menu_no_save");
+            var preview = SaveSystem.Preview();
+            var status = preview.Status;
+            _continueBtn.interactable = status == SaveStatus.Ready;
+            _newButton.interactable = _continueBtn.interactable ||
+                status == SaveStatus.Missing || status == SaveStatus.Empty;
+            string key = "save_" + status;
+            if (preview.RequiresUpgrade)
+                _continueHintText.text = string.Format(Localization.Get("migration_hint"), preview.Version);
+            else if (preview.WillAddProvisions)
+                _continueHintText.text = Localization.Get("stores_backup");
+            else if (status == SaveStatus.LegacyReadOnly && preview.ConflictingIslandId != null)
+                _continueHintText.text = Localization.Get("migration_NewShoreline") + "\n" +
+                    HarborChart.SiteName(IslandChart.Find(preview.ConflictingIslandId)) +
+                    $"   X {preview.ConflictingBoatX:F1}    Z {preview.ConflictingBoatZ:F1}";
+            else if (status == SaveStatus.LegacyReadOnly)
+                _continueHintText.text = preview.Captain + "   ·   v" + preview.Version + "\n" +
+                    RecoveryHint(key) + "\n" + Localization.Get("migration_" + preview.MigrationIssue);
+            else
+                _continueHintText.text = _newButton.interactable ? Localization.Get(key) : RecoveryHint(key);
         }
 
         // ============================================================
@@ -612,7 +930,7 @@ namespace Whalebone.Gameplay.UI
 
                 // 语言变化时重置语言下拉自身高亮（避免选中项残留英文）
                 if (_langDropdown != null)
-                    _langDropdown.value = SettingsStore.Lang == "en" ? 1 : 0;
+                    _langDropdown.SetValueWithoutNotify(SettingsStore.Lang == "en" ? 1 : 0);
             }
             finally
             {

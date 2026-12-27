@@ -1,0 +1,36 @@
+trade sugar_buy sugar units=10 tick=1 gross=132 includedTax=7 delta=-139 balance=361
+snapshot load tick=1 phase=Preparing closed=0 after=0 through=1 cash=-139 cost=0 uncosted=0 remaining=139 profit=0 payroll=False
+departure event tick=1196 x=15.3406 z=3.4500 speed=0.4687
+leg santa_margarita->reef_islet tick=41539 metres=672.821 x=254.8431 z=460.0027 heading=90.999 rows=28178 wind=13103 blocked=0 phase=AtSea
+snapshot islet tick=41539 phase=AtSea closed=0 after=0 through=1 cash=-139 cost=0 uncosted=0 remaining=139 profit=0 payroll=False
+cold start village tick=41539 at=reef_islet water=22 food=20
+leg reef_islet->cove_village tick=70464 metres=477.986 x=649.8415 z=340.0019 heading=90.693 rows=20776 wind=7605 blocked=0 phase=AtSea
+trade sugar_sell sugar units=10 tick=70464 gross=170 includedTax=5 delta=165 balance=526
+trade herbs_buy herbs units=6 tick=70464 gross=83 includedTax=3 delta=-86 balance=440
+snapshot village tick=70464 phase=AtSea closed=0 after=0 through=3 cash=-60 cost=139 uncosted=0 remaining=86 profit=26 payroll=False
+cold start return tick=70464 at=cove_village water=20 food=18
+leg cove_village->santa_margarita tick=128741 metres=869.454 x=-0.1581 z=3.4515 heading=90.530 rows=58270 wind=0 blocked=0 phase=Returned
+trade herbs_sell herbs units=6 tick=128741 gross=119 includedTax=6 delta=113 balance=553
+snapshot review tick=128741 phase=Returned closed=0 after=0 through=4 cash=53 cost=225 uncosted=0 remaining=0 profit=53 payroll=False
+cold start confirm tick=128741 at=santa_margarita water=16 food=16
+snapshot closed tick=128741 phase=Preparing closed=1 after=4 through=4 cash=0 cost=0 uncosted=0 remaining=0 profit=0 payroll=False
+cold start verify tick=128741 at=santa_margarita water=16 food=16
+snapshot verify tick=128741 phase=Preparing closed=1 after=4 through=4 cash=0 cost=0 uncosted=0 remaining=0 profit=0 payroll=False
+trade local_buy sugar units=10 tick=0 gross=132 includedTax=7 delta=-139 balance=361
+trade local_sell sugar units=10 tick=0 gross=110 includedTax=6 delta=104 balance=465
+case=pier purchase=139 sales=104 repair=0 taxes=13 cashChange=-35 soldBasis=139 unknown=0 carriedBasis=0 result=-35 recordedOnly=-35
+allocation order=local_sell source=local_buy sold=10 net=104 cost=139
+trade a sugar units=7 tick=0 gross=89 includedTax=5 delta=-94 balance=406
+trade b sugar units=4 tick=0 gross=58 includedTax=3 delta=-61 balance=345
+trade sell_a sugar units=2 tick=0 gross=25 includedTax=2 delta=23 balance=368
+trade mix sugar units=6 tick=0 gross=68 includedTax=4 delta=64 balance=432
+case=partial purchase=155 sales=87 repair=0 taxes=14 cashChange=-68 soldBasis=109 unknown=0 carriedBasis=46 result=-22 recordedOnly=-22
+allocation order=sell_a source=a sold=2 net=23 cost=26
+allocation order=mix source=a sold=5 net=53 cost=68
+allocation order=mix source=b sold=1 net=11 cost=15
+trade repair hull units=5 tick=0 gross=15 includedTax=1 delta=-16 balance=484
+trade known sugar units=5 tick=0 gross=62 includedTax=4 delta=-66 balance=418
+trade mixed sugar units=4 tick=0 gross=42 includedTax=3 delta=39 balance=457
+case=unknown purchase=66 sales=39 repair=16 taxes=8 cashChange=-43 soldBasis=13 unknown=29 carriedBasis=53 result=unknown recordedOnly=-19
+allocation order=mixed source=no-receipt sold=3 net=29 cost=unknown
+allocation order=mixed source=known sold=1 net=10 cost=13

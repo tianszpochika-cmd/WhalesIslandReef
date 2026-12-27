@@ -1,0 +1,68 @@
+Windows x64 / Mono / main harbor integration rerun, before serializing exponential fog.
+Views captured at 1280x720 without overlay, normal player camera. Input System replay.
+
+build
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Driver:   32.0.16.2147
+[VoyageBuild] Succeeded error=0 warning=0
+
+save
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Driver:   32.0.16.2147
+[LongSailing] GPU=NVIDIA GeForce RTX 4070 Ti
+[LongSailing] pier tick=13 x=0.000 z=3.450 heading=90.000 speed=0.000 sky=Clear
+[LongSailing] board tick=265 x=0.000 z=3.450 heading=90.000 speed=0.000 sky=Clear
+[LongSailing] beyond-pier tick=1413 x=16.483 z=4.436 heading=90.000 speed=1.061 sky=Clear
+[LongSailing] checkpoint tick=1416
+[LongSailing] DONE save
+
+continue
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Driver:   32.0.16.2147
+[LongSailing] GPU=NVIDIA GeForce RTX 4070 Ti
+[LongSailing] resumed tick=1431 x=16.866 z=4.453 heading=90.000 speed=1.064 sky=Clear
+[LongSailing] turn tick=1631 x=20.916 z=5.161 heading=30.591 speed=0.920 sky=Clear
+[LongSailing] reefed tick=1818 x=22.625 z=6.948 heading=26.508 speed=0.000 sky=Clear
+[LongSailing] east-anchor tick=3136 x=16.447 z=15.924 heading=325.458 speed=0.000 sky=Rain
+[LongSailing] west-anchor tick=5716 x=-16.319 z=16.034 heading=267.969 speed=0.000 sky=Clear
+[LongSailing] approach-anchor tick=7241 x=-16.386 z=3.537 heading=180.996 speed=0.000 sky=Clear
+[LongSailing] home-anchor tick=9043 x=0.032 z=3.464 heading=90.173 speed=0.000 sky=Clear
+[LongSailing] landed tick=9274 x=0.032 z=3.464 heading=90.173 speed=0.000 sky=Clear
+[LongSailing] DONE continue
+
+Telemetry cross-check
+samples 359 input 387 elapsed 185.22
+path 96.1241
+helm frames 339 max cross-track difference 0.00011 fore-aft range -1.1285 -1.11221
+pier 13 0.0000 3.4500 90.000 0.0000 0.0000 Clear shore -0.8600 -4.5000
+board 265 0.0000 3.4500 90.000 0.0000 0.0000 Clear deck -0.8580 3.2826
+depart 292 0.0004 3.4501 90.000 0.0041 0.2167 Clear helm -1.1159 3.4512
+beyond-pier 1413 16.4834 4.4364 90.000 1.0613 1.0000 Clear helm 15.3685 4.4416
+resumed 1431 16.8656 4.4528 90.000 1.0641 1.0000 Clear helm 15.7496 4.4569
+turn 1631 20.9155 5.1614 30.591 0.9197 1.0000 Clear helm 20.3497 4.1961
+reefed 1818 22.6252 6.9477 26.508 0.0000 0.0000 Clear helm 22.1277 5.9452
+east-anchor 3136 16.4468 15.9236 325.458 0.0000 0.0000 Rain helm 17.0805 14.9969
+west-anchor 5716 -16.3194 16.0337 267.969 0.0000 0.0000 Clear helm -15.2003 16.0750
+approach-anchor 7241 -16.3855 3.5373 180.996 0.0000 0.0000 Clear helm -16.3644 4.6576
+home-anchor 9043 0.0323 3.4639 90.173 0.0000 0.0000 Clear helm -1.0903 3.4665
+landed 9274 0.0323 3.4639 90.173 0.0000 0.0000 Clear shore -1.4001 -3.6249
+last unanchored {'tick': '9029', 'phase': 'home', 'x': '0.0298', 'z': '3.4639', 'height': '-0.0323', 'heading': '90.178', 'speed': '0.1288', 'roll': '-0.022', 'sail': '0.0000', 'rudder': '0.000', 'anchored': 'False', 'weather': 'Clear', 'windBearing': '53.000', 'windSpeed': '4.000', 'hour': '11.6116', 'playerX': '-1.0923', 'playerZ': '3.4675', 'mode': 'helm', 'keys': ''}
+
+SHA256 phase inputs
+9FDC573EA50E0E973C54C1ED6D766101258FB1CAC75B84471D6711EC3B830C68 Assets/Scenes/InitialHarbor.unity
+268BC6C85989EA7C88E9E08789EAEB33A89B0763E02382772253B488A30132AA Assets/Scripts/Gameplay/HarborVoyage.cs
+9ACA819E81D320DD48B68A60DFFC80B05FA84DDF18AE2B4CFC9C006F1A29836A Assets/Scripts/Gameplay/HarborAtmosphere.cs
+45D9960A994142424EE6A2916F06FC58F0A63792F02AF6C152650A515F614CA6 Assets/Scripts/Gameplay/HarborWalker.cs
+DAC5677588557D7DBC627B91C175C9D19B66BD7EF6651B54CF3AF09C6E269596 Assets/Scripts/Gameplay/CameraFollow.cs
+81F046211466E6A9E5D106C807F2A7430AD698CFBA095C4113D1FAE881260493 Assets/Scripts/Systems/Navigation/FishingBoat.cs
+CFC91BF369445337761AF6E59CF563D2249B6786C2523B8CAA38330E39676CDA Assets/Scripts/Systems/Navigation/WeatherClock.cs
+B5A510EEF4D8D92E0B3BFE7FD59A7534D030BE9AD83BFDF7B8CBF598BED542D7 Assets/Scripts/Systems/Navigation/SeaSampler.cs
+C3CC491EBD92722975B3FD9C5E556FCA76469D06EAA2A4861F60FDC0F9D324CC Assets/Scripts/Gameplay/UI/HarborCrewPanel.cs
+9C9C25FFBD7A045A9158D02C36739A5F34BFB8B9E15E6104A41933705A2AAC64 Assets/Art/Placeholder/Materials/HarborRain.shader
+B5EBCB5D737150C86C5B00755CB57DBF50A083B499F95CB1FF26B87AFFA4C1B4 Assets/Art/Placeholder/Materials/HarborSky.shader

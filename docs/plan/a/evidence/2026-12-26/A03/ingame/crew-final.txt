@@ -1,0 +1,95 @@
+2026-12-26   Windows x64 IL2CPP   Unity 6000.0.80f1   D3D11 1280x720   RTX 4070 Ti
+[VoyageBuild] Succeeded error=0 warning=0   gateway source header + local TTL
+Test-only Input System events. Chat input assigned to InputField.text. Only isolated fixture saves.
+
+crew-start
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS out of range
+[Voyage] PASS ready at helm
+[Voyage] PASS crew open
+[Voyage] PASS blank send disabled
+[Voyage] PASS focus blocks controls
+[Voyage] PASS pledge visible
+[Voyage] PASS duplicate pledge ignored
+[Voyage] PASS unauthorized steer
+[Voyage] PASS explicit handover
+[Voyage] PASS anchored steer rejected
+[Voyage] PASS already at anchor
+[Voyage] PASS typing did not raise sail
+[Voyage] PASS crew took helm and saved
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-start
+
+crew-faults
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Unauthorized
+[Voyage] PASS no state mutation Unauthorized
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Quota
+[Voyage] PASS no state mutation Quota
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Throttled
+[Voyage] PASS no state mutation Throttled
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Unreachable
+[Voyage] PASS no state mutation Unreachable
+[Voyage] PASS chat settled
+[Voyage] PASS rejected InvalidReply
+[Voyage] PASS no state mutation InvalidReply
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Template
+[Voyage] PASS no state mutation Template
+[Voyage] PASS waiting lock
+[Voyage] PASS pause during wait
+[Voyage] PASS late reply discarded
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS no cross-scene mutation
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-faults
+
+crew-expired
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS expired credential rejected before transport
+[Voyage] PASS expired session leaves memory unchanged
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-expired
+
+crew-pair
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS two crew in the active ship
+[Voyage] PASS first pledge
+[Voyage] PASS second actor
+[Voyage] PASS previous actor hidden
+[Voyage] PASS pending actor replaced without credit
+[Voyage] PASS chat settled
+[Voyage] PASS second affinity only
+[Voyage] PASS second pledge
+[Voyage] PASS off-duty member cannot steer
+[Voyage] PASS return isolated
+[Voyage] PASS late and rejected orders left helm unchanged
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-pair
+
+crew-offline
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS offline fallback
+[Voyage] PASS template is not a completed turn
+[Voyage] PASS offline delegated rudder
+[Voyage] PASS captain regained control
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-offline

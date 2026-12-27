@@ -1,0 +1,43 @@
+FileBelowAssets,Line,ReadOnlyCheck,SHA256
+Scripts/Systems/Save/SavedRefit.cs,34,public bool Current => Revision==GameState.Revision;,ff1763d30ffbc27b269ac537efc201cd2d5e7090ad2d460d9fc930a21ce59897
+Scripts/Systems/Save/SavedRefit.cs,129,pendingDelivery=null;,ff1763d30ffbc27b269ac537efc201cd2d5e7090ad2d460d9fc930a21ce59897
+Scripts/Systems/Save/SavedRefit.cs,163,"!ReferenceEquals(offer,pendingRefit)",ff1763d30ffbc27b269ac537efc201cd2d5e7090ad2d460d9fc930a21ce59897
+Scripts/Systems/Save/SavedRefit.cs,156,if (Bound && ChangedOnDisk()) RequiresReload=true;,ff1763d30ffbc27b269ac537efc201cd2d5e7090ad2d460d9fc930a21ce59897
+Scripts/Systems/Save/SavedRefit.cs,167,if (vessel.LastTick>=offer.Expires),ff1763d30ffbc27b269ac537efc201cd2d5e7090ad2d460d9fc930a21ce59897
+Scripts/Systems/Save/SavedShipyard.cs,26,public bool Current => Revision==GameState.Revision;,ffbbe3bd5a6c604d2d58efc6fbbb43dd367a5181efae1bf47b4d7f14b35c7d3d
+Scripts/Systems/Save/SavedShipyard.cs,48,internal static long Expiry(,ffbbe3bd5a6c604d2d58efc6fbbb43dd367a5181efae1bf47b4d7f14b35c7d3d
+Scripts/Systems/Save/SavedShipyard.cs,111,pendingRefit=null;,ffbbe3bd5a6c604d2d58efc6fbbb43dd367a5181efae1bf47b4d7f14b35c7d3d
+Scripts/Systems/Save/SavedShipyard.cs,142,if (vessel.LastTick>=offer.Expires),ffbbe3bd5a6c604d2d58efc6fbbb43dd367a5181efae1bf47b4d7f14b35c7d3d
+Scripts/Systems/Save/SavedShipyard.cs,168,return YardConflict();,ffbbe3bd5a6c604d2d58efc6fbbb43dd367a5181efae1bf47b4d7f14b35c7d3d
+Scripts/Systems/Save/SavedTradeHost.cs,90,RequiresReload |= state.Revision != GameState.Revision;,26471adf1575a2cc659220fbcbc661a901421881c1905700bfcaddf6ce7d51ab
+Scripts/Systems/Save/SavedTradeHost.cs,63,string port = authorizedPort();,26471adf1575a2cc659220fbcbc661a901421881c1905700bfcaddf6ce7d51ab
+Scripts/Systems/Save/SaveSystem.cs,438,"prepare?.Invoke(db, old);",746d3913e752d412582c273ac2e82eb9e9b05dfefb5ef40a14c7031c66982626
+Scripts/Systems/Save/SaveSystem.cs,502,"CheckRefit(state,check);",746d3913e752d412582c273ac2e82eb9e9b05dfefb5ef40a14c7031c66982626
+Scripts/Systems/Save/SaveSystem.cs,514,state.VerifiedExchange.Publish();,746d3913e752d412582c273ac2e82eb9e9b05dfefb5ef40a14c7031c66982626
+Scripts/Gameplay/UI/RefitWindow.cs,181,if (host.RequiresReload) return Reload;,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,255,if (!quote.Current),5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,266,pay.interactable=Time.unscaledTime>=earliest;,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,286,if (!checking || !Visible || submitting,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,240,earliest=Time.unscaledTime+.45f;,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,172,tabs[i].interactable=!on,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,229,"quote=host.ReviewRefit(quote.After,true);",5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,243,Focus(cancel);,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,312,if (checking) Cancel();,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,257,取消后重新核对。,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,257,No charge. Cancel to review again.,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,251,if (day!=DeliveryOffer.DayAt(now()) || quote?.Current==false) Choose(selected);,5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/RefitWindow.cs,188,if (offer.Before!=TrialRefit.None && offer.After!=TrialRefit.None),5e2971ef67c3662d8f626f83ad379d89f5eab896852f5f267f006bb5eabfc2e7
+Scripts/Gameplay/UI/YardDeliveryPanel.cs,48,if (host.RequiresReload) return,b4008c398a92e6bedff990a7617dacb5dee495b760c0a76e16008ff8562730a1
+Scripts/Gameplay/UI/YardDeliveryPanel.cs,102,if (!approval.Current),b4008c398a92e6bedff990a7617dacb5dee495b760c0a76e16008ff8562730a1
+Scripts/Gameplay/UI/YardDeliveryPanel.cs,113,pay.interactable=Time.unscaledTime>=acceptTime;,b4008c398a92e6bedff990a7617dacb5dee495b760c0a76e16008ff8562730a1
+Scripts/Gameplay/UI/YardDeliveryPanel.cs,91,acceptTime=Time.unscaledTime+.45f;,b4008c398a92e6bedff990a7617dacb5dee495b760c0a76e16008ff8562730a1
+Scripts/Gameplay/UI/YardDeliveryPanel.cs,150,Failed(host.RequiresReload ? Reload,b4008c398a92e6bedff990a7617dacb5dee495b760c0a76e16008ff8562730a1
+Scripts/Gameplay/UI/MarketSheet.cs,119,workshop?.Hide();,2ff2b443e846efb3c0e395b475e7ebc566b518eb6c1745f02161a0fd2c1a35b1
+Scripts/Gameplay/UI/MarketSheet.cs,140,if (workshop?.Visible==true) { workshop.Tick(); return; },2ff2b443e846efb3c0e395b475e7ebc566b518eb6c1745f02161a0fd2c1a35b1
+Scripts/Gameplay/UI/MarketSheet.cs,130,if (workshop?.Visible==true) { workshop.Back(); return true; },2ff2b443e846efb3c0e395b475e7ebc566b518eb6c1745f02161a0fd2c1a35b1
+Scripts/Gameplay/MarketCounter.cs,75,if (!allowed || !Application.isFocused || Time.timeScale <= 0),ff7e59dcd2b750dffe8d99649df99ced83cb9f36f687f9127dcd6eae6123db72
+Scripts/Gameplay/MarketCounter.cs,41,Close();,ff7e59dcd2b750dffe8d99649df99ced83cb9f36f687f9127dcd6eae6123db72
+Scripts/Gameplay/MarketCounter.cs,42,voyage.BoardNewShip();,ff7e59dcd2b750dffe8d99649df99ced83cb9f36f687f9127dcd6eae6123db72
+Scripts/Gameplay/MarketCounter.cs,36,site==IslandChart.Town,ff7e59dcd2b750dffe8d99649df99ced83cb9f36f687f9127dcd6eae6123db72
+Scripts/Gameplay/HarborVoyage.cs,185,unusable=true;,b0decd2af8039c057975ad2c35bffacab43ff5ff7276dc52a0a9b3071c580dc1
+Scripts/Gameplay/HarborVoyage.cs,187,manager.ReloadHarbor(),b0decd2af8039c057975ad2c35bffacab43ff5ff7276dc52a0a9b3071c580dc1

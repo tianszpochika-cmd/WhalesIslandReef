@@ -1,0 +1,26 @@
+historical v1 receipt count=4 cash=553 profit=53 payment=null unchanged=true
+Wages register v1 -> v2 departure=1196 actualReturn=128741 elapsed=127545 days=3 previewCash=553 backups=1
+Wages pay Wages result=Confirmed localCash=550 reload=False
+Wages verify Wages wages=3 bonus=0 cash=550 earnings=3 morale=2 loyalty=1 payrollEvents=1 coldReadUnchanged=true
+Share register v1 -> v2 departure=1196 actualReturn=128741 elapsed=127545 days=3 previewCash=553 backups=1
+Share pay Share result=Confirmed localCash=540 reload=False
+Share verify Share wages=3 bonus=10 cash=540 earnings=13 morale=5 loyalty=3 payrollEvents=1 coldReadUnchanged=true
+Reward register v1 -> v2 departure=1196 actualReturn=128741 elapsed=127545 days=3 previewCash=553 backups=1
+Reward pay Reward result=Confirmed localCash=530 reload=False
+Reward verify Reward wages=3 bonus=20 cash=530 earnings=23 morale=8 loyalty=5 payrollEvents=1 coldReadUnchanged=true
+Refuse register v1 -> v2 departure=1196 actualReturn=128741 elapsed=127545 days=3 previewCash=553 backups=1
+Refuse pay Refuse result=Confirmed localCash=553 reload=False
+Refuse verify Refuse wages=0 bonus=0 cash=553 earnings=0 morale=-12 loyalty=-10 payrollEvents=1 coldReadUnchanged=true
+race_same register v1 -> v2 departure=1196 actualReturn=128741 elapsed=127545 days=3 previewCash=553 backups=1
+race_same race Share result=ReviewAgain localCash=553 reload=True
+race_same race Share result=Confirmed localCash=540 reload=False
+race_same verify Share wages=3 bonus=10 cash=540 earnings=13 morale=5 loyalty=3 payrollEvents=1 coldReadUnchanged=true
+race_different_choice register v1 -> v2 departure=1196 actualReturn=128741 elapsed=127545 days=3 previewCash=553 backups=1
+race_different_choice race Share result=ReviewAgain localCash=553 reload=True
+race_different_choice race Reward result=Confirmed localCash=530 reload=False
+race_different_choice verify Reward wages=3 bonus=20 cash=530 earnings=23 morale=8 loyalty=5 payrollEvents=1 coldReadUnchanged=true
+race_different_id register v1 -> v2 departure=1196 actualReturn=128741 elapsed=127545 days=3 previewCash=553 backups=1
+race_different_id race Share result=ReviewAgain localCash=553 reload=True
+race_different_id race Wages result=Confirmed localCash=550 reload=False
+race_different_id verify Wages wages=3 bonus=0 cash=550 earnings=3 morale=2 loyalty=1 payrollEvents=1 coldReadUnchanged=true
+original archived statement and 7 activated worlds verified; every final world has 4 trade receipts, 1 payroll posting, 1 member event and total funds 8300

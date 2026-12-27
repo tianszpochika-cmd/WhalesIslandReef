@@ -1,0 +1,169 @@
+first-game/crew-start.log
+[Voyage] focus initial True
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] click BtnNewGame (640.00, 413.33)
+[Voyage] click BtnConfirm (530.67, 265.33)
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS out of range
+[Voyage] PASS ready at helm
+[Voyage] PASS crew open
+[Voyage] PASS blank send disabled
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewPromise (596.00, 127.33)
+[Voyage] PASS pledge visible
+[Voyage] click CrewPromise (596.00, 127.33)
+[Voyage] PASS duplicate pledge ignored
+[Voyage] click crew_right (1008.67, 294.67)
+[Voyage] PASS unauthorized steer
+[Voyage] click CrewHelm (910.00, 350.67)
+[Voyage] PASS explicit handover
+[Voyage] click crew_left (811.33, 294.67)
+[Voyage] PASS anchored steer rejected
+[Voyage] click crew_action_drop_anchor (985.33, 406.67)
+[Voyage] PASS already at anchor
+[Voyage] click crew_weather (834.67, 518.67)
+[Voyage] click crew_ship (985.33, 518.67)
+[Voyage] click CrewClose (995.33, 594.67)
+[Voyage] PASS crew took helm and saved
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-start
+first-game/crew-faults.log
+[Voyage] focus initial True
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] click BtnContinue (640.00, 360.00)
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Unauthorized
+[Voyage] PASS no state mutation Unauthorized
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Quota
+[Voyage] PASS no state mutation Quota
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Throttled
+[Voyage] PASS no state mutation Throttled
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Unreachable
+[Voyage] PASS no state mutation Unreachable
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS rejected InvalidReply
+[Voyage] PASS no state mutation InvalidReply
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS waiting lock
+[Voyage] PASS pause during wait
+[Voyage] click Resume (640.00, 386.67)
+[Voyage] PASS late reply discarded
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] click MainMenu (640.00, 326.67)
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] click BtnContinue (640.00, 360.00)
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS no cross-scene mutation
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-faults
+first-game/crew-model.log
+[Voyage] focus initial True
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] click BtnContinue (640.00, 360.00)
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS proposal awaits confirmation
+[Voyage] PASS proposal alone did not change sail
+[Voyage] click CrewConfirm (910.00, 127.33)
+[Voyage] PASS confirm consumed once
+[Voyage] PASS confirmed half sail
+[Voyage] click CrewClose (995.33, 594.67)
+[Voyage] PASS dialogue and validated order persisted
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-model
+test/crew-offline.log
+[Voyage] focus initial True
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] click BtnContinue (960.00, 540.00)
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] click CrewInput (705.00, 268.00)
+[Voyage] click CrewSend (536.00, 191.00)
+[Voyage] PASS chat settled
+[Voyage] PASS offline fallback
+[Voyage] PASS template is not a completed turn
+[Voyage] click crew_lower (1513.00, 694.00)
+[Voyage] click crew_action_weigh_anchor (1252.00, 610.00)
+[Voyage] click crew_left (1217.00, 442.00)
+[Voyage] click CrewClose (1493.00, 892.00)
+[Voyage] PASS offline delegated rudder
+[Voyage] PASS captain regained control
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-offline
+model7/old-crew-model.log
+[Voyage] focus initial True
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] click BtnContinue (640.00, 360.00)
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+Exception: missing CrewConfirm
+model7-revised/player.log
+[Voyage] focus initial True
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] click BtnContinue (640.00, 360.00)
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] click CrewInput (470.00, 178.67)
+[Voyage] click CrewSend (357.33, 127.33)
+[Voyage] PASS chat settled
+[Voyage] PASS proposal awaits confirmation
+[Voyage] PASS proposal alone did not change sail
+[Voyage] click CrewConfirm (910.00, 127.33)
+[Voyage] PASS confirm consumed once
+[Voyage] PASS confirmed half sail
+[Voyage] click CrewClose (995.33, 594.67)
+[Voyage] PASS dialogue and validated order persisted
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-model
+model35
+{"backend":"llama","attempts":1,"outcome":"model","elapsedMs":12529}
+{"backend":"llama","attempts":1,"outcome":"model","elapsedMs":6471}
+model7
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":6697}
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":481}
+model7-revised
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":760}
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":448}

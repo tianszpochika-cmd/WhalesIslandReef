@@ -1,0 +1,122 @@
+﻿stage,result,assertion
+crew-start,PASS,MainMenu state + single controller/input
+crew-start,PASS,InitialHarbor state + single controller/input
+crew-start,PASS,out of range
+crew-start,PASS,ready at helm
+crew-start,PASS,one active body
+crew-start,PASS,veteran binding
+crew-start,PASS,captain and merchant have their own models
+crew-start,PASS,torch hand unchanged
+crew-start,PASS,crew open
+crew-start,PASS,veteran portrait assigned
+crew-start,PASS,actual posting
+crew-start,PASS,blank send disabled
+crew-start,PASS,focus blocks controls
+crew-start,PASS,pledge visible
+crew-start,PASS,duplicate pledge ignored
+crew-start,PASS,unauthorized steer
+crew-start,PASS,explicit handover
+crew-start,PASS,anchored steer rejected
+crew-start,PASS,already at anchor
+crew-start,PASS,typing did not raise sail
+crew-start,PASS,crew took helm and saved
+crew-start,PASS,no Unity error
+crew-expired,PASS,MainMenu state + single controller/input
+crew-expired,PASS,InitialHarbor state + single controller/input
+crew-expired,PASS,crew/pledge restored
+crew-expired,PASS,pledge reappeared
+crew-expired,PASS,chat settled
+crew-expired,PASS,expired credential rejected before transport
+crew-expired,PASS,expired session leaves memory unchanged
+crew-expired,PASS,no Unity error
+crew-pair,PASS,MainMenu state + single controller/input
+crew-pair,PASS,load verified single crew
+crew-pair,PASS,clean single-crew pledge before enrolment
+crew-pair,PASS,saved roster and provisions before continue
+crew-pair,PASS,InitialHarbor state + single controller/input
+crew-pair,PASS,two crew in the active ship
+crew-pair,PASS,first pledge
+crew-pair,PASS,second actor
+crew-pair,PASS,other actor has no veteran portrait
+crew-pair,PASS,previous actor hidden
+crew-pair,PASS,pending actor replaced without credit
+crew-pair,PASS,chat settled
+crew-pair,PASS,second affinity only
+crew-pair,PASS,second pledge
+crew-pair,PASS,off-duty member cannot steer
+crew-pair,PASS,return isolated
+crew-pair,PASS,late and rejected orders left helm unchanged
+crew-pair,PASS,no Unity error
+crew-faults,PASS,MainMenu state + single controller/input
+crew-faults,PASS,InitialHarbor state + single controller/input
+crew-faults,PASS,crew/pledge restored
+crew-faults,PASS,pledge reappeared
+crew-faults,PASS,chat settled
+crew-faults,PASS,rejected Unauthorized
+crew-faults,PASS,no state mutation Unauthorized
+crew-faults,PASS,chat settled
+crew-faults,PASS,rejected Quota
+crew-faults,PASS,no state mutation Quota
+crew-faults,PASS,chat settled
+crew-faults,PASS,rejected Throttled
+crew-faults,PASS,no state mutation Throttled
+crew-faults,PASS,chat settled
+crew-faults,PASS,rejected Unreachable
+crew-faults,PASS,no state mutation Unreachable
+crew-faults,PASS,chat settled
+crew-faults,PASS,rejected InvalidReply
+crew-faults,PASS,no state mutation InvalidReply
+crew-faults,PASS,chat settled
+crew-faults,PASS,rejected Template
+crew-faults,PASS,no state mutation Template
+crew-faults,PASS,waiting lock
+crew-faults,PASS,pause during wait
+crew-faults,PASS,late reply discarded
+crew-faults,PASS,MainMenu state + single controller/input
+crew-faults,PASS,InitialHarbor state + single controller/input
+crew-faults,PASS,no cross-scene mutation
+crew-faults,PASS,no Unity error
+crew-offline,PASS,MainMenu state + single controller/input
+crew-offline,PASS,InitialHarbor state + single controller/input
+crew-offline,PASS,crew/pledge restored
+crew-offline,PASS,pledge reappeared
+crew-offline,PASS,chat settled
+crew-offline,PASS,offline fallback
+crew-offline,PASS,template is not a completed turn
+crew-offline,PASS,offline delegated rudder
+crew-offline,PASS,captain regained control
+crew-offline,PASS,no Unity error
+tales-ollama,PASS,MainMenu state + single controller/input
+tales-ollama,PASS,InitialHarbor state + single controller/input
+tales-ollama,PASS,crew/pledge restored
+tales-ollama,PASS,pledge reappeared
+tales-ollama,PASS,chat settled
+tales-ollama,PASS,recall from dialogue
+tales-ollama,PASS,one reply added
+tales-ollama,PASS,chat settled
+tales-ollama,PASS,proposal awaits confirmation
+tales-ollama,PASS,proposal alone did not change sail
+tales-ollama,PASS,confirm consumed once
+tales-ollama,PASS,confirmed half sail
+tales-ollama,PASS,dialogue and validated order persisted
+tales-ollama,PASS,no Unity error
+tales-llama,PASS,MainMenu state + single controller/input
+tales-llama,PASS,InitialHarbor state + single controller/input
+tales-llama,PASS,crew/pledge restored
+tales-llama,PASS,pledge reappeared
+tales-llama,PASS,chat settled
+tales-llama,FAIL,recall from dialogue
+solo-llama,PASS,MainMenu state + single controller/input
+solo-llama,PASS,InitialHarbor state + single controller/input
+solo-llama,PASS,crew/pledge restored
+solo-llama,PASS,pledge reappeared
+solo-llama,PASS,chat settled
+solo-llama,PASS,recall from dialogue
+solo-llama,PASS,one reply added
+solo-llama,PASS,chat settled
+solo-llama,PASS,proposal awaits confirmation
+solo-llama,PASS,proposal alone did not change sail
+solo-llama,PASS,confirm consumed once
+solo-llama,PASS,confirmed half sail
+solo-llama,PASS,dialogue and validated order persisted
+solo-llama,PASS,no Unity error

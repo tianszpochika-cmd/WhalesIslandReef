@@ -1,0 +1,139 @@
+using System;
+using System.Globalization;
+using System.Collections.Generic;
+using System.Linq;
+using System.IO;
+using NUnit.Framework;
+using Whalebone.Systems.Navigation;
+using Whalebone.Systems.Ecology;
+using Old = Original.Ecology;
+
+namespace Compare.Tools
+{
+    public sealed class CrossTrace
+    {
+        private readonly SeaSampler sea=new SeaSampler();
+        private readonly Old.AnimalPose[] oldItems=new Old.AnimalPose[Old.FaunaField.Capacity];
+        private readonly AnimalPose[] items=new AnimalPose[FaunaField.Capacity];
+        private static string Data(string name)=>Path.Combine(Path.GetTempPath(),name);
+        private static double Parse(string value)=>double.Parse(value,CultureInfo.InvariantCulture);
+        private static string Archived(string file) => Path.Combine(Path.GetTempPath(),"..","evidence",file);
+
+        private int Match(WeatherFrame frame, double x,double z,FishingBoat boat=null){
+            int a=Old.FaunaField.Sample(new Old.FaunaView(frame,sea,x,z,boat),oldItems);
+            int b=FaunaField.Sample(new FaunaView(frame,sea,x,z,boat),items);
+            if(a!=b) Assert.Fail("contact count changed");
+            int matches=0;
+            for(int i=0;i<a;i++){
+                var p=items[i];
+                var q=oldItems[i];
+                if(boat!=null && p.Kind!=AnimalKind.Bottlenose) continue;
+                if(p.Track!=q.Track || (int)p.Kind!=(int)q.Kind || (int)p.Action!=(int)q.Action ||
+                  (int)p.Medium!=(int)q.Medium || p.X!=q.X || p.Y!=q.Y || p.Z!=q.Z || p.Heading!=q.Heading ||
+                  p.Pitch!=q.Pitch || p.Length!=q.Length || p.SurfaceOffset!=q.SurfaceOffset ||
+                  p.StrokePhase!=q.StrokePhase || p.DepthKnown!=q.DepthKnown)Assert.Fail("pose changed "+frame.Tick);
+                ++matches;
+            }
+            return matches;
+        }
+
+        [Test] public void OriginalSequenceWithoutBoatAndEscorts(){
+            int frames=0,poses=0,escorts=0;
+            foreach(var model in new[]{WeatherModel.Legacy,WeatherModel.Coastal})
+            foreach(var seed in new[]{68,1675,-83})
+            for(int tick=0;tick<60000;tick+=125){
+                var w=new WeatherClock(seed,tick,model).Current;
+                poses+=Match(w,550,220);
+                poses+=Match(w,265,421);
+                poses+=Match(w,313,393.55);
+                poses+=Match(w,624,302);
+                poses+=Match(w,252,442);
+                frames+=5;
+            }
+            foreach(int start in new[]{3000,33000}){
+                var clock=new WeatherClock(68,start,WeatherModel.Coastal);
+                var boat=new FishingBoat(220,190,clock.Current.WindBearing);
+                boat.Command(HelmSource.Player,VesselCommand.WeighAnchor);
+                boat.Command(HelmSource.Player,VesselCommand.Sail,1);
+                for(int j=0;j<750;j++){
+                    clock.Advance();boat.Step(clock.Current,sea);
+                    escorts+=Match(clock.Current,boat.X,boat.Z,boat);
+                }
+            }
+            Assert.Greater(escorts,0);
+            File.WriteAllText(Data("compat.csv"),$"UnboundViews,UnboundPoses,BoatViews,DolphinPoses,Mismatches\n{frames},{poses},1500,{escorts},0\n");
+        }
+
+        [Test] public void ArchivedWindow(){
+            var route=File.ReadAllLines(Archived("old-route.csv")).Skip(1)
+                .Select(x=>x.Split(',').Take(9).Select(Parse).ToArray()).ToArray();
+            var readings=File.ReadAllLines(Archived("old-animals.csv")).Skip(1).Select(x=>x.Split(',')).ToArray();
+            using var trace=File.CreateText(Data("window.csv"));
+            using var capture=File.CreateText(Data("render-match.csv"));
+            using var stats=File.CreateText(Data("crossing.csv"));
+            trace.WriteLine("Tick,BoatX,BoatZ,TrackX,TrackZ,Range,OldY,NewY,OldEnvelopeGap,NewEnvelopeGap,Action,DepthKnown");
+            capture.WriteLine("LoggedTick,ClosestPoseTick,OffsetTicks,PositionError,RecordedY,CorrectedY,CorrectedGap");
+            stats.WriteLine("Ticks,ContactTicks,PotentialBefore,PotentialAfter,MinNewGap,NearestXZ,MaxStepVertical,RecordedPoses,MatchedWithinMm");
+            int contact=0,oldRisk=0,newRisk=0,matches=0;
+            double minGap=100,nearest=1000,step=0,lastY=0;
+            var poses=new Dictionary<int,(double x,double y,double z,double adjusted,double gap)>();
+            for(int tick=104900;tick<=107000;++tick) {
+                int index=Math.Min(route.Length-2,(tick-104900)/50);
+                var first=route[index];var second=route[index+1];
+                double Blend(int col)=>first[col]+(second[col]-first[col])*(tick-first[0])/(second[0]-first[0]);
+                var boat=new FishingBoat(Blend(2),Blend(3),Blend(4));
+                Assert.IsTrue(boat.SetCargoMass(Blend(7)));
+                var state=boat.ExportSnapshot().ToFields();
+                state["lastTick"]=(long)tick;
+                state["anchored"]=false;
+                state["east"]=Blend(5)*Math.Sin(boat.Heading*Math.PI/180);
+                state["north"]=Blend(5)*Math.Cos(boat.Heading*Math.PI/180);
+                boat=FishingBoat.Restore(VesselSnapshot.FromFields(state));
+                Assert.AreEqual(Blend(8),boat.Draft,.00001);
+                var frame=new WeatherClock(68,tick,WeatherModel.Coastal).Current;
+                var oldN=Old.FaunaField.Sample(new Old.FaunaView(frame,sea,boat.X,boat.Z,boat),oldItems);
+                var n=FaunaField.Sample(new FaunaView(frame,sea,boat.X,boat.Z,boat),items);
+                var oldPose=oldItems.Take(oldN).Single(p=>p.Track==0);
+                var pose=items.Take(n).Single(p=>p.Track==0);
+                if(oldPose.X!=pose.X||oldPose.Z!=pose.Z||oldPose.Heading!=pose.Heading||
+                    oldPose.StrokePhase!=pose.StrokePhase||pose.DepthKnown)Assert.Fail("Route or depth changed");
+                double range=Math.Sqrt(Math.Pow(pose.X-boat.X,2)+Math.Pow(pose.Z-boat.Z,2));
+                double low=boat.Height-boat.Draft;
+                double Gap(double y,double pitch)=>low-y-1.575671-5.501*Math.Abs(Math.Sin(pitch*Math.PI/180));
+                double before=Gap(oldPose.Y.Value,oldPose.Pitch),after=Gap(pose.Y.Value,pose.Pitch);
+                if(tick<105000) {
+                    // 仅用于匹配首个渲染样本，不计入 2001 步物理窗口。
+                    poses.Add(tick,(pose.X,oldPose.Y.Value,pose.Z,pose.Y.Value,after));
+                    continue;
+                }
+                if(range<=9.4){
+                    ++contact;
+                    if(before<0)oldRisk++;
+                    if(after<0)newRisk++;
+                    minGap=Math.Min(minGap,after);
+                }
+                nearest=Math.Min(nearest,range);
+                if(tick>105000)step=Math.Max(step,Math.Abs(lastY-pose.Y.Value));
+                lastY=pose.Y.Value;
+                poses.Add(tick,(pose.X,oldPose.Y.Value,pose.Z,pose.Y.Value,after));
+                if(tick%25==0||tick==106054)trace.WriteLine(FormattableString.Invariant(
+                    $"{tick},{boat.X:F5},{boat.Z:F5},{pose.X:F5},{pose.Z:F5},{range:F5},{oldPose.Y:F5},{pose.Y:F5},{before:F5},{after:F5},{pose.Action},{pose.DepthKnown}"));
+            }
+            foreach(var row in readings){
+                int tick=int.Parse(row[0]);
+                int nearestTick=0;double error=double.MaxValue;
+                for(int prior=Math.Max(104900,tick-100);prior<=tick;prior++){
+                    var p=poses[prior]; double err=Math.Sqrt(Math.Pow(p.x-Parse(row[2]),2)+Math.Pow(p.y-Parse(row[3]),2)+Math.Pow(p.z-Parse(row[4]),2));
+                    if(err<error){nearestTick=prior;error=err;}
+                }
+                if(error<.001)matches++;
+                var r=poses[nearestTick];
+                if(tick==106054){Assert.AreEqual(106025,nearestTick);Assert.Less(error,.001);Assert.GreaterOrEqual(r.gap,.6);}
+                capture.WriteLine(FormattableString.Invariant($"{tick},{nearestTick},{tick-nearestTick},{error:F6},{row[3]},{r.adjusted:F6},{r.gap:F6}"));
+            }
+            stats.WriteLine(FormattableString.Invariant($"2001,{contact},{oldRisk},{newRisk},{minGap:F6},{nearest:F6},{step:F6},{readings.Length},{matches}"));
+            Assert.AreEqual(readings.Length,matches);Assert.Greater(oldRisk,0);Assert.AreEqual(0,newRisk);
+            Assert.Greater(minGap,.6);Assert.Less(step,.05);
+        }
+    }
+}

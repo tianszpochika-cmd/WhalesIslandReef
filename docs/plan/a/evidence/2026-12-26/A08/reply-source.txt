@@ -1,0 +1,125 @@
+A08-01/03/04.2 · 2026-12-26 · 回复来源提示和开发网关预热
+基准 ff065e72 + 当前工作区。在仓库外创建独立候选目录，沿用原锁文件，离线 npm ci --ignore-scripts。
+OpenAPI 解析树仅多出 POST /agent/chat 的 200 可选头 X-WIR-Reply-Source，枚举 model / template。
+AgentReply SHA256 eb5fd865b477255abdb59f074f9875d1c1e8ac655f58666fe5d8accf14905290 未变。
+Python 检查 POST /agent/chat 对应外部 schema 与 JWT 200/402/429，请求 12/12，回复 65/65。
+Web 重复生成无漂移。npm test 通过。临时移除负例编译预期后，9 个 TypeScript 错误准确触发，新两项如下。
+negative-compile.ts(11,39): error TS2322: Type '"ollama"' is not assignable to type '"template" | "model"'.
+negative-compile.ts(13,103): error TS2353: Object literal may only specify known properties, and 'source' does not exist in type '{ speech: string; emotion: "neutral" | "suspicious" | "happy" | "angry" | "sad" | "afraid"; affinity_change: number; action: string; action_args?: string[]; }'.
+Node 22 · NestJS 回环与假上游
+ok 23 - a model may legitimately say the fallback text without changing the source
+ok 24 - llama calibrates once without user data, JWT, telemetry or an RPM slot
+ok 25 - ollama calibrates once without user data, JWT, telemetry or an RPM slot
+ok 26 - warmup invalid is reported without changing the next request
+ok 27 - warmup timeout is reported without changing the next request
+ok 28 - warmup unavailable is reported without changing the next request
+ok 29 - launch file, isolated JWT, private traces, marker shutdown and token removal
+# tests 29
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 3774.9957
+Node 20 · NestJS 回环与假上游
+ok 23 - a model may legitimately say the fallback text without changing the source
+ok 24 - llama calibrates once without user data, JWT, telemetry or an RPM slot
+ok 25 - ollama calibrates once without user data, JWT, telemetry or an RPM slot
+ok 26 - warmup invalid is reported without changing the next request
+ok 27 - warmup timeout is reported without changing the next request
+ok 28 - warmup unavailable is reported without changing the next request
+ok 29 - launch file, isolated JWT, private traces, marker shutdown and token removal
+# tests 29
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 16033.7145
+
+仅 CLI 测试装配支持 --warmup，默认关闭。校准使用同一系统前缀和固定问候，丢弃输出，最多一次，45 秒上限。
+校准不签发游戏身份、不使用 RPM 或玩家名额、不发账本事件。状态只写 warmup.json，不并入正常 gateway-events.jsonl。
+真实模型由主 Agent 调度，其耗时与真实 Unity 回放须另外记录。契约候选不修改计费、供应商、Q04 流式或角色快照。
+
+接入后的真实运行与跨端核验
+主 Agent 于 2026-12-26 约 13:25 运行 Windows x64 Mono TestPlayer 和本机 35B。预热、正常请求分开记录。
+{"status":"ready","elapsedMs":7589}
+{"backend":"llama","attempts":1,"outcome":"model","elapsedMs":2507}
+{"backend":"llama","attempts":1,"outcome":"model","elapsedMs":2526}
+warm-faults.log
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Unauthorized
+[Voyage] PASS no state mutation Unauthorized
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Quota
+[Voyage] PASS no state mutation Quota
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Throttled
+[Voyage] PASS no state mutation Throttled
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Unreachable
+[Voyage] PASS no state mutation Unreachable
+[Voyage] PASS chat settled
+[Voyage] PASS rejected InvalidReply
+[Voyage] PASS no state mutation InvalidReply
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Template
+[Voyage] PASS no state mutation Template
+[Voyage] PASS waiting lock
+[Voyage] PASS pause during wait
+[Voyage] PASS late reply discarded
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS no cross-scene mutation
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-faults
+warm-35.log
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] PASS chat settled
+[Voyage] PASS proposal awaits confirmation
+[Voyage] PASS proposal alone did not change sail
+[Voyage] PASS confirm consumed once
+[Voyage] PASS confirmed half sail
+[Voyage] PASS dialogue and validated order persisted
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-model
+
+两次请求顺序为回忆承诺、提议半帆。真实耗时是网关收到请求至解析完的时间，没有度量首 token。
+原 IL2CPP 冷启动超时是问题来源，此处 Mono 复测不能代表 IL2CPP 已同样通过。
+TestPlayer 与 Preview 的 Whalebone.Agent.Runtime.dll 均有 X-WIR-Reply-Source、model、template 和 WIR_GATEWAY_EXPIRES_AT_MS 标记。
+七个已合入文件 SHA-256，原始基准与候选散列对照已在合流前后复核。
+contracts/openapi/v1.yaml C328509CD7858FFCB7E25EA5881BA624C59D4BAFF86918EA8AED33B4AF4CD9F6
+server/src/modules/api/agent.controller.ts F7C8D50648CF7D5EB4E3ACCFDBDBCE1C248F1B7DF64B5E2FF64F6710F01E6082
+server/tests/contract.cjs 89D5F5FA5AAF011AE33535EE14C09EB26ECFF6B29F129437FDDFF8D19F8F26E6
+server/tests/gateway-lab.cjs 55420968AA561AAF88FA7B2DDE90FFF166FF3B1F240AD31E71D19A68CE606933
+server/tests/gateway.test.cjs 21AD3D94D9F62982AAD6CFB8AE496567048EF003241FCEAD5DF505FAB1CB76A6
+web/types/api.d.ts 1E475302E613FBE33C4EBF55D649629D2C4C3659765217DA2D93AECE805BAA43
+web/tests/contracts.ts 6513261A311DE52F4A720BBCB2B9D59F29C25F197CA8DFC6D9BF14E3B5DD87FD
+
+补充。主 Agent 约 13:27 以同一 Mono TestPlayer 运行本机 7B，顺序为预热、回忆、半帆。
+{"status":"ready","elapsedMs":4140}
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":652}
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":419}
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] PASS chat settled
+[Voyage] PASS proposal awaits confirmation
+[Voyage] PASS proposal alone did not change sail
+[Voyage] PASS confirm consumed once
+[Voyage] PASS confirmed half sail
+[Voyage] PASS dialogue and validated order persisted
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-model

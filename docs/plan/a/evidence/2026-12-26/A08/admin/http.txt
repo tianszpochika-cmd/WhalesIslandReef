@@ -1,0 +1,11 @@
+> node --test tests/permissions.test.mjs
+ok 1 - operator HTML carries only synthetic samples; daily totals match billing rules
+ok 2 - anonymous, player, role query and explicit downshift cannot access report rows
+ok 3 - server-side Next data endpoint is also protected
+ok 4 - challenge is opt-in and non-read methods are refused
+# tests 4
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 179.0916

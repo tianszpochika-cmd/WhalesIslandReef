@@ -1,0 +1,118 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using Whalebone.Systems.Navigation;
+using Whalebone.Systems.Economy;
+
+namespace Trial.Tools
+{
+    public sealed class Bench
+    {
+        private static long Bits(double v) => BitConverter.DoubleToInt64Bits(v);
+        [Test]
+        public void CompareReferenceAtEveryStep()
+        {
+            using var log = File.CreateText(Path.Combine(Path.GetTempPath(), "movement.csv"));
+            log.WriteLine("Model,Kg,Steps,SnapshotChecks,FieldsPerSnapshot,Grounding,Obstacle,Mismatch");
+            foreach(var model in new[]{WeatherModel.Legacy,WeatherModel.Coastal})
+            foreach(double kg in new[]{0.0,180,1255.625}) {
+                var a = new OriginalFishingBoat(-40,50,90);
+                var b = new FishingBoat(-40,50,90);
+                var sea = new SeaSampler();
+                var clock = new WeatherClock(68,19000,model);
+                Assert.IsTrue(a.SetCargoMass(kg) && b.SetCargoMass(kg));
+                Assert.IsFalse(a.SetCargoMass(1255.626) || b.SetCargoMass(1255.626));
+                int count=0,hit=0,shallow=0;
+                for(int i=0; i<15000; i++) {
+                    void Send(VesselCommand command, double amount=0) {
+                        var first=a.Command(HelmSource.Player,command,amount);
+                        if(first!=b.Command(HelmSource.Player,command,amount)) Assert.Fail("command "+i);
+                    }
+                    if(i==4) Send(VesselCommand.WeighAnchor);
+                    if(i<180 && a.Row(HelmSource.Player,.53,.27)!=b.Row(HelmSource.Player,.53,.27)) Assert.Fail("row");
+                    if(i==180) Send(VesselCommand.Sail,.95);
+                    if(i==7100) Send(VesselCommand.Trim,44);
+                    if(i==8350) Send(VesselCommand.AutoTrim);
+                    if(i%217==0) Send(VesselCommand.Rudder,Math.Sin(i/1000d)*.75);
+                    if(i==10500) Send(VesselCommand.Sail,.3);
+                    var w=clock.Current;
+                    bool Free(double x,double z,double h)=>i!=4050;
+                    double? Depth(double x,double z)=>i==8050?.10:10;
+                    var first=a.Step(w,sea,Free,Depth);
+                    var second=b.Step(w,sea,Free,Depth);
+                    if(first==VesselStepResult.Blocked) ++hit;
+                    if(first==VesselStepResult.Grounded) ++shallow;
+                    if(first!=second || Bits(a.X)!=Bits(b.X) || Bits(a.Z)!=Bits(b.Z) ||
+                       Bits(a.Height)!=Bits(b.Height) || Bits(a.Heading)!=Bits(b.Heading) ||
+                       Bits(a.Pitch)!=Bits(b.Pitch) || Bits(a.Roll)!=Bits(b.Roll) ||
+                       Bits(a.VelocityEast)!=Bits(b.VelocityEast) || Bits(a.VelocityNorth)!=Bits(b.VelocityNorth) ||
+                       Bits(a.YawRate)!=Bits(b.YawRate) || Bits(a.Speed)!=Bits(b.Speed) ||
+                       Bits(a.Draft)!=Bits(b.Draft) || Bits(a.TrimDegrees)!=Bits(b.TrimDegrees) ||
+                       a.LastTick!=b.LastTick || a.IsGrounded!=b.IsGrounded || a.IsAnchored!=b.IsAnchored)
+                       Assert.Fail("state divergence at "+w.Tick);
+                    if(i%125==0 || i==14999){
+                        var sa=a.ExportSnapshot(); var sb=b.ExportSnapshot();
+                        var old = sa.ToFields(); var now = sb.ToFields();
+                        Assert.AreEqual(21, old.Count); Assert.AreEqual(21,now.Count);
+                        foreach(var item in old) {
+                            var n=now[item.Key];
+                            if(item.Value is double x ? Bits(x)!=Bits((double)n) : !Equals(item.Value,n))
+                              Assert.Fail("snapshot "+item.Key);
+                        }
+                        ++count;
+                        if(i==7500) {a=OriginalFishingBoat.Restore(sa); b=FishingBoat.Restore(sb);}
+                    }
+                    clock.Advance();
+                }
+                Assert.AreEqual(1,hit);Assert.AreEqual(1,shallow);
+                log.WriteLine(FormattableString.Invariant($"{model},{kg},15000,{count},21,{shallow},{hit},0"));
+            }
+        }
+
+        [Test]
+        public void FiveDesignsUnderIdenticalWind()
+        {
+            using var log=File.CreateText(Path.Combine(Path.GetTempPath(),"sailing.csv"));
+            log.WriteLine("Id,CargoKg,WindToward,Speed60,Speed300,Draft,Heel,TurnDegrees4s,SpeedAfterTurn");
+            var sea=new SeaSampler(false);
+            foreach(var d in HullDesign.All)
+            foreach(int kg in new[]{0,(int)d.CargoLimitKg})
+            foreach(int bearing in new[]{90,0,270}){
+                var v=new VesselTrial(new HullSurvey(d,d.MaxHull,kg), 50,20,90);
+                v.Command(VesselCommand.WeighAnchor);
+                v.Command(VesselCommand.Sail,1);
+                double early=0,steady=0,heel=0;
+                for(int i=0;i<15200;i++){
+                    var frame=new WeatherFrame(0,i,WeatherKind.Clear,bearing,8,0,10000,0);
+                    if(i==15000)v.Command(VesselCommand.Rudder,.5);
+                    if(v.Step(frame,sea)!=VesselStepResult.Advanced)Assert.Fail(d.Id+" failed");
+                    if(i==2999)early=v.Speed;
+                    if(i==14999){steady=v.Speed;heel=v.Heel;}
+                }
+                log.WriteLine(FormattableString.Invariant($"{d.Id},{kg},{bearing},{early:R},{steady:R},{v.Draft:R},{heel:R},{v.Heading-90:R},{v.Speed:R}"));
+            }
+        }
+
+        [Test]
+        public void TrialOrchestrationQualifiesBeforePricing()
+        {
+            var start=new HullSurvey(HullDesign.Find("small_fishing"),48,180);
+            var dock=new YardVisit(IslandChart.Town.Id,true,false,10,2,0,20,6,2.5);
+            var verdict=ShipyardPlan.Replace(dock,start,"sloop",out var plan);
+            Assert.AreEqual(YardStatus.Ready,verdict);
+            var q=ShipyardEstimate.Exchange(3000,plan.Before.Design.ListPrice,30,
+                plan.Before.Hull,plan.Before.Design.MaxHull,plan.After.Design.ListPrice);
+            Assert.AreEqual(177,q.Allowance);
+            Assert.AreEqual(2823,q.Due);
+            Assert.IsTrue(q.Affordable);
+            var relative=ShipyardPlan.Refit(dock,plan.After,TrialRefit.CargoRacks,out var upgraded);
+            Assert.AreEqual(YardStatus.Ready,relative);
+            var cost=ShipyardEstimate.Refit((int)q.ProjectedBalance,upgraded.Before.Design.ListPrice);
+            Assert.IsFalse(cost.Affordable);
+            Assert.AreEqual(180,start.CargoKg);
+            Assert.AreEqual(48,start.Hull);
+        }
+    }
+}

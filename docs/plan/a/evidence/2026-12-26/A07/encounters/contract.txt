@@ -1,0 +1,20 @@
+PASS POST /agent/chat 200 -> ../agent-reply.schema.json
+JWT 200/402/429 requests: 12/12 mismatches=[]
+Draft-07 + JSON: 65/65 mismatches=[]
+已成功生成。
+0 个警告
+0 个错误
+已用时间 00:00:01.33
+C# request mapping: 12/12
+AgentReply: 65/65
++50 repeated: calls=2 affinity=0->0 action=none
+{
+"group": "contract",
+"python": "3.10.11",
+"result": "passed",
+"started": "2026-12-26T09:04:48.167229+00:00",
+"git": "git version 2.46.2.windows.1",
+"head": "ff065e72e2536cefb62562ba7627dd3567fd3c66",
+"projectUnity": "6000.0.80f1",
+"ended": "2026-12-26T09:04:51.242178+00:00"
+}

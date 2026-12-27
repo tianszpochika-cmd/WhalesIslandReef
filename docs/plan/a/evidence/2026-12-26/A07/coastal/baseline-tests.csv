@@ -1,0 +1,180 @@
+case,status,duration
+ConflictAndLegacy_DoNotPickOrModifyEitherFile,Passed,00:00:00.0728550
+CrewOrders_CommandsGuardArgumentsAndReplay,Passed,00:00:00.0019440
+CrewOrders_DeckIsIndependentOfHelm,Passed,00:00:00.0009010
+CrewOrders_OnlyDelegatedHelmMaySteer,Passed,00:00:00.0003669
+CrewOrders_RejectUnauthorizedOrExhausted,Passed,00:00:00.0011760
+CrewOrders_RestoreDoesNotGrantAuthority,Passed,00:00:00.0002470
+Crew_AffinityIsValidatedAgainAndClamped,Passed,00:00:00.0017750
+Crew_ContextKeepsRecentPledgesPrivatePerMember,Passed,00:00:00.0129370
+Crew_DangerAndInjuryAreDistinct,Passed,00:00:00.0003690
+Crew_ExhaustionBlocksDutyButAllowsRelief,Passed,00:00:00.0004160
+Crew_OrdersRequireRoleAndAuthority,Passed,00:00:00.0002910
+Crew_ReadOnlyIdentityAndTraits,Passed,00:00:00.0015500
+Crew_RetiredOrReplacedConversationCannotCommit,Passed,00:00:00.0054910
+Crew_TraitsModifyChecksWithoutStackingOnLoad,Passed,00:00:00.0002230
+HasSave_WithoutNewGame_IsFalse,Passed,00:00:00.0003780
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""CREATE TABLE other_game (now TEXT)"")",Passed,00:00:00.0547760
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""DROP TABLE trait_defs"")",Passed,00:00:00.0507840
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET memory_json='{}'"")",Passed,00:00:00.0561550
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET memory_json=json_set(memory_json,'$.extra','unknown')"")",Passed,00:00:00.0526950
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET role='bogus'"")",Passed,00:00:00.0529620
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET stats_json='{}'"")",Passed,00:00:00.0532330
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET stats_json=json_set(stats_json,'$.affinity',999)"")",Passed,00:00:00.0531160
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET stats_json=json_set(stats_json,'$.skills.Trading',9999999999)"")",Passed,00:00:00.0559640
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET traits_json='[\""unknown\""]'"")",Passed,00:00:00.0526370
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE players SET inventory_json='[]'"")",Passed,00:00:00.0510740
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE players SET money=4294967796"")",Passed,00:00:00.0517930
+"InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE ships SET cargo_json='null'"")",Passed,00:00:00.0535560
+Island_ForeignShoreCannotMismatchShipOrSaveHeader,Passed,00:00:00.3982890
+Island_MooringRequiresAnchorClearanceAndStrictRadius,Passed,00:00:00.0009660
+Island_NoMarketOnReefOrThroughWrongPortCallback,Passed,00:00:00.0226280
+Island_OldClearSeaBesideNewPiersRemainsNavigable,Passed,00:00:00.0843349
+Island_OldSeaOverlapStaysReadOnlyWithoutRelocation,Passed,00:00:01.1446070
+Island_OnlyNewerPlayableSaveOffersReturn,Passed,00:00:00.0662119
+Island_OriginalShoreCannotClaimVillageCoordinates,Passed,00:00:00.0807710
+Island_OriginalShoreKeepsBeachRampDockAndGangplank,Passed,00:00:00.1098380
+Island_RealStepsStopBeforeEachPierAndBeach,Passed,00:00:00.0031840
+Island_RotatedHullClearsBridgeCornerAndCurvedCoast,Passed,00:00:00.0002709
+Island_ShoreWithDistantShipCannotEnterPlay,Passed,00:00:00.0638370
+Island_ThreeSitesUseDistinctLandAndBerths,Passed,00:00:00.0006320
+LegacyMemoryAndMigration_RollBackThenUpgradeOnce,Passed,00:00:00.1046089
+"MarketSave_AbortedWriteNeverPublishes(""crew_agents"")",Passed,00:00:00.0527130
+"MarketSave_AbortedWriteNeverPublishes(""players"")",Passed,00:00:00.0645970
+"MarketSave_AbortedWriteNeverPublishes(""save_revision"")",Passed,00:00:00.0691690
+"MarketSave_AbortedWriteNeverPublishes(""ships"")",Passed,00:00:00.0672080
+"MarketSave_AbortedWriteNeverPublishes(""trade_receipts"")",Passed,00:00:00.0663190
+MarketSave_ClockChangeDuringAuthorizationCannotPublish,Passed,00:00:00.0237190
+MarketSave_ClockRolloverReplaysSupplyOnce,Passed,00:00:00.0640470
+MarketSave_CommitPreservesTwoCrewAndPhysicalState,Passed,00:00:00.0439270
+MarketSave_ConfirmedNewGameClearsOnlyTheOldWorld,Passed,00:00:00.0371020
+"MarketSave_DamagedJournalIsReadOnly(""DELETE FROM trade_receipts"")",Passed,00:00:00.0697220
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE market_state SET market_day=9"")",Passed,00:00:00.0670780
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE market_state SET receipt_count=77"")",Passed,00:00:00.0800710
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE market_state SET town_json=json_set(town_json,'$.stock.sugar',97)"")",Passed,00:00:00.0807580
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE ships SET state_json=json_set(state_json,'$.voyage.boat.cargo',0)"")",Passed,00:00:00.0615610
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET delta=0"")",Passed,00:00:00.0632920
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET gross=999"")",Passed,00:00:00.0624960
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET issued=99999"")",Passed,00:00:00.0682370
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET item_id='other'"")",Passed,00:00:00.0751030
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET order_id='bad token'"")",Passed,00:00:00.0764980
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET revision=999"")",Passed,00:00:00.0864600
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET ship_id='somebody'"")",Passed,00:00:00.0763660
+"MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET tax=0"")",Passed,00:00:00.0633490
+MarketSave_DowngradedV2StaysReadOnlyUntilRealWrite,Passed,00:00:00.0890720
+MarketSave_MultiplePortsAndRepairConserveAllAccounts,Passed,00:00:00.0873000
+MarketSave_PreservesActualV2OpeningAndTurnover,Passed,00:00:00.0794760
+MarketSave_ReplayDoesNotRequireActiveScene,Passed,00:00:00.0442510
+MarketSave_SecondConnectionAndLostAccessRejectCandidate,Passed,00:00:00.0364690
+"MarketSave_SilentSubstitutionRollsBack(""players"",""UPDATE players SET money=money+100; UPDATE market_state SET opening_json=json_set(opening_json,'$.money',600);"")",Passed,00:00:00.0421270
+"MarketSave_SilentSubstitutionRollsBack(""players"",""UPDATE players SET money=money+100;"")",Passed,00:00:00.0436640
+"MarketSave_SilentSubstitutionRollsBack(""players"",""UPDATE trade_receipts SET order_id='different'; UPDATE asset_postings SET source_id='different';"")",Passed,00:00:00.0359480
+"MarketSave_SilentSubstitutionRollsBack(""players"",""UPDATE trade_receipts SET tick=tick-1,issued=issued-1; UPDATE asset_postings SET tick=tick-1;"")",Passed,00:00:00.0377590
+"MarketSave_SilentSubstitutionRollsBack(""ships"",""UPDATE ships SET cargo_json='{\""hides\"":10}';"")",Passed,00:00:00.0351500
+"MarketSave_SilentSubstitutionRollsBack(""ships"",""UPDATE ships SET hull=hull-1;"")",Passed,00:00:00.0339319
+"MarketSave_SilentSubstitutionRollsBack(""ships"",""UPDATE ships SET state_json=json_set(state_json,'$.voyage.boat.pitch',4);"")",Passed,00:00:00.0361100
+"MarketSave_SilentSubstitutionRollsBack(""trade_receipts"",""UPDATE trade_receipts SET order_id='different';"")",Passed,00:00:00.0399100
+"MarketSave_UnauthorizedMemoryCannotBecomeAnOpeningOrPosting(""cargo"")",Passed,00:00:00.0389090
+"MarketSave_UnauthorizedMemoryCannotBecomeAnOpeningOrPosting(""hull"")",Passed,00:00:00.0390500
+"MarketSave_UnauthorizedMemoryCannotBecomeAnOpeningOrPosting(""money"")",Passed,00:00:00.0385370
+MarketSave_UnknownV2CargoRemainsReadableButCannotUpgrade,Passed,00:00:00.1328020
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""DELETE FROM asset_postings"")",Passed,00:00:00.0632340
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE asset_postings SET kind='unowned_reward'"")",Passed,00:00:00.0658140
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE asset_postings SET sequence=7"")",Passed,00:00:00.0643420
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE market_state SET opening_json=json_set(opening_json,'$.ship','other')"")",Passed,00:00:00.0684460
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE market_state SET rules_version=222"")",Passed,00:00:00.0637870
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE players SET money=money+100"")",Passed,00:00:00.0641200
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE ships SET cargo_json='{\""herbs\"":42}',state_json=json_set(state_json,'$.voyage.boat.cargo',252)"")",Passed,00:00:00.0653620
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE ships SET cargo_json='{\""hides\"":1}'"")",Passed,00:00:00.0775430
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE ships SET hull=hull-1"")",Passed,00:00:00.0631710
+"MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE trade_receipts SET order_id='different'"")",Passed,00:00:00.0622080
+MarketSave_V2MigrationAndDbWritesRollbackTogether,Passed,00:00:00.0907950
+MarketSave_V3CannotWriteFutureOrUnresolvedDualSave,Passed,00:00:00.0505120
+Market_AllStockLevelsMatchIndependentRounding,Passed,00:00:00.0207730
+Market_AvailabilityAndBothWalletsAreRequired,Passed,00:00:00.0013950
+Market_BothSidesConserveMoneyAndPackages,Passed,00:00:00.0015750
+Market_CandidateAndStorageFailureAreSideEffectFree,Passed,00:00:00.0003950
+Market_CapacityAndWeightUseTheWholeHold,Passed,00:00:00.0002930
+Market_ChangedTermsRequireFreshOffer,Passed,00:00:00.0003669
+Market_ExpiryClockAndDayCursor,Passed,00:00:00.0074950
+Market_OrderIdentityIsStructuralAndSurvivesExpiry,Passed,00:00:00.0006250
+Market_OverflowDoesNotPublish,Passed,00:00:00.0004460
+Market_QuotesAndCatalogueAreImmutable,Passed,00:00:00.0020110
+Market_RejectsInvalidAndUnreachableRequests,Passed,00:00:00.0004350
+Market_RejectsInvalidPolicyStockAndCargo,Passed,00:00:00.0002509
+Market_RepairsRespectPortCostAndDamage,Passed,00:00:00.0002170
+Market_TwoCallersCannotOversellOrDoubleCharge,Passed,00:00:00.0020439
+"Memory_RejectsUnknownOrForeignSnapshotWithoutReset(""crew_id"",""'other'"")",Passed,00:00:00.0270300
+"Memory_RejectsUnknownOrForeignSnapshotWithoutReset(""version"",""99"")",Passed,00:00:00.0239040
+Memory_ReopensTwiceWithExactFactsAndCrewMetadata,Passed,00:00:00.0439270
+Migration_BackupFailurePreservesOldFile,Passed,00:00:00.0860370
+Migration_CommitFailureLeavesVerifiedBackup,Passed,00:00:00.1175360
+Migration_CurrentSaveCannotBeUpgradedAgain,Passed,00:00:00.0227000
+Migration_RejectsIncompatibleHull,Passed,00:00:00.2368170
+Migration_RejectsOverCapacityAndWrongMass,Passed,00:00:00.1775660
+Migration_StaleApprovalAndDualPathRefuse,Passed,00:00:00.1687110
+Migration_UnknownGoodsStayReadOnly,Passed,00:00:00.0770830
+Migration_V1BacksUpBeforePublish,Passed,00:00:00.0791810
+Migration_V2KeepsCargoAndCrew,Passed,00:00:00.0840460
+Migration_WalCopyContainsCommittedChanges,Passed,00:00:00.1033780
+MissingEmptyCorruptAndFuture_AreDistinct,Passed,00:00:00.0559230
+"NavigationLoop(1675,True,False)",Passed,00:00:01.3249010
+"NavigationLoop(68,False,False)",Passed,00:00:01.6812020
+NewGame_CreatesPersistentSave,Passed,00:00:00.0135180
+"NewGame_FaultRestoresPreviousSnapshot(""AFTER INSERT ON ships"")",Passed,00:00:00.0218430
+"NewGame_FaultRestoresPreviousSnapshot(""BEFORE INSERT ON crew_agents"")",Passed,00:00:00.0227460
+"NewGame_FaultRestoresPreviousSnapshot(""BEFORE INSERT ON players"")",Passed,00:00:00.0218410
+NewGame_GeneratesExpectedInitialState,Passed,00:00:00.0128510
+OriginalSignatures,Passed,00:00:00.7666579
+Port_ExactMooringLimits,Passed,00:00:00.0000730
+Port_OnlyAuthorizedOrderCanSettle,Passed,00:00:00.0002890
+Port_RejectsNonFiniteCoordinates,Passed,00:00:00.0000820
+Port_RequiresShoreCounterAndClearView,Passed,00:00:00.0000440
+Port_StockAndLoadProjection,Passed,00:00:00.0001490
+RecoveryCopy_IncludesCommittedWalAndCanBeReopened,Passed,00:00:00.0833250
+Recruitment_EventInputsRemainSeparateFromWarning,Passed,00:00:00.0006810
+Recruitment_EveryTraitHasAnObservableEffect,Passed,00:00:00.0028010
+Recruitment_LegacyTraitsAreNeverRerolled,Passed,00:00:00.0004130
+Recruitment_PrimarySkillsPersistWhenRolesChange,Passed,00:00:00.0072680
+Recruitment_QuotasAndExclusionsAcrossSeeds,Passed,00:00:00.0112320
+Recruitment_WorkAndRestAreDirectional,Passed,00:00:00.0003310
+SaveJson_RejectsAmbiguousOrDeepInput,Passed,00:00:00.0003850
+Save_FaultDoesNotPublishPartialChanges,Passed,00:00:00.0226560
+Save_RejectsStaleConfirmationAndBrokenReferences,Passed,00:00:00.0390460
+Save_Then_Load_RestoresAllFields,Passed,00:00:00.0738309
+SchemaOnlyUpgrade_PreservesMemory(False),Passed,00:00:00.0717880
+SchemaOnlyUpgrade_PreservesMemory(True),Passed,00:00:00.0829059
+Sea_FlatReferenceAndLocalConditions,Passed,00:00:00.0017810
+Sea_InvalidSamplesReturnSafeFallback,Passed,00:00:00.0005310
+Sea_NormalAndVelocityMatchFiniteDifferences,Passed,00:00:00.0063800
+Sea_WavesIgnoreRenderCadenceAndRestoreExactly,Passed,00:00:00.0164680
+SeedData_Category_Distribution_Is_8_8_4,Passed,00:00:00.0124949
+SeedData_Counts_AreCorrect,Passed,00:00:00.0179649
+SeedData_Is_Idempotent,Passed,00:00:00.0127590
+Vessel_BeamReachRespondsToTrimAndReefing,Passed,00:00:00.0031930
+Vessel_CargoAndShoalsRespectDraft,Passed,00:00:00.0008210
+Vessel_CommandsCheckOwnerAndArguments,Passed,00:00:00.0002509
+Vessel_DockBoundaryStopsBeforeMoving,Passed,00:00:00.0008170
+Vessel_DownwindBeatsHeadwindAndCoastsToRest,Passed,00:00:00.0087520
+Vessel_FlatCalmAndAnchorStayStill,Passed,00:00:00.0111350
+Vessel_OarsAllowLowSpeedReverseAndPivot,Passed,00:00:00.0027440
+Vessel_OarsCannotStackOrBypassShore,Passed,00:00:00.0014100
+Vessel_ReplayAndBadInputsStayBounded,Passed,00:00:00.0367940
+Vessel_RudderTurnsWithWayAndNoSpinAtRest,Passed,00:00:00.0004760
+Vessel_SnapshotRejectsInvalidFields,Passed,00:00:00.0013100
+Vessel_SnapshotRestoresMidTurnExactly,Passed,00:00:00.0123630
+Voyage_FailedCommitDoesNotPublishCandidate,Passed,00:00:00.0318970
+"Voyage_InvalidPayloadPreservesCommittedState(""boat"",""null"")",Passed,00:00:00.0607510
+"Voyage_InvalidPayloadPreservesCommittedState(""mode"",""'bad'"")",Passed,00:00:00.0582340
+"Voyage_InvalidPayloadPreservesCommittedState(""tick"",""1.5"")",Passed,00:00:00.0550290
+"Voyage_InvalidPayloadPreservesCommittedState(""tick"",""17"")",Passed,00:00:00.0560390
+"Voyage_InvalidPayloadPreservesCommittedState(""version"",""999"")",Passed,00:00:00.0580650
+Voyage_MissingKeyAndNewGameClearPose,Passed,00:00:00.0307330
+Voyage_RejectsInconsistentOrNonFinitePose,Passed,00:00:00.0115240
+"Voyage_RoundTripKeepsModeClockAndPose(""deck"")",Passed,00:00:00.0279340
+"Voyage_RoundTripKeepsModeClockAndPose(""helm"")",Passed,00:00:00.0297430
+"Voyage_RoundTripKeepsModeClockAndPose(""shore"")",Passed,00:00:00.0314790
+Weather_InvalidTimeIsRejected,Passed,00:00:00.0007450
+Weather_PauseAndRestorePreserveState,Passed,00:00:00.0102610
+Weather_SeedAndClockRepeatAcrossDays,Passed,00:00:00.0049720
+Weather_TransitionsAreBoundedAndCrossNorth,Passed,00:00:00.1643170

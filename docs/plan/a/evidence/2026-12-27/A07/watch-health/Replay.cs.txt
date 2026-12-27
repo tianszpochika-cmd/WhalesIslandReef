@@ -1,0 +1,71 @@
+using System;
+using System.Linq;
+using System.IO;
+using System.Collections.Generic;
+using NUnit.Framework;
+using Whalebone.Systems.Crew;
+using Whalebone.Systems.Survival;
+using Whalebone.Systems.Navigation;
+using Whalebone.Systems.Economy;
+
+namespace Watch.Tools
+{
+    public sealed class Replay
+    {
+        [Test]
+        public void RecordIntervals()
+        {
+            const int day = SupplyRules.FoodInterval;
+            const int seed = 68;
+            var path = Path.Combine(Path.GetTempPath(),"rounds.csv");
+            using var csv = File.CreateText(path);
+            csv.WriteLine("Track,Day,Tick,People,Fresh,LateFresh,Gap,FoodDebt,WaterDebt,Spoiled,Pests,Triggered,Rest,Medic,Ward,HerbBlocked,GrayTide,Stage,Health,Fatigue");
+            foreach(string name in new[]{"dry","fresh","rest","ward","medic","all","herb","threshold"})
+            {
+                var stores = new SupplyState(0,3,40,30);
+                for (var i=1;i<=8;++i){
+                    stores.Advance(i*day-500);
+                    if(i==5)stores.Receive("water",ProvisionKind.Water,10);
+                    if(i>=5 && name!="dry"){
+                        stores.Apply(seed,WeatherModel.Coastal,"grove_a_"+i,SupplyAction.Fruit);
+                        stores.Advance(i*day-300);
+                        stores.Apply(seed,WeatherModel.Coastal,"grove_b_"+i,SupplyAction.Fruit);
+                    }
+                }
+                stores.Advance(8*day);
+                var before=stores.ExportStores();
+                var roster = new[]{
+                    new CrewMember(new CrewSnapshot {Id="a",Name="水手",Role="deckhand",Culture="eng", Health=name=="threshold"?30:29,Fatigue=35}),
+                    CrewMember.Create("b","帮手","medic","eng",new[]{"trait_medic_apprentice"})};
+                WatchHealth step=null;
+                for(int i=1;i<=8;++i){
+                    bool later=i>=5;
+                    bool rest=later && (name=="rest" || name=="ward" || name=="all");
+                    bool med=later && (name=="medic" || name=="all");
+                    bool room=later && (name=="ward" || name=="all");
+                    var ration = stores.InspectRound("test","vessel",seed,WeatherModel.Coastal,i*day);
+                    var trial = new CareTrial(later?0:2,med?"b":null,room,later && name=="herb");
+                    CampRestView camp=null;
+                    if(rest){
+                        long t=i*day-20;
+                        var record=new CampRecord(t-CampRestRules.DurationTicks,t,CampStatus.Completed,2,new[]{"a"},new[]{"a","b"},new[]{"camp_"+i});
+                        camp=new CampRestView(record,CampStatus.Completed,CampStatus.Completed,t,null);
+                    }
+                    step=WatchHealth.Project(step,ration,roster,"a",trial,camp);
+                    if(i==4)Assert.AreEqual(name=="threshold"?0:12,step.GrayTide);
+                    if(i==5){
+                        int expected=name switch {"dry"=>12,"fresh"=>11,"rest"=>9,"ward"=>8,"medic"=>9,"all"=>6,"herb"=>11,_=>0};
+                        Assert.AreEqual(expected,step.GrayTide);
+                    }
+                    csv.WriteLine(FormattableString.Invariant(
+                        $"{name},{i},{ration.Tick},{ration.People},{ration.FreshServed},{ration.LateFresh},{step.FreshGap},{ration.FoodDebt},{ration.WaterDebt},{ration.Spoiled},{step.Pests},{step.Triggered},{step.Rested},{step.MedicSupport},{step.WardApplied},{step.HerbBlocked},{step.GrayTide},{step.Condition},{roster[0].Stats.Health},{roster[0].Stats.Fatigue}"));
+                }
+                if(name=="all")Assert.AreEqual(WatchCondition.Clear,step.Condition);
+                CollectionAssert.AreEquivalent(before,stores.ExportStores());
+                Assert.AreEqual(name=="threshold"?30:29,roster[0].Stats.Health);
+                Assert.AreEqual(35,roster[0].Stats.Fatigue);
+                Assert.AreEqual(1,stores.Deliveries);
+            }
+        }
+    }
+}

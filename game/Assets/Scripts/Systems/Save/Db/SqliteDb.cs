@@ -24,18 +24,51 @@ namespace Whalebone.Systems.Save
         private IntPtr _db;
         public string Path { get; }
 
-        public SqliteDb(string path)
+        public SqliteDb(string path, bool readOnly = false)
         {
             Path = path;
             string dir = System.IO.Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            if (!readOnly && !string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
             int rc = SqliteNative.sqlite3_open_v2(
                 path, out _db,
-                SqliteNative.SQLITE_OPEN_READWRITE | SqliteNative.SQLITE_OPEN_CREATE | SqliteNative.SQLITE_OPEN_FULLMUTEX,
+                (readOnly ? SqliteNative.SQLITE_OPEN_READONLY :
+                    SqliteNative.SQLITE_OPEN_READWRITE | SqliteNative.SQLITE_OPEN_CREATE) |
+                    SqliteNative.SQLITE_OPEN_FULLMUTEX,
                 null);
             if (rc != SqliteNative.SQLITE_OK)
-                throw new InvalidOperationException("无法打开数据库 " + path + "：" + LastError());
+            {
+                string message = LastError();
+                Dispose();
+                throw new InvalidOperationException("无法打开数据库：" + message);
+            }
             SqliteNative.sqlite3_busy_timeout(_db, 5000); // 5s 忙等待，避免并发写瞬时锁冲突
+        }
+
+        // 备份同一事务视图中的页面，包括尚未 checkpoint 的已提交 WAL。
+        internal void BackupTo(SqliteDb dest)
+        {
+            IntPtr handle = SqliteNative.sqlite3_backup_init(dest._db, "main", _db, "main");
+            if (handle == IntPtr.Zero) throw new IOException(dest.LastError());
+            int rc;
+            try { rc = SqliteNative.sqlite3_backup_step(handle, -1); }
+            finally { dest.EnsureOk(SqliteNative.sqlite3_backup_finish(handle), "backup"); }
+            if (rc != SqliteNative.SQLITE_DONE) throw new IOException("备份未完成");
+        }
+
+        internal void WriteTransaction(Action write)
+        {
+            Execute("PRAGMA foreign_keys = ON; BEGIN IMMEDIATE");
+            try
+            {
+                write();
+                Execute("COMMIT");
+            }
+            catch
+            {
+                // RAISE(ROLLBACK) 等可能已由 SQLite 回滚。保留最初的错误。
+                try { Execute("ROLLBACK"); } catch (InvalidOperationException) { }
+                throw;
+            }
         }
 
         private string LastError()
@@ -52,7 +85,9 @@ namespace Whalebone.Systems.Save
         /// <summary>执行无参数 SQL（建表 / 插入 / 删除等）。</summary>
         public void Execute(string sql)
         {
-            EnsureOk(SqliteNative.sqlite3_exec(_db, sql, IntPtr.Zero, IntPtr.Zero, out IntPtr err), "exec");
+            int rc = SqliteNative.sqlite3_exec(_db, sql, IntPtr.Zero, IntPtr.Zero, out IntPtr err);
+            if (err != IntPtr.Zero) SqliteNative.sqlite3_free(err);
+            EnsureOk(rc, "exec");
         }
 
         /// <summary>执行参数化写语句（INSERT / UPDATE / DELETE）。</summary>
@@ -84,7 +119,7 @@ namespace Whalebone.Systems.Save
             switch (SqliteNative.sqlite3_column_type(stmt, col))
             {
                 case SqliteNative.SQLITE_INTEGER:
-                    return (long)SqliteNative.sqlite3_column_int(stmt, col);
+                    return SqliteNative.sqlite3_column_int64(stmt, col);
                 case SqliteNative.SQLITE_FLOAT:
                     return SqliteNative.sqlite3_column_double(stmt, col);
                 case SqliteNative.SQLITE_TEXT:
@@ -106,12 +141,14 @@ namespace Whalebone.Systems.Save
                     {
                         object a = args[i];
                         int idx = i + 1; // sqlite 参数从 1 开始
-                        if (a == null) SqliteNative.sqlite3_bind_null(stmt, idx);
-                        else if (a is int) SqliteNative.sqlite3_bind_int(stmt, idx, (int)a);
-                        else if (a is long) SqliteNative.sqlite3_bind_int(stmt, idx, (int)(long)a);
-                        else if (a is double) SqliteNative.sqlite3_bind_double(stmt, idx, (double)a);
-                        else if (a is float) SqliteNative.sqlite3_bind_double(stmt, idx, (double)(float)a);
-                        else SqliteNative.sqlite3_bind_text(stmt, idx, a.ToString(), -1, new IntPtr(SqliteNative.SQLITE_TRANSIENT));
+                        int code;
+                        if (a == null) code = SqliteNative.sqlite3_bind_null(stmt, idx);
+                        else if (a is int) code = SqliteNative.sqlite3_bind_int64(stmt, idx, (int)a);
+                        else if (a is long) code = SqliteNative.sqlite3_bind_int64(stmt, idx, (long)a);
+                        else if (a is double) code = SqliteNative.sqlite3_bind_double(stmt, idx, (double)a);
+                        else if (a is float) code = SqliteNative.sqlite3_bind_double(stmt, idx, (double)(float)a);
+                        else code = SqliteNative.sqlite3_bind_text(stmt, idx, a.ToString(), -1, new IntPtr(SqliteNative.SQLITE_TRANSIENT));
+                        EnsureOk(code, "bind");
                     }
                 }
                 int rc;

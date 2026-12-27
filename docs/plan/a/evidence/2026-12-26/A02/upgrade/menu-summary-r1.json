@@ -1,0 +1,220 @@
+{
+  "mode": "Windows x64 Mono, batch mode, D3D11",
+  "stages": 21,
+  "checks": 138,
+  "results": [
+    {
+      "stage": "seed",
+      "checks": 6,
+      "logSha256": "54679af90aac826c0dcea35092f83948576c78f575244d385ac6923497def435",
+      "dbSha256": "9eab80c18c6f99330a3edd8d9db4109a6aeb029ff46fdf9456c8c44709209329",
+      "database": "v3"
+    },
+    {
+      "stage": "focus",
+      "checks": 11,
+      "logSha256": "88b540131c46e975f560e39ecd5d0bd8c35f0d233ebcb32b1ebef46e08a701a6",
+      "dbSha256": "9eab80c18c6f99330a3edd8d9db4109a6aeb029ff46fdf9456c8c44709209329",
+      "database": "v3"
+    },
+    {
+      "stage": "stale",
+      "checks": 7,
+      "logSha256": "24e93e3253ef117f8797efda257cc24a9d7313f448c749c337ced6198b6ef563",
+      "dbSha256": "2674c07ec0836e06d0c1dfe9b684631a2427d57a43b9dfdd05a792fb1388e477",
+      "database": "v3"
+    },
+    {
+      "stage": "v1_cancel",
+      "checks": 7,
+      "logSha256": "31555509d9b9d9b192e0e1dfa842db560790ac36d51c2eab8ff0d3769c08aa1b",
+      "dbSha256": "5ad58211fdd42b2238b3fe0a8aeac269b80f16060cb6a7e9f8cf440756c57228",
+      "database": "v1",
+      "money": 777,
+      "hull": 42,
+      "packages": {
+        "sugar": 15
+      }
+    },
+    {
+      "stage": "v2_cancel",
+      "checks": 7,
+      "logSha256": "fa65d8129e84c2940dc8319ff9980f489267b32540b5ddc45b6577bf1ce9c957",
+      "dbSha256": "dfc8a9acab28b4f90871df1c7e7d14bd0a4a610c933ad83441c32528e3d51e9b",
+      "database": "v2",
+      "money": 777,
+      "hull": 42,
+      "packages": {
+        "sugar": 15
+      }
+    },
+    {
+      "stage": "unknown_v1",
+      "checks": 6,
+      "logSha256": "b62500249211d16b94bf07f1896d56ba2a48455bca1b1f1e441e4a88eb8bd612",
+      "dbSha256": "4e656c7cf42c607f1953c8818e7fefa3e1247a39fa101db61649b33051e224df",
+      "database": "v1",
+      "money": 777,
+      "hull": 42,
+      "packages": {
+        "salt": 15
+      }
+    },
+    {
+      "stage": "unknown_v2",
+      "checks": 6,
+      "logSha256": "d46ca0d7e0b6aa8f54ef1609926fbec93e7c369946f65648861bae7cc02f5215",
+      "dbSha256": "077ce8e8ba722d0191437399e565dd21fe3a82c0eb3106e1767f188c9d35d565",
+      "database": "v2",
+      "money": 777,
+      "hull": 42,
+      "packages": {
+        "salt": 15
+      }
+    },
+    {
+      "stage": "v1_stale",
+      "checks": 8,
+      "logSha256": "88dd1c5f83490127c2c8b0cd7a4d8e84b035bd0c51c26e54fafc40064b5b92a7",
+      "dbSha256": "412a444ba91d6ea315c5dcd8b8f2117311d5655ae1a94baefb0d82d5c47f512d",
+      "database": "v1",
+      "money": 778,
+      "hull": 42,
+      "packages": {
+        "sugar": 15
+      }
+    },
+    {
+      "stage": "backup_fault",
+      "checks": 8,
+      "logSha256": "ccf530d0d818e8687070f6a043d4d60a5c5aedeae3f6168ae4e1712bf118c826",
+      "dbSha256": "dfc8a9acab28b4f90871df1c7e7d14bd0a4a610c933ad83441c32528e3d51e9b",
+      "database": "v2",
+      "money": 777,
+      "hull": 42,
+      "packages": {
+        "sugar": 15
+      }
+    },
+    {
+      "stage": "migration",
+      "checks": 8,
+      "logSha256": "07f1b6ef97bd8a311f03550a5a565f0e5652194c0822c6954fe21a8f219d3767",
+      "dbSha256": "c8d128623f82f78bf50c9cbfc3e6d6f432ff835875a89f7670c4adaf4e2cfbae",
+      "database": "v1",
+      "money": 777,
+      "hull": 42,
+      "packages": {
+        "sugar": 15
+      }
+    },
+    {
+      "stage": "v1_upgrade",
+      "checks": 6,
+      "logSha256": "b7803974c49fd75edd50ec7d6efac920662bbe70aa407502cf28a1c1560c7df2",
+      "dbSha256": "16ed9302a8a9c7801a17a48727eade5d728f823e6d8a9814dbdfb747e92c3f53",
+      "database": "v3",
+      "money": 777,
+      "hull": 42,
+      "packages": {
+        "sugar": 15
+      }
+    },
+    {
+      "stage": "v2_upgrade",
+      "checks": 6,
+      "logSha256": "814f94b0fc3e6e69ff424b7e4129679efd35358e1bed09cbb05733d11c584cbe",
+      "dbSha256": "694ba59560f2367fa4fca245036f633b124bad70a2f119df2da0d8d76c13556a",
+      "database": "v3",
+      "money": 777,
+      "hull": 42,
+      "packages": {
+        "sugar": 15
+      }
+    },
+    {
+      "stage": "v2_replace",
+      "checks": 7,
+      "logSha256": "c5a17e1cea5e817645fbaecfc407fecdef2311c2b440f0d3b77ae1723dc7844c",
+      "dbSha256": "d88b1ecd99a668832f560d730c97f54149ee27c9699eae36da9fb29ee4964430",
+      "database": "v3",
+      "money": 500,
+      "hull": 60,
+      "packages": {}
+    },
+    {
+      "stage": "corrupt",
+      "checks": 5,
+      "logSha256": "a068abc4111f882a363136813123d7b2d8a2bcc06a23e4907a94572cc3a7959a",
+      "dbSha256": "e583a40df3c5cff44745657c50de7cdeb096dd9be192b95763a4db70a058daf1",
+      "database": "synthetic damage"
+    },
+    {
+      "stage": "future",
+      "checks": 5,
+      "logSha256": "28a4a2025405292f603017e8ab3319a34ae229a4ed3069889f236d5491aafe9f",
+      "dbSha256": "6083039975659b68f1edd7a0740ef97d8244e6220b1b85405a79dd6064a8cc7a",
+      "database": "v999"
+    },
+    {
+      "stage": "changed",
+      "checks": 6,
+      "logSha256": "a1197e3c4233978527075ae5761c56833c84df9560f8141dfe90df37cd4c76ca",
+      "dbSha256": "e583a40df3c5cff44745657c50de7cdeb096dd9be192b95763a4db70a058daf1",
+      "database": "synthetic damage"
+    },
+    {
+      "stage": "missing",
+      "checks": 6,
+      "logSha256": "35f19c3323f1cd2ce580f47057f9640b587c99275ab8c3035cf88fbc590a5979",
+      "dbSha256": "-",
+      "database": "absent"
+    },
+    {
+      "stage": "throw",
+      "checks": 6,
+      "logSha256": "67e6ab3def8eb6a5831575e715a37bde2d86395596ba2cdeb6961d1c49a77ea6",
+      "dbSha256": "9eab80c18c6f99330a3edd8d9db4109a6aeb029ff46fdf9456c8c44709209329",
+      "database": "v3"
+    },
+    {
+      "stage": "null",
+      "checks": 6,
+      "logSha256": "8f981ea1c345ea2c82e6131816a685db40dffbeca1e865d7298819ad89241053",
+      "dbSha256": "9eab80c18c6f99330a3edd8d9db4109a6aeb029ff46fdf9456c8c44709209329",
+      "database": "v3"
+    },
+    {
+      "stage": "return_fault",
+      "checks": 5,
+      "logSha256": "a44ea11cce31da8c83718edd7fa9daec96ea4384d66fe4231c385ad40aeb755a",
+      "dbSha256": "6c8667ca20e2b86a4bb0b0dd8aa8cf8ece4d1fa21bd162b83fd6efdbd1ed2fef",
+      "database": "v3"
+    },
+    {
+      "stage": "replace",
+      "checks": 6,
+      "logSha256": "8a1ed29b7943b2e95e1ad6d863adab6b8e32f5d0c1a765ee082d4a4b73751a75",
+      "dbSha256": "901646eb7d5409fb62aa77ce8ab3aafec05c42488493ca4115ad4ef0dc831e24",
+      "database": "v3"
+    }
+  ],
+  "backupCopies": [
+    {
+      "version": 2,
+      "sha256": "5e8b2c52cf7718423d5981a9caf024b683cba4452c95f934ce0a2d8461475ded"
+    },
+    {
+      "version": 1,
+      "sha256": "8c4d04e1d8d7192518d2d1ea505015917ce1a21b64253a80588aacd95a1f1e32"
+    },
+    {
+      "version": 1,
+      "sha256": "66b6216707afc7bb07a09a6a9571baac2c3c17d83ecf06a4d1af92025c96cac7"
+    },
+    {
+      "version": 2,
+      "sha256": "5e8b2c52cf7718423d5981a9caf024b683cba4452c95f934ce0a2d8461475ded"
+    }
+  ]
+}

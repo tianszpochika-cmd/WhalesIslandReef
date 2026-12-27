@@ -1,0 +1,42 @@
+Passed!  - Failed:     0, Passed:   135, Skipped:     0, Total:   135, Duration: 6 s - Verify.dll (net9.0)
+PASS real Persist transaction
+PASS unmodified v2 Preview=NewerVersion, Load=false, NewGame rejected, unchanged bytes
+PASS read full committed save
+PASS receipt -139
+PASS idempotent replay
+PASS two members with separate events
+PASS clock, actor, sail, anchored, cargo and mass
+PASS single receipt, 361 + 6132 + 7 = 6500
+PASS plain Save preserves journal
+PASS read full committed save
+PASS receipt -139
+PASS idempotent replay
+PASS two members with separate events
+PASS clock, actor, sail, anchored, cargo and mass
+PASS single receipt, 361 + 6132 + 7 = 6500
+PASS plain Save preserves journal
+PASS read full committed save
+PASS receipt -139
+PASS idempotent replay
+PASS two members with separate events
+PASS clock, actor, sail, anchored, cargo and mass
+PASS single receipt, 361 + 6132 + 7 = 6500
+PASS plain Save preserves journal
+PASS read full committed save
+PASS prepared
+PASS barrier
+CAS Committed
+Retry Replay
+PASS read full committed save
+PASS prepared
+PASS barrier
+CAS Conflict
+Retry Replay
+PASS read full committed save
+PASS one committed race receipt
+PASS two members with separate events
+PASS clock, actor, sail, anchored, cargo and mass
+PASS single receipt, 361 + 6132 + 7 = 6500
+PASS plain Save preserves journal
+ALL COLD CHECKS PASSED
+PASS candidate was reconstructed in a fresh directory and verified

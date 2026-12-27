@@ -1,0 +1,42 @@
+[
+  {
+    "case": "duplicate output",
+    "reject": "[WinError 183] \u5f53\u6587\u4ef6\u5df2\u5b58\u5728\u65f6\uff0c\u65e0\u6cd5\u521b\u5efa\u8be5\u6587\u4ef6\u3002"
+  },
+  {
+    "case": "inside repository",
+    "reject": "Unexpected player or save"
+  },
+  {
+    "case": "unmarked player",
+    "reject": "Unexpected player or save"
+  },
+  {
+    "case": "single missing input",
+    "reject": "Input skipped a physics step"
+  },
+  {
+    "case": "2x false timing",
+    "reject": "Input clock did not run in real time"
+  },
+  {
+    "case": "impossible rudder",
+    "reject": "Out-of-range sailing command"
+  },
+  {
+    "case": "discontinuous motion",
+    "reject": "Discontinuous movement"
+  },
+  {
+    "case": "incorrect snapshot stage",
+    "reject": "Unexpected balance"
+  },
+  {
+    "case": "93 changed valid inputs near port",
+    "reject": "Step 2206 Blocked"
+  },
+  {
+    "case": "100 changed valid inputs at sea",
+    "reject": "Ocean checkpoint drift"
+  }
+]

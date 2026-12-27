@@ -1,0 +1,51 @@
+A04-08 | detached preview fixture | Windows x64 Mono | D3D11 | 1280 x 720 | simulation frames only
+Scene stores exponential fog as enabled before build to keep FOG_EXP
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+[A0408] Bound Assets/Scenes/AtmospherePreview.unity
+[A0408] Build Succeeded Errors=0 Warnings=0
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+[A0408] GPU=NVIDIA GeForce RTX 4070 Ti
+[A0408] before-beach tick=10000 seed=68 hour=12.00 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] before-sky tick=24500 seed=68 hour=17.80 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] before-night tick=40000 seed=68 hour=0.00 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] before-rain tick=3000 seed=68 hour=9.20 kind=Rain rain=1.000 speed=8.000 fog=0.0003260 rainActive=False
+[A0408] morning tick=0 seed=68 hour=8.00 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] noon tick=10000 seed=68 hour=12.00 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] sunset tick=24500 seed=68 hour=17.80 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] night tick=40000 seed=68 hour=0.00 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] rain tick=3000 seed=68 hour=9.20 kind=Rain rain=1.000 speed=8.000 fog=0.0021733 rainActive=True
+[A0408] paused tick=3000 seed=68 hour=9.20 kind=Rain rain=1.000 speed=8.000 fog=0.0021733 rainActive=True
+[A0408] dry-test tick=3000 seed=68 hour=9.20 kind=Rain rain=1.000 speed=8.000 fog=0.0021733 rainActive=False
+[A0408] rain-next tick=3001 seed=68 hour=9.20 kind=Rain rain=1.000 speed=8.000 fog=0.0021733 rainActive=True
+[A0408] gale tick=3000 seed=71 hour=9.20 kind=Gale rain=0.250 speed=14.000 fog=0.0009314 rainActive=True
+[A0408] beach tick=10000 seed=68 hour=12.00 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] beach-rain tick=3000 seed=68 hour=9.20 kind=Rain rain=1.000 speed=8.000 fog=0.0021733 rainActive=True
+[A0408] fog-off tick=3000 seed=68 hour=9.20 kind=Rain rain=1.000 speed=8.000 fog=0.0021733 rainActive=True
+[A0408] sky tick=24500 seed=68 hour=17.80 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] nightshore tick=40000 seed=68 hour=0.00 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] moon tick=40000 seed=68 hour=0.00 kind=Clear rain=0.000 speed=4.000 fog=0.0003260 rainActive=False
+[A0408] rain-replay tick=3000 seed=68 hour=9.20 kind=Rain rain=1.000 speed=8.000 fog=0.0021733 rainActive=True
+[A0408] Release errors=0
+rain/dry-test maxAbsDiff=92 changed=6820 above4=4592
+  rain: meanChannel=85.75 clippedAny254=0.000% clippedAll250=0.000%
+  dry-test: meanChannel=85.66 clippedAny254=0.000% clippedAll250=0.000%
+rain/paused maxAbsDiff=0 changed=0 above4=0
+  rain: meanChannel=85.75 clippedAny254=0.000% clippedAll250=0.000%
+  paused: meanChannel=85.75 clippedAny254=0.000% clippedAll250=0.000%
+rain/rain-next maxAbsDiff=98 changed=138511 above4=8917
+  rain: meanChannel=85.75 clippedAny254=0.000% clippedAll250=0.000%
+  rain-next: meanChannel=85.76 clippedAny254=0.000% clippedAll250=0.000%
+rain/rain-replay maxAbsDiff=0 changed=0 above4=0
+  rain: meanChannel=85.75 clippedAny254=0.000% clippedAll250=0.000%
+  rain-replay: meanChannel=85.75 clippedAny254=0.000% clippedAll250=0.000%
+beach-rain/fog-off maxAbsDiff=9 changed=254300 above4=30368
+  beach-rain: meanChannel=86.53 clippedAny254=0.000% clippedAll250=0.000%
+  fog-off: meanChannel=86.02 clippedAny254=0.000% clippedAll250=0.000%
+before-night/night maxAbsDiff=186 changed=908734 above4=773242
+  before-night: meanChannel=22.80 clippedAny254=0.000% clippedAll250=0.000%
+  night: meanChannel=36.05 clippedAny254=0.000% clippedAll250=0.000%
+before-beach/beach maxAbsDiff=168 changed=911243 above4=876052
+  before-beach: meanChannel=144.07 clippedAny254=9.607% clippedAll250=0.004%
+  beach: meanChannel=136.47 clippedAny254=0.063% clippedAll250=0.000%

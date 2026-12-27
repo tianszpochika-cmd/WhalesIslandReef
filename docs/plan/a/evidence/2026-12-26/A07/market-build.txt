@@ -1,0 +1,12 @@
+Temporary C# market laboratory, outside Unity project. New synthetic SQLite schema for test only.
+SDK 9.0.304. Project target net9.0 / LangVersion 9.0 / checked overflow on.
+Runtime Microsoft.NETCore.App 9.0.8
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:15.53
+Command: dotnet build Trade.csproj --nologo; then bin/Debug/net9.0/Trade.exe
+PlayerState.CreateNew / ShipState.CreateNew / ShipTypeSeed.Find / FishingBoat / WeatherClock / SaveJson / SqliteDb / SqliteNative match game source.
+Tests do not invoke production SaveSystem or read a player DB. Mocked location, reachability, market events and damaged hull are isolated inputs.

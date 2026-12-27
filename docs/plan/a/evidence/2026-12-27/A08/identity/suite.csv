@@ -1,0 +1,23 @@
+﻿node,index,scenario,result,elapsedMs
+v20.19.5,1,one-use mock Steam and internal email login share a real active identity,Passed,1428.438
+v20.19.5,2,typed web client and game client use the same loopback contract without billing local turns,Passed,662.1948
+v20.19.5,3,"cross-character, unapproved fields, empty, malformed, oversized and duplicated input never reach replay",Passed,683.4698
+v20.19.5,4,internal synthetic credit and consumption refund replay across two independent DB connections,Passed,802.058
+v20.19.5,5,"recorded quota, missing funds, demo restriction and monthly/day points fail before inference",Passed,1459.728
+v20.19.5,6,RPM and the two-attempt token ceiling throttle early and do not create consumption,Passed,937.0217
+v20.19.5,7,"invalid twice, disconnection and timeout use free template and preserve reply header",Passed,1256.8687
+v20.19.5,8,"one live slot per user, another user proceeds, revoked turn cannot publish",Passed,659.4911
+v20.19.5,9,concurrent refund changes the final decision and never exposes an unpaid proposal,Passed,341.8246
+v20.19.5,10,cancellation before response releases slot without posting and the next turn succeeds,Passed,395.2932
+v20.19.5,11,"UTC report matches all wallet movements, validated turns and usage with no private audit fields",Passed,19.9998
+v22.14.0,1,one-use mock Steam and internal email login share a real active identity,Passed,1720.6334
+v22.14.0,2,typed web client and game client use the same loopback contract without billing local turns,Passed,923.0773
+v22.14.0,3,"cross-character, unapproved fields, empty, malformed, oversized and duplicated input never reach replay",Passed,975.1197
+v22.14.0,4,internal synthetic credit and consumption refund replay across two independent DB connections,Passed,1059.8514
+v22.14.0,5,"recorded quota, missing funds, demo restriction and monthly/day points fail before inference",Passed,2120.133
+v22.14.0,6,RPM and the two-attempt token ceiling throttle early and do not create consumption,Passed,1468.1571
+v22.14.0,7,"invalid twice, disconnection and timeout use free template and preserve reply header",Passed,1347.1723
+v22.14.0,8,"one live slot per user, another user proceeds, revoked turn cannot publish",Passed,1019.0255
+v22.14.0,9,concurrent refund changes the final decision and never exposes an unpaid proposal,Passed,471.8028
+v22.14.0,10,cancellation before response releases slot without posting and the next turn succeeds,Passed,513.7413
+v22.14.0,11,"UTC report matches all wallet movements, validated turns and usage with no private audit fields",Passed,19.658

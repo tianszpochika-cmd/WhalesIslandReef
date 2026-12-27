@@ -299,7 +299,7 @@ assets/                       # 全局共享素材库（git-lfs 跟踪）
 3. ✅ **token 商业模型定案**（DeepSeek 双轨）→ `docs/server/TOKEN_SYSTEM.md`
 4. ✅ 契约基础（agent-reply.schema.json + openapi/v1.yaml）
 5. ✅ **M0 数据模型定稿**（Player/Ship/CrewAgent/TraitDef/ShipTypeDef）→ `docs/game/design/DATA_MODELS.md`
-6. ⬜ Unity 工程初始化 → 按 SETUP.md 开工（M0 验证段；AgentCore 扩展 traits/culture/role 随工程进行）
+6. Unity 工程已在 `game/` 初始化。2026-12-26 本机复核与后续工作见 [A 系列总览](plan/a/A00-总览与执行顺序.md)，现有目录与目标架构的差异见 [A10](plan/a/A10-设计分歧与外部依赖.md)。
 
 ---
 

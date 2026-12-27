@@ -1,0 +1,48 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using Whalebone.Systems.Save;
+using Whalebone.Systems.Survival;
+
+namespace Ration.Tools
+{
+    public sealed class ReadBench
+    {
+        [Test] public void OpenPanelCost()
+        {
+            var sample = new Save.Tests.RationSummaryTests();
+            try
+            {
+                sample.Begin();
+                var flags = BindingFlags.NonPublic | BindingFlags.Instance;
+                var host = (SaveSystem.SavedSupplyHost)typeof(Save.Tests.RationSummaryTests).GetField("host", flags).GetValue(sample);
+                var path = SaveSystem.ResolveDbPath();
+                Assert.AreEqual(SupplyStatus.Applied, host.Execute("first", SupplyAction.Fruit).Status);
+                typeof(Save.Tests.RationSummaryTests).GetMethod("MoveTo", flags).Invoke(sample, new object[]{5 * SupplyRules.FoodInterval});
+                Assert.AreEqual(SupplyStatus.Applied,host.Advance().Status);
+                var before = File.ReadAllBytes(path);
+                var revision = GameState.Revision;
+                var data = new string[25];
+                for (int i=0;i<32;i++) {
+                    long bytes = GC.GetAllocatedBytesForCurrentThread();
+                    long begin = Stopwatch.GetTimestamp();
+                    var read = SaveSystem.ReadRations(host);
+                    long delta = Stopwatch.GetTimestamp()-begin;
+                    long allocated = GC.GetAllocatedBytesForCurrentThread()-bytes;
+                    Assert.AreEqual(RationHistoryStatus.Ready,read.Status);
+                    Assert.AreEqual(3,read.Rounds.Count);
+                    Assert.AreEqual(5,read.TotalRounds);
+                    if(i>=7)data[i-7]=FormattableString.Invariant($"{i-6},{delta*1000d/Stopwatch.Frequency:F6},{allocated},{before.Length}");
+                }
+                Assert.AreEqual(revision, GameState.Revision);
+                CollectionAssert.AreEqual(before, File.ReadAllBytes(path));
+                File.WriteAllLines(Path.Combine(Path.GetTempPath(),"read-cost.csv"),
+                    new[]{"Sample,ElapsedMs,Bytes,DbSize"}.Concat(data));
+            }
+            finally { sample.End(); }
+        }
+    }
+}

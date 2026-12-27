@@ -1,0 +1,6 @@
+Run,Case,Diagnostic
+repro,SloopFishing_ReleasedHelmCanCastOnceAndReload,Expected: True But was: False
+repro,SloopFishing_RealDeckAndTaperedEndsUseLocalCoordinates,-4.8/1.2/0 Expected: True But was: False
+repro,SloopFishing_HelmShoreAndUnanchoredStayBlocked,Expected: AnchorFirst But was: WrongPlace
+boundary,ShoreCannotSeparateFromSloop,Expected: False But was: True
+all,"Voyage_RoundTripKeepsModeClockAndPose(""shore"")",System.InvalidOperationException : 岸上快照缺少可返回的船只泊位

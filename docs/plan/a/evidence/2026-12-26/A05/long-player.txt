@@ -1,0 +1,74 @@
+Windows x64 / Unity 6000.0.80f1 / Mono / D3D11 / 1280x720 / logical seed 68
+Isolated start-of-task revision, prior to Q09 integration. Stage and camera input via Input System. No OS key injection.
+
+build-1.log
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Driver:   32.0.16.2147
+[VoyageBuild] Succeeded error=0 warning=0
+
+long-1.log
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Driver:   32.0.16.2147
+[LongSailing] GPU=NVIDIA GeForce RTX 4070 Ti
+[LongSailing] pier tick=14 x=0.000 z=3.450 heading=90.000 speed=0.000 sky=Clear
+[LongSailing] board tick=266 x=0.000 z=3.450 heading=90.000 speed=0.000 sky=Clear
+[LongSailing] beyond-pier tick=1413 x=16.466 z=4.436 heading=90.000 speed=1.061 sky=Clear
+[LongSailing] turn tick=1575 x=19.689 z=5.103 heading=30.905 speed=0.918 sky=Clear
+[LongSailing] reefed tick=1761 x=21.409 z=6.890 heading=26.832 speed=0.000 sky=Clear
+[LongSailing] east-anchor tick=3031 x=16.455 z=15.931 heading=330.497 speed=0.000 sky=Rain
+[LongSailing] west-anchor tick=5630 x=-16.322 z=16.043 heading=267.339 speed=0.000 sky=Clear
+[LongSailing] approach-anchor tick=7158 x=-16.419 z=3.537 heading=179.268 speed=0.000 sky=Clear
+[LongSailing] home-anchor tick=8966 x=0.036 z=3.425 heading=89.751 speed=0.000 sky=Clear
+[LongSailing] landed tick=9193 x=0.036 z=3.425 heading=89.751 speed=0.000 sky=Clear
+[LongSailing] DONE long
+
+build-3.log
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Driver:   32.0.16.2147
+[VoyageBuild] Succeeded error=0 warning=0
+
+save-3.log
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Driver:   32.0.16.2147
+[LongSailing] GPU=NVIDIA GeForce RTX 4070 Ti
+[LongSailing] pier tick=14 x=0.000 z=3.450 heading=90.000 speed=0.000 sky=Clear
+[LongSailing] board tick=265 x=0.000 z=3.450 heading=90.000 speed=0.000 sky=Clear
+[LongSailing] beyond-pier tick=1413 x=16.479 z=4.436 heading=90.000 speed=1.061 sky=Clear
+[LongSailing] checkpoint tick=1415
+[LongSailing] DONE save
+
+continue-3.log
+Initialize engine version: 6000.0.80f1 (2dfd32957da2)
+Forcing GfxDevice: Direct3D 11
+    Renderer: NVIDIA GeForce RTX 4070 Ti (ID=0x2782)
+    Driver:   32.0.16.2147
+[LongSailing] GPU=NVIDIA GeForce RTX 4070 Ti
+[LongSailing] resumed tick=1430 x=16.840 z=4.452 heading=90.000 speed=1.064 sky=Clear
+[LongSailing] turn tick=1622 x=20.717 z=5.152 heading=30.638 speed=0.919 sky=Clear
+[LongSailing] reefed tick=1807 x=22.426 z=6.938 heading=26.557 speed=0.000 sky=Clear
+[LongSailing] east-anchor tick=3125 x=16.460 z=15.937 heading=325.714 speed=0.000 sky=Rain
+[LongSailing] west-anchor tick=5702 x=-16.321 z=15.964 heading=272.471 speed=0.000 sky=Clear
+[LongSailing] approach-anchor tick=7236 x=-16.396 z=3.539 heading=180.346 speed=0.000 sky=Clear
+[LongSailing] home-anchor tick=9077 x=0.111 z=3.404 heading=89.795 speed=0.000 sky=Clear
+[LongSailing] landed tick=9303 x=0.111 z=3.404 heading=89.795 speed=0.000 sky=Clear
+[LongSailing] DONE continue
+
+Cold build against the in-progress integration workspace halted at HarborGatewayClient.cs CS0246 missing ICancellableLLMClient. The failed build never launched a player. Both successful probes used the initial snapshot.
+
+OK ticks=9289 gap=0.120m events=384 frames=11
+Source hashes for the tested copy, excludes temporary DB and PlayerPrefs bindings
+1C4E2CE63BE4070F9DAEDC7BEF89C5CF6C36DF2AA7F1EF20EA3788B4F5072D8D Assets/Scenes/InitialHarbor.unity
+C3B755680C1E4F1CD8EDF35A5F78FC0F2FC95FED10C98A28F46C2234EDC34FAC Assets/Scripts/Gameplay/HarborVoyage.cs
+45D9960A994142424EE6A2916F06FC58F0A63792F02AF6C152650A515F614CA6 Assets/Scripts/Gameplay/HarborWalker.cs
+BE106E90653B2D7A65516EA91C3F389A3F917E12C04C3386E44D3A76BEF058D9 Assets/Scripts/Gameplay/CameraFollow.cs
+C4D9037A69885CD044E710C584DE3E844D38C86F3F8E22008E1C9F5816183DF8 Assets/Scripts/Systems/Navigation/FishingBoat.cs
+CFC91BF369445337761AF6E59CF563D2249B6786C2523B8CAA38330E39676CDA Assets/Scripts/Systems/Navigation/WeatherClock.cs
+B5A510EEF4D8D92E0B3BFE7FD59A7534D030BE9AD83BFDF7B8CBF598BED542D7 Assets/Scripts/Systems/Navigation/SeaSampler.cs

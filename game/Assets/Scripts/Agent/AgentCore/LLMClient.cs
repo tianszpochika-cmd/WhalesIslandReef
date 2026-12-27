@@ -1,13 +1,16 @@
+using System.Threading;
+using Whalebone.Systems.Crew;
+using System.Threading.Tasks;
+#if !UNITY_5_3_OR_NEWER
 using System;
 using System.Net.Http;
 using System.Text;
-using System.Threading.Tasks;
+using System.Text.Json;
+#endif
 
 namespace Whalebone.Agent
 {
-    // ============================================================
-    // LLM 统一接口：本地(默认) + 云端(增强) + 模板兜底，自动降级
-    // ============================================================
+    /// <summary>仅返回原始候选文本，解析与提交在 DialogueSession 内完成。</summary>
     public interface ILLMClient
     {
         string Name { get; }
@@ -15,154 +18,92 @@ namespace Whalebone.Agent
         Task<string> CompleteAsync(string system, string user);
     }
 
-    // ---- 本地 Ollama（离线、零成本、默认优先）----
-    public class OllamaClient : ILLMClient
+    /// <summary>支持主动中断的传输可选实现，避免停止等待后上游仍长时间占用资源。</summary>
+    public interface ICancellableLLMClient : ILLMClient
+    {
+        /// <summary>取消令牌覆盖整轮请求的等待、重试和超时。</summary>
+        Task<string> CompleteAsync(string system, string user, CancellationToken token);
+    }
+
+#if !UNITY_5_3_OR_NEWER
+    /// <summary>本机 CLI 诊断专用。游戏构建不含上游接口和凭据。</summary>
+    public sealed class OllamaClient : ICancellableLLMClient, IDisposable
     {
         public string Name => "Ollama(" + Model + ")";
         public bool Available { get; private set; }
-
-        public string BaseUrl;
-        public string Model;
-
+        public string Model { get; }
         private readonly HttpClient _http;
-        private const int TimeoutSeconds = 25;
 
+        /// <summary>绑定回环服务，拒绝外网地址和自动重定向。</summary>
         public OllamaClient(string baseUrl = "http://127.0.0.1:11434", string model = "qwen2.5:3b")
         {
-            BaseUrl = baseUrl;
+            var endpoint = new Uri(baseUrl, UriKind.Absolute);
+            if (!endpoint.IsLoopback || endpoint.Scheme != Uri.UriSchemeHttp)
+                throw new ArgumentException("Ollama 诊断仅支持 HTTP 回环地址。", nameof(baseUrl));
             Model = model;
-            _http = new HttpClient { Timeout = TimeSpan.FromSeconds(TimeoutSeconds) };
+            _http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false })
+            {
+                BaseAddress = endpoint,
+                Timeout = TimeSpan.FromSeconds(25)
+            };
         }
 
-        /// <summary>探测本地服务是否在运行（App 启动时调用一次即可）。</summary>
+        /// <summary>探测服务是否可访问。</summary>
         public async Task<bool> ProbeAsync()
         {
             try
             {
-                var resp = await _http.GetAsync(BaseUrl + "/api/tags");
-                Available = resp.IsSuccessStatusCode;
+                using var response = await _http.GetAsync("/api/tags");
+                Available = response.IsSuccessStatusCode;
             }
-            catch { Available = false; }
+            catch (HttpRequestException) { Available = false; }
+            catch (OperationCanceledException) { Available = false; }
             return Available;
         }
 
-        public async Task<string> CompleteAsync(string system, string user)
+        /// <summary>仅读取 message.content，拒绝损坏的上游信封。</summary>
+        public Task<string> CompleteAsync(string system, string user)
+            => CompleteAsync(system, user, CancellationToken.None);
+
+        /// <summary>支持取消诊断连接和响应体读取。</summary>
+        public async Task<string> CompleteAsync(string system, string user, CancellationToken token)
         {
-            var body = "{\"model\":\"" + Model + "\",\"stream\":false,\"messages\":[" +
-                       "{\"role\":\"system\",\"content\":" + JsonEscape(system) + "}," +
-                       "{\"role\":\"user\",\"content\":" + JsonEscape(user) + "}]}";
-            var resp = await _http.PostAsync(BaseUrl + "/api/chat",
-                new StringContent(body, Encoding.UTF8, "application/json"));
-            resp.EnsureSuccessStatusCode();
-            string text = await resp.Content.ReadAsStringAsync();
-            // 提取 message.content 字段
-            string content = MiniJson.GetString(text, "content");
-            return content ?? text;
-        }
-
-        private static string JsonEscape(string s)
-        {
-            if (s == null) return "\"\"";
-            return "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", "\\n").Replace("\r", "\\r") + "\"";
-        }
-    }
-
-    // ---- 云端 DeepSeek（OpenAI 兼容接口；Key 为空则不可用）----
-    public class DeepSeekClient : ILLMClient
-    {
-        public string Name => "DeepSeek";
-        public bool Available => !string.IsNullOrEmpty(ApiKey);
-
-        public string ApiKey;
-        public string Model = "deepseek-chat";
-
-        private readonly HttpClient _http;
-        private const int TimeoutSeconds = 40;
-
-        public DeepSeekClient(string apiKey)
-        {
-            ApiKey = apiKey;
-            _http = new HttpClient { Timeout = TimeSpan.FromSeconds(TimeoutSeconds) };
-            _http.DefaultRequestHeaders.Add("Authorization", "Bearer " + ApiKey);
-        }
-
-        public async Task<string> CompleteAsync(string system, string user)
-        {
-            var body = "{\"model\":\"" + Model + "\",\"messages\":[" +
-                       "{\"role\":\"system\",\"content\":" + JsonEscape(system) + "}," +
-                       "{\"role\":\"user\",\"content\":" + JsonEscape(user) + "}]}";
-            var resp = await _http.PostAsync("https://api.deepseek.com/chat/completions",
-                new StringContent(body, Encoding.UTF8, "application/json"));
-            resp.EnsureSuccessStatusCode();
-            string text = await resp.Content.ReadAsStringAsync();
-            // choices[0].message.content
-            int idx = text.IndexOf("\"content\"", StringComparison.Ordinal);
-            if (idx < 0) return text;
-            return MiniJson.GetString(text.Substring(idx), "content") ?? text;
-        }
-
-        private static string JsonEscape(string s)
-        {
-            if (s == null) return "\"\"";
-            return "\"" + s.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", "\\n").Replace("\r", "\\r") + "\"";
-        }
-    }
-
-    // ---- 路由器：本地优先 → 云端兜底 → 抛异常（由上层模板兜底）----
-    public class LLMRouter : ILLMClient
-    {
-        public string Name => "Router";
-        public bool Available => true;
-
-        private readonly ILLMClient _local;
-        private readonly ILLMClient _cloud;
-
-        public LLMRouter(ILLMClient local, ILLMClient cloud)
-        {
-            _local = local; _cloud = cloud;
-        }
-
-        public async Task<string> CompleteAsync(string system, string user)
-        {
-            if (_local != null && _local.Available)
+            var body = JsonSerializer.Serialize(new
             {
-                try { return await _local.CompleteAsync(system, user); }
-                catch { /* 本地失败，尝试云端 */ }
-            }
-            if (_cloud != null && _cloud.Available)
+                model = Model, stream = false,
+                messages = new[] { new { role = "system", content = CrewAgent.BuildCliPrompt(system) }, new { role = "user", content = user } }
+            });
+            using var request = new StringContent(body, Encoding.UTF8, "application/json");
+            using var response = await _http.PostAsync("/api/chat", request, token);
+            response.EnsureSuccessStatusCode();
+            try
             {
-                try { return await _cloud.CompleteAsync(system, user); }
-                catch { /* 云端也失败 */ }
+                using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token));
+                if (doc.RootElement.ValueKind == JsonValueKind.Object
+                    && doc.RootElement.TryGetProperty("message", out var message)
+                    && message.ValueKind == JsonValueKind.Object
+                    && message.TryGetProperty("content", out var content)
+                    && content.ValueKind == JsonValueKind.String)
+                    return content.GetString();
             }
-            throw new InvalidOperationException("no_llm_available");
+            catch (JsonException) { /* 坏信封与空响应均按无效候选处理。 */ }
+            return null;
         }
-    }
 
-    // ---- 模板兜底：任何模型不可用时，保证游戏仍可玩 ----
+        /// <summary>关闭诊断连接。</summary>
+        public void Dispose() => _http.Dispose();
+    }
+#endif
+
+    /// <summary>离线模板不改变好感，也不宣称任何指令已执行。</summary>
     public static class TemplateFallback
     {
-        private static readonly string[] Replies =
+        /// <summary>返回与角色相关的中性台词，不在船员间共享可变计数器。</summary>
+        public static AgentReply Reply(CrewMember member, string playerInput)
         {
-            "…(嘟囔着摇了摇头，没有接话)",
-            "这事改天再说吧，眼下还有活要干。",
-            "海风太大，我啥也没听清。",
-            "嗯…你说了算，船长。"
-        };
-
-        private static int _idx = 0;
-
-        public static AgentReply Reply(PersonaDefinition persona, string playerInput)
-        {
-            string text = Replies[_idx % Replies.Length];
-            _idx++;
-            return new AgentReply
-            {
-                Speech = text,
-                Emotion = Emotion.Neutral,
-                AffinityChange = 0f,
-                Action = "none",
-                ActionArgs = new string[0]
-            };
+            return AgentReply.Template(member.Role == "helmsman"
+                ? "我得先看着航向，船长。"
+                : "海风太大，我没听清，船长。");
         }
     }
 }

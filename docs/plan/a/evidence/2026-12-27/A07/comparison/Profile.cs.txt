@@ -1,0 +1,63 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Collections.Generic;
+using NUnit.Framework;
+using Whalebone.Systems.Navigation;
+
+namespace Yard.Tools
+{
+    public sealed class Profile
+    {
+        [Test]
+        public void PairMeasurements()
+        {
+            using var series = File.CreateText(Path.Combine(Path.GetTempPath(),"sailing.csv"));
+            series.WriteLine("Wind,Kg,Current,Offered,Ticks,CurrentSpeed,OfferedSpeed,CurrentMetres,OfferedMetres");
+            var baseType = HullDesign.Find("small_fishing");
+            var sloop = HullDesign.Find("sloop");
+            foreach (bool beam in new[]{false,true})
+            foreach(int kg in new[]{0,180})
+            foreach(var offered in HullDesign.All)
+            {
+                var c = new SailComparison(new HullSurvey(baseType,60,kg),new HullSurvey(offered,offered.MaxHull,kg),beam);
+                while(!c.Complete) c.Advance(256);
+                series.WriteLine(FormattableString.Invariant(
+                    $"{(beam?"beam":"following")},{kg},{baseType.Id},{offered.Id},{c.ElapsedTicks},{c.CurrentSpeed:R},{c.OfferedSpeed:R},{c.CurrentMetres:R},{c.OfferedMetres:R}"));
+            }
+            using var times = File.CreateText(Path.Combine(Path.GetTempPath(),"budget.csv"));
+            times.WriteLine("Wind,Batch,Runs,FullBatches,TailTicks,Frames,MedianUs,P95Us,MaxUs,ManagedBytes,SetupBytesPerPair");
+            var one = new HullSurvey(baseType,60,180);
+            var two = new HullSurvey(sloop,150,180);
+            foreach(int batch in new[]{128,256,512})
+            foreach(bool beam in new[]{false,true})
+            {
+                var duration = new List<long>(1024);
+                const int rounds = 7;
+                long allocated=0, setup=0;
+                for(int run=0;run<rounds;run++)
+                {
+                    long initial = GC.GetAllocatedBytesForCurrentThread();
+                    var c = new SailComparison(one,two,beam);
+                    setup += GC.GetAllocatedBytesForCurrentThread()-initial;
+                    while(!c.Complete)
+                    {
+                        int before = c.ElapsedTicks;
+                        long bytes = GC.GetAllocatedBytesForCurrentThread();
+                        long mark = Stopwatch.GetTimestamp();
+                        c.Advance(batch);
+                        long ticks = Stopwatch.GetTimestamp()-mark;
+                        allocated += GC.GetAllocatedBytesForCurrentThread()-bytes;
+                        if(c.ElapsedTicks-before==batch) duration.Add(ticks);
+                    }
+                    Assert.AreEqual(15000,c.ElapsedTicks);
+                }
+                Assert.AreEqual(0,allocated);
+                duration.Sort();
+                double Time(double q) => duration[(int)Math.Ceiling(q*duration.Count)-1] * 1e6 / Stopwatch.Frequency;
+                times.WriteLine(FormattableString.Invariant(
+                    $"{(beam?"beam":"following")},{batch},{rounds},{duration.Count},{15000%batch},{(15000+batch-1)/batch},{Time(.5):F3},{Time(.95):F3},{Time(1):F3},{allocated},{setup/rounds}"));
+            }
+        }
+    }
+}

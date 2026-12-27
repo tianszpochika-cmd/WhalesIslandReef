@@ -39,13 +39,13 @@ namespace Whalebone.Gameplay.UI
         public static float MusicVolume
         {
             get { return PlayerPrefs.GetFloat(KeyMusic, 0.8f); }
-            set { PlayerPrefs.SetFloat(KeyMusic, Mathf.Clamp01(value)); }
+            set { PlayerPrefs.SetFloat(KeyMusic, Mathf.Clamp01(value)); HarborAudio.Active()?.UpdateLevels(); }
         }
 
         public static float SfxVolume
         {
             get { return PlayerPrefs.GetFloat(KeySfx, 0.8f); }
-            set { PlayerPrefs.SetFloat(KeySfx, Mathf.Clamp01(value)); }
+            set { PlayerPrefs.SetFloat(KeySfx, Mathf.Clamp01(value)); HarborAudio.Active()?.UpdateLevels(); }
         }
 
         /// <summary>画质档位 0/1/2 → 低/中/高。</summary>
@@ -66,10 +66,11 @@ namespace Whalebone.Gameplay.UI
         /// <summary>把已存的设置应用到引擎（启动时调用一次）。</summary>
         public static void ApplyAll()
         {
-            // 主音量 → AudioListener（P1A：音乐/音效尚无独立 AudioSource，先统一映射）
+            HarborAudio.Active()?.UpdateLevels();
             AudioListener.volume = MasterVolume;
             // 画质
-            QualitySettings.SetQualityLevel(QualityLevel, true);
+            int last = QualitySettings.names.Length - 1;
+            if (last >= 0) QualitySettings.SetQualityLevel(Mathf.RoundToInt(last * QualityLevel / 2f), true);
         }
     }
 }

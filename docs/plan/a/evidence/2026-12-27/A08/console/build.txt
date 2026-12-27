@@ -1,0 +1,41 @@
+v22.14.0
+10.9.2
+9.0.304
+PASS generated types match the OpenAPI source
+> whalebone-console@0.1.0 test
+ok 1 - 演示登录与钱包只用契约字段、同源相对地址，忽略额度
+ok 2 - 缺字段、负数、超出安全整数或格式错误时禁止补零
+ok 3 - 拒绝、过期、断网和服务故障分别处理，不回显返回内容
+# tests 3
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 440.9287
+> whalebone-console@0.1.0 typecheck
+> tsc --noEmit
+> whalebone-console@0.1.0 build
+> next build --webpack
+▲ Next.js 16.5.3 (webpack)
+✓ Compiled successfully in 6.7s
+✓ Generating static pages using 5 workers (2/2) in 106ms
+> whalebone-server@0.1.0 build
+> tsc -p tsconfig.json
+requests 12/12
+replies 65/65
+PASS bearerAuth JWT, 200/402/429, external AgentReply
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 91ms
+0 个警告
+0 个错误
+16.16
+Applying migration `20261226000100_accounts`
+Applying migration `20261226000200_ledger`
+All migrations have been successfully applied.
+ok 1 - A08-13 本机玩家中心 · 仅隔离测试进程
+# tests 1
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 154470.2744
+Test project cleaned. No containers, volumes or networks remain.

@@ -1,68 +1,138 @@
+using System;
+using Whalebone.Systems.Crew;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Whalebone.Agent
 {
-    // ============================================================
-    // 对话会话：玩家输入 → 组装 prompt → LLM → 结构化校验 → 数值裁决 → 写记忆
-    // 这是"重交互"的最小闭环，也是 Agent 与强逻辑层之间的唯一通道。
-    // ============================================================
-    public class DialogueSession
+    /// <summary>一个船员一次仅允许一条在途请求。重试沿用序号，只有最后一步能提交。</summary>
+    public sealed class DialogueSession : IDisposable
     {
-        private readonly CrewAgent _agent;
+        private readonly CrewMember _agent;
         private readonly ILLMClient _llm;
-        private readonly MutinyMonitor _monitor;
+        private readonly CancellationToken _conversation;
+        private readonly object _gate = new object();
+        /// <summary>最近一轮实际结算值，达到上限时可小于模型提议。</summary>
+        public float LastAffinityDelta { get; private set; }
 
-        public int MaxRetry = 1;               // JSON 解析失败重试次数
+        /// <summary>最近提交的一轮是否使用本地模板。</summary>
+        public bool LastUsedTemplate { get; private set; }
+        private long _lastRequest;
+        private bool _busy;
+        private bool _closed;
+        private readonly int _timeoutMs;
+        private readonly bool _retryInvalid;
+        private readonly Func<bool> _canCommit;
 
-        public DialogueSession(CrewAgent agent, ILLMClient llm, MutinyMonitor monitor)
+        /// <summary>本机原始候选最多重试一次。接网关时传 retryInvalid=false，由网关负责重试。</summary>
+        public DialogueSession(CrewMember agent, ILLMClient llm,
+            bool retryInvalid = true, int timeoutMs = 25000, Func<bool> canCommit = null)
         {
-            _agent = agent;
-            _llm = llm;
-            _monitor = monitor;
+            if (timeoutMs <= 0) throw new ArgumentOutOfRangeException(nameof(timeoutMs));
+            _agent = agent ?? throw new ArgumentNullException(nameof(agent));
+            _llm = llm ?? throw new ArgumentNullException(nameof(llm));
+            _timeoutMs = timeoutMs;
+            _retryInvalid = retryInvalid;
+            _canCommit = canCommit;
+            _conversation = _agent.BeginConversation();
         }
 
-        /// <summary>
-        /// 同步便捷入口（Unity 里请改用异步版 SpeakAsync 配合协程）。
-        /// </summary>
-        public AgentReply Speak(string playerInput) => SpeakAsync(playerInput).GetAwaiter().GetResult();
+        /// <summary>自动分配新序号。UI 重发同一条消息时应使用带 requestId 的重载。</summary>
+        public Task<AgentReply> SpeakAsync(string playerInput, CancellationToken token = default)
+            => SubmitAsync(playerInput, null, token);
 
-        public async Task<AgentReply> SpeakAsync(string playerInput)
+        /// <summary>调用者在同一会话内使用单调递增的正序号。重复或乱序请求在调用模型前拒绝。</summary>
+        public Task<AgentReply> SpeakAsync(string playerInput, long requestId, CancellationToken token = default)
+            => SubmitAsync(playerInput, requestId, token);
+
+        private async Task<AgentReply> SubmitAsync(string input, long? sequence, CancellationToken token)
         {
-            // 1) 数值边界：叛变预警等危险状态会改写约束（锁分支，LLM 看不到不该给的选项）
-            string boundaryNote = _monitor.BuildBoundaryNote();
-            string memorySection = _agent.Memory.BuildMemorySection();
-
-            // 2) 组装 system prompt
-            string system = _agent.Persona.BuildSystemPrompt(_agent.Stats, memorySection);
-            if (boundaryNote.Length > 0) system += "\n[注意] " + boundaryNote;
-
-            // 3) 调用 LLM（本地→云端→失败抛异常）
-            AgentReply reply = null;
-            for (int attempt = 0; attempt <= MaxRetry; attempt++)
+            if (string.IsNullOrEmpty(input)) throw new ArgumentException("对话输入为空。", nameof(input));
+            token.ThrowIfCancellationRequested();
+            CancellationTokenSource lease;
+            lock (_gate)
             {
-                string raw;
-                try { raw = await _llm.CompleteAsync(system, playerInput); }
-                catch { break; } // 模型不可用，走模板兜底
-
-                reply = AgentReply.FromJson(raw);
-                if (reply.IsValid) break;
-                reply = null;
+                if (_closed) throw new ObjectDisposedException(nameof(DialogueSession));
+                if (_busy) throw new InvalidOperationException("上一条对话仍在等待。");
+                long id = sequence ?? checked(_lastRequest + 1);
+                if (id <= _lastRequest) throw new InvalidOperationException("重复或过期的对话序号。");
+                lease = CancellationTokenSource.CreateLinkedTokenSource(_conversation, token);
+                _lastRequest = id;
+                _busy = true;
             }
 
-            // 4) 模板兜底：任何模型都失败时保证可玩
-            if (reply == null) reply = TemplateFallback.Reply(_agent.Persona, playerInput);
+            try
+            {
+                string system = CrewAgent.BuildContext(_agent);
+                AgentReply reply = await GetReplyAsync(system, input, lease.Token);
+                lock (_gate)
+                {
+                    lease.Token.ThrowIfCancellationRequested();
+                    if (_closed || (_canCommit != null && !_canCommit())) throw new OperationCanceledException();
+                    // 传输失败和解析失败只反馈给玩家，不占正式轮次或进入摘要。
+                    if (reply == null)
+                    {
+                        LastAffinityDelta = 0;
+                        LastUsedTemplate = true;
+                        return TemplateFallback.Reply(_agent, input);
+                    }
+                    LastAffinityDelta = _agent.CommitDialogue(_conversation, input, reply.Speech, reply.AffinityChange);
+                    LastUsedTemplate = false;
+                    return reply;
+                }
+            }
+            finally
+            {
+                lease.Dispose();
+                lock (_gate) _busy = false;
+            }
+        }
 
-            // 5) 数值裁决（强逻辑层）：好感度变化真实生效
-            _agent.Stats.ApplyAffinityChange(reply.AffinityChange);
+        private async Task<AgentReply> GetReplyAsync(string system, string input, CancellationToken token)
+        {
+            if (!_llm.Available) return null;
+            using var budget = CancellationTokenSource.CreateLinkedTokenSource(token);
+            budget.CancelAfter(_timeoutMs);
+            var expired = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            using var registration = budget.Token.Register(() => expired.TrySetResult(true));
+            for (int i = 0; i < (_retryInvalid ? 2 : 1); i++)
+            {
+                if (budget.IsCancellationRequested) break;
+                string raw;
+                try
+                {
+                    var request = _llm is ICancellableLLMClient cancellable
+                        ? cancellable.CompleteAsync(system, input, budget.Token)
+                        : _llm.CompleteAsync(system, input);
+                    if (await Task.WhenAny(request, expired.Task) != request)
+                    {
+                        // 老传输接口未必支持取消。观察迟到的异常，不再处理返回的数据。
+                        _ = request.ContinueWith(t => { _ = t.Exception; }, TaskContinuationOptions.OnlyOnFaulted);
+                        break;
+                    }
+                    raw = await request;
+                }
+                catch (Exception e) when (e is TimeoutException || e is OperationCanceledException
+                    || e is System.Net.Http.HttpRequestException || e is System.IO.IOException)
+                {
+                    break;
+                }
+                if (budget.IsCancellationRequested) break;
+                var reply = AgentReply.FromJson(raw);
+                if (reply.IsValid) return reply;
+            }
+            return null;
+        }
 
-            // 6) 写记忆
-            _agent.Memory.RecordDialogue(playerInput, reply.Speech);
-            if (reply.AffinityChange != 0f)
-                _agent.Memory.RecordEvent("event",
-                    "船长与" + _agent.DisplayName + "交谈，好感变化" + reply.AffinityChange.ToString("+#;-#;0"), 0.6f);
-            if (_agent.Memory.ShouldSummarize) _agent.Memory.Summarize(_llm);
-
-            return reply;
+        /// <summary>切换存档、场景或玩家时释放，任何迟到结果都不能写入数值和记忆。</summary>
+        public void Dispose()
+        {
+            lock (_gate)
+            {
+                if (_closed) return;
+                _closed = true;
+            }
+            _agent.EndConversation(_conversation);
         }
     }
 }

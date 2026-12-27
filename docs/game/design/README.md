@@ -9,7 +9,7 @@
 | `DESIGN_BOUNDARIES.md` | ★ 边界总纲（玩家/船员/AI/NPC/动物/系统间） | ✅ 已建 v1.0 |
 | `DATA_MODELS.md` | 实体与数据模型 | 🟡 骨架 |
 | `BALANCE.md` | 数值平衡基线 | 🟡 骨架 |
-| `COMBAT.md` | 战斗设计 | 🟡 骨架 |
+| [COMBAT.md](COMBAT.md) | 海战与接舷 | M2 规则草案与验收场景，未开放实战 |
 | `PROGRESSION.md` | 成长与进度 | 🟡 骨架 |
 | `SAVE_SYSTEM.md` | 存档系统实现说明（SQLite 方案/表结构/数据流） | ✅ 已建（D1-P1B） |
 

@@ -1,0 +1,40 @@
+A08-10 · 2026-12-26 · 内部账本 / 临时 PostgreSQL 16.16
+基准 master ff065e72 + 当日工作区。Node 22.14.0，npm 10.9.2，Prisma 6.19.3。
+./ops/scripts/test-local-server.ps1 -Billing
+npm 仅用离线缓存，Docker 使用已缓存的固定镜像摘要。无真实账号、客户请求、支付或外部模型。
+首次 10/10。追加窗口过期、BIGINT 精度及上界验证后，从另一空库启动。以下为最终一次运行摘录。
+package-lock.json SHA256 157150A3E44D023EBD32C8DC90FEFAE43D1DC20C0F12BECCCC73F22099016C64
+added 162 packages in 10s
+> tsc -p tsconfig.json
+PostgreSQL 127.0.0.1:55636
+Redis 127.0.0.1:55637 PONG
+NestJS http://127.0.0.1:63988 200 0.1.0
+The schema at db\schema.prisma is valid 🚀
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 125ms
+Datasource "db": PostgreSQL database "wir_billing", schema "public" at "127.0.0.1:55636"
+Applying migration `20261226000100_accounts`
+Applying migration `20261226000200_ledger`
+All migrations have been successfully applied.
+ok 1 - simulated receipt and usage replays from two connections post exactly once
+ok 2 - same IDs belong to different users, template and local cost zero
+ok 3 - insufficient balance rejects concurrent debits without overdraft
+ok 4 - refund references original movement, replay cannot credit twice or overdraw
+ok 5 - RPM boundary rejects second request and preserves replay
+ok 6 - TPM boundary rejects second request and preserves replay
+ok 7 - daily boundary rejects second request and preserves replay
+ok 8 - monthly boundary rejects second request and preserves replay
+ok 9 - disabled and missing account, demo cloud, malformed usage and zero credit rejected
+ok 10 - rolling and UTC windows expire without forgetting a past request ID
+ok 11 - BIGINT boundary preserves exact points without number conversion
+ok 12 - failed final usage insert rolls back balance, wallet version and movement before retry
+# tests 12
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 2634.7006
+
+对同一请求并行发起八次记录，跨两个 Prisma Client 检查只有一条扣点和一条用量。并发重复订单和退款各只结算一次。
+模拟扣点最后一步故障后，重新读取余额、版本、流水和用量，没有局部变更。解除临时故障约束后重试成功。
+退出码 0。独立 Compose 容器、网络和卷均已清理。另用生成的 PrismaClient 对 WalletLedger 构造参数执行 TS 编译通过。
+限制：模拟订单只含已核准合成回执，不提供真实订单生命周期、支付回调、正式 HTTP 账号权限、云路由或收费。

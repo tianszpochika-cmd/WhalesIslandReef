@@ -1,0 +1,70 @@
+--- a/game/Assets/Scripts/Gameplay/HarborWalker.cs
++++ b/game/Assets/Scripts/Gameplay/HarborWalker.cs
+@@ -45,6 +45,7 @@
+         internal Transform RightHand { get; private set; }
+         private Transform thumb, indexFinger;
+         private LimitedGrip pose;
++        private CaptainFooting footing;
+ 
+         internal void ReleaseGrip() => pose?.Restore();
+ 
+@@ -103,6 +104,7 @@
+             modelOffset = Vector3.up * (ship.InverseTransformPoint(sailor.position).y - ship.InverseTransformPoint(helm.position).y);
+             model.localPosition = modelOffset;
+             Dress(model, captainMesh, captainCoat, captainDetail, "CaptainDisplay");
++            footing = new CaptainFooting(transform, bones, walkable);
+             BindMotion();
+ 
+             Vector3 spawn = transform.position;
+@@ -435,9 +437,11 @@
+             foreach (var idleClip in merchantClips) Loop(idleClip);
+             ReleaseGrip();
+             ResetRowing?.Invoke();
++            footing.Restore();
+             motion.Evaluate(elapsed);
+             model.localPosition = modelOffset;
+             model.localRotation = Quaternion.identity;
++            if (!OnSkiff) footing.Apply(mixer.GetInputWeight(0));
+         }
+ 
+         private static void Loop(AnimationClipPlayable clip)
+--- a/game/Assets/Prefabs/Island/house_port_tavern_v1.prefab
++++ b/game/Assets/Prefabs/Island/house_port_tavern_v1.prefab
+@@ -516,7 +516,7 @@
+   m_GameObject: {fileID: 1647617995836187668}
+   serializedVersion: 2
+   m_LocalRotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+-  m_LocalPosition: {x: 0, y: 0, z: 1.91}
++  m_LocalPosition: {x: 0.42, y: 0, z: 1.91}
+   m_LocalScale: {x: 1, y: 1, z: 1}
+   m_ConstrainProportionsScale: 0
+   m_Children: []
+@@ -1249,7 +1249,7 @@
+   m_GameObject: {fileID: 3685767543767990368}
+   serializedVersion: 2
+   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+-  m_LocalPosition: {x: 0, y: 0.835, z: 1.91}
++  m_LocalPosition: {x: 0.42, y: 0.835, z: 1.91}
+   m_LocalScale: {x: 1, y: 1, z: 1}
+   m_ConstrainProportionsScale: 0
+   m_Children: []
+--- a/tools/asset-pipeline/ImportTavern.cs
++++ b/tools/asset-pipeline/ImportTavern.cs
+@@ -127,7 +127,7 @@
+         Round(solid,"CaskWestSmall",-2.252f,2.461f,.31f,.791f);
+         Round(solid,"CaskEast",2.858f,2.343f,.385f,.985f);
+         Round(solid,"CaskEastSmall",2.826f,1.544f,.316f,.831f);
+-        Round(solid,"KeeperSpace",0,1.91f,.231f,1.67f);
++        Round(solid,"KeeperSpace",.42f,1.91f,.231f,1.67f);
+         Round(solid,"GreeterSpace",-1.85f,-2.335f,.234f,1.68f);
+     }
+ 
+@@ -136,7 +136,7 @@
+         Transform a=Child(root,"Anchors");
+         Child(a,"Door",0,0,-1.76f);
+         Child(a,"BarService",0,0,.12f);
+-        Child(a,"Bartender",0,0,1.91f,180);
++        Child(a,"Bartender",.42f,0,1.91f,180);
+         Child(a,"Greeter",-1.85f,0,-2.335f,180);
+         Child(a,"SeatLeft",-2.174f,.46f,-1.012f);
+         Child(a,"SeatRight",2.174f,.46f,.48f,180);

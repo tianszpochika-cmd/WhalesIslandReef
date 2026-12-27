@@ -1,0 +1,75 @@
+A08-07 / A08-08   2026-12-26   master ff065e72 + 当前服务端修改
+Windows x64 / PowerShell 7.6.9 / Docker Desktop Linux 4.87.0 / Engine 29.7.2
+运行与回滚方式见 docs/plan/a/A08-本地服务与官网.md。只用回环、随机项目、空卷、合成账号、空 .env。
+脚本不加载 server/.env。没有业务服务调用、玩家档案、付款、上游密钥或公网监听。
+
+A08-07
+接手时 server/package-lock.json SHA256 BB75549A92E6498BAE41055395D9E9F19E8E488521B69C6E8AC90DFA8733F0FA
+%USERPROFILE%/Tools/node-v20.19.5-win-x64/node.exe + npm 10.8.2
+%ProgramFiles%/nodejs/node.exe + npm 10.9.2
+两套分别复制到独立目录。npm ci --ignore-scripts --no-audit --no-fund 后 npm run build，最初各 119 包均通过。
+首轮探针分别返回 HTTP 200，首版脚本因临时根尾斜线误判拒绝清理副本并退出 1。
+改用完整路径并规范化末尾分隔符，两次新锁文件验证均自动清理临时目录。
+Node 20.19.5 + 新锁文件 -BuildOnly，155 包，tsc 通过，NestJS http://127.0.0.1:50843 200 0.1.0，exit 0。
+Node 22.14.0 + 新锁文件 -Storage 首轮 PostgreSQL 57738 Redis 57739 HTTP 57321 均通过，exit 0。
+以下为固定镜像摘要后的 -Storage 重跑摘录。动态端口仅代表本次运行。清理时恢复环境变量的缺省/空串区分另验。
+Node C:\Program Files\nodejs\node.exe v22.14.0, npm 10.9.2
+package-lock.json SHA256 D747AFEB0D51513BB99691D503AC00A5B7BC29372D10144FB778F4E191292F19
+added 155 packages in 39s
+> tsc -p tsconfig.json
+Docker Compose version v5.4.0
+PostgreSQL 127.0.0.1:53791
+16.16
+Redis server v=7.4.12 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=97c9b7ac751c8f00
+Redis 127.0.0.1:53790 PONG
+NestJS http://127.0.0.1:53804 200 0.1.0
+The schema at db\schema.prisma is valid 🚀
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 129ms
+Datasource "db": PostgreSQL database "wir_upgrade", schema "public" at "127.0.0.1:53791"
+Applying migration `20261226000100_accounts`
+All migrations have been successfully applied.
+Datasource "db": PostgreSQL database "wir_upgrade", schema "public" at "127.0.0.1:53791"
+Applying migration `20261226000200_ledger`
+All migrations have been successfully applied.
+Datasource "db": PostgreSQL database "wir_lab", schema "public" at "127.0.0.1:53791"
+Applying migration `20261226000100_accounts`
+Applying migration `20261226000200_ledger`
+All migrations have been successfully applied.
+Datasource "db": PostgreSQL database "wir_lab", schema "public" at "127.0.0.1:53791"
+No pending migrations to apply.
+No difference detected.
+Upgrade preserved existing account, no implicit wallet or quota
+Restart and restore: 7 tables identical after repeated seed
+Source and restore: 2 x 6 invalid writes rejected, atomic rollback confirmed
+Container wir-lab-<id>-cache-1 Removed
+Container wir-lab-<id>-db-1 Removed
+Volume wir-lab-<id>_pgdata Removed
+Network wir-lab-<id>_default Removed
+
+A08-08 结果
+Prisma CLI 和 Client 6.19.3，生成与校验通过。三个 PostgreSQL 库均位于本次独立容器中。
+wir_upgrade 先执行账号版迁移并插入账号，再执行账本版。原账号可读，未隐式创建钱包或授权等级。
+wir_lab 在空库执行两版迁移，再部署无待处理迁移，Prisma 对比无漂移。种子逐表首次插入 1 行，二次插入 0 行。
+重启数据库，再用 pg_dump -Fc 备份、pg_restore --exit-on-error 还原到另一空库 wir_restore。
+Prisma Client 逐字段比对七张表。源与恢复库分别拒绝重复流水、重复用量、孤立钱包、负数余额、本地扣点和方向错误的消费流水。
+最后一例在同一事务内已改余额和版本，失败后重新读取全部七表与初始状态一致。exit 0。
+未覆盖正式支付、Steam、真实凭证、线上数据量、API 计费幂等、业务并发或跨机容灾。
+
+A08-01 至 04 合流后复跑 · 2026-12-26 11:25 至 11:26
+新锁文件含契约检查开发依赖。两份新增 SQL 的行尾统一为 CRLF，规范化比较内容不变。
+Node 20.19.5 / npm 10.8.2，-BuildOnly，162 个包，tsc 与 127.0.0.1:56728 HTTP 200，exit 0。
+Node 22.14.0 / npm 10.9.2，-Storage，162 个包，构建及所有存储断言通过，exit 0。
+两次使用相同 server/package-lock.json，执行前后 SHA-256 一致。
+20261226000100_accounts SHA256 B5EA546495323F0D5E5FCA086511DC3F89A9A32D504632A577A8DFB8260859AE
+20261226000200_ledger SHA256 D51C9AA8ACBD4FD2ADB611EFE88F8E8BA352FF6D4AD5A4E7A989E5DC4AB09518
+package-lock.json SHA256 9FE3F8B6C0208FC508319C0B1EA8EF1A650AF020AB82FCD1F34EBD8811392812
+PostgreSQL 127.0.0.1:51079
+Redis 127.0.0.1:51080 PONG
+NestJS http://127.0.0.1:56716 200 0.1.0
+No pending migrations to apply.
+No difference detected.
+Upgrade preserved existing account, no implicit wallet or quota
+Restart and restore: 7 tables identical after repeated seed
+Source and restore: 2 x 6 invalid writes rejected, atomic rollback confirmed
+收尾确认随机容器、卷、网络已移除。PATH、WIR_CACHE_PORT、WIR_LAB_SECRET、DATABASE_URL、REDIS_URL、CHECKPOINT_DISABLE 与运行前逐项一致。
+另测缺失、空串、非空三种变量原值，在 -BuildOnly 后同样保持原值。初次复核发现缺失值被误设为空串，已修复。

@@ -1,0 +1,156 @@
+Q09 / A03-04 / A03-08    2026-12-26    ff065e72 + 当日维护工作区
+Windows x64，.NET 9.0.304，Python 3.10.11，Unity 6000.0.80f1 随附 NUnit 与项目 x64 sqlite3.dll。
+仓库外候选的 Whalebone.Systems、Whalebone.Agent.Runtime 分别按 C# 9 和 netstandard2.1 编译，定义 UNITY_5_3_OR_NEWER。
+前者编入 Systems 下源码，Application.persistentDataPath 用直接抛异常的替身，后者仅编入 Agent/AgentCore 镜像并引用前者。
+另建独立 net9.0 Save.Tests，引用两个类库和 Unity 随附 nunit.framework.dll。构建 0 错误、0 警告。
+反射执行 Test/TestCase，逐例按 SetUp、TearDown 特性执行并传入原参数，禁止触及真实存档目录。
+首次纳入 CrewOrdersTests 时临时运行器按方法名找 SetUp，遗漏 Begin，五例空引用。改为按特性定位后全过。
+首次工具自测因临时目录没有 Git 和 E02 基准 CSV 失败。补入本地只读 HEAD、版本文件与原 CSV，11 个验证器自测通过。
+仓库内复查 Systems asmdef 不引用 Agent.Runtime，Agent.Runtime 仅引用 Systems。Crew 与独立 AgentCore 源码无 UnityEngine/UnityEditor。
+双方 8 对镜像通过默认只读比对。CLI 不包含 Unity 客户端网关。以下可用 A09 工具复测，Unity EditMode XML 另验。
+
+1   python -B tools/verify_local.py core（17 项 CLI 自测与模拟输入）
+=== 鲸骨航线 · 纯 Agent 骨架自检 ===
+[OK] JSON 解析字符串+数字+数组
+[OK] JSON 转义（引号/反斜杠）
+[OK] 叛变风险随忠诚下降而上升
+[OK] 好感度夹取 ±100
+[OK] Persona prompt 包含 JSON 指令与约束
+[OK] 分支锁：低好感锁求情分支
+[OK] 两次越界拒绝、第二次合法、网关单次
+[OK] 在途、重放与乱序请求
+[OK] 取消或替换会话后迟到回复隔离
+[OK] 超时、断线、离线模板
+[OK] 逐轮恢复 1–20 轮、8 轮窗口、摘要超时保留事实
+[OK] 长期事件 Top3 稳定排序、时间、重复恢复与深拷贝
+[OK] 角色隔离及坏快照原子拒绝
+[OK] 百轮长文本摘要预算与恢复
+[OK] 切层后验证过劳、越权、志愿任职和技能特质
+[OK] 取消令牌传至客户端、实际结算与短路
+[OK] 1675 年、角色隔离、公开承诺与长上下文
+>> 全部自测通过
+
+[链路] 使用 Mock 模型（演示用）
+>> 船上有船员：【老耗子】普通水手
+>> 输入说的话与他交谈；输入 stats 看状态；输入 exit 退出。
+
+你 >      id = crew_01
+     morale = 60
+     loyalty = 60
+     health = 100
+     fatigue = 0
+     affinity = 0
+     叛变风险等级 = Low
+你 >     老耗子（Suspicious）> 海风腥得很，这趟怕是要来风暴。
+    [好感] +1 → 当前 1
+你 >      id = crew_01
+     morale = 60
+     loyalty = 60
+     health = 100
+     fatigue = 0
+     affinity = 1
+     叛变风险等级 = Low
+你 > === 演示结束 ===
+
+2   python -B -u tools/contract-check/check.py --core（共享语料）
+PASS POST /agent/chat 200 -> ../agent-reply.schema.json
+JWT 200/402/429 requests: 12/12 mismatches=[]
+Draft-07 + JSON: 65/65 mismatches=[]
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:01.76
+C# request mapping: 12/12
+AgentReply: 65/65
++50 repeated: calls=2 affinity=0->0 action=none
+
+3   复用 A03/save-validation.txt 中 P4 结束后的旧式合成 v2 SQLite 副本。在迁移后的三个独立进程中改岗保存、读档、再次读档。
+每步检查两角色承诺无交叉、基础等级与老水手加成仅计算一次、替换存档收回旧实例的会话，玩家金额保持 717。
+pid=2128 write old SQLite, crew=2, turns=10, events=1+1, duty=helmsman, skill=1+1, previous conversation canceled
+pid=37256 read old SQLite, crew=2, turns=10, events=1+1, duty=helmsman, skill=1+1, previous conversation canceled
+pid=43224 read old SQLite, crew=2, turns=10, events=1+1, duty=helmsman, skill=1+1, previous conversation canceled
+
+4   联合程序集运行器。存档 34 + 航行存档 11 + 天气海面 8 + 船体 12 + 船员 8 + 命令 5。
+OK Crew_ReadOnlyIdentityAndTraits
+OK Crew_AffinityIsValidatedAgainAndClamped
+OK Crew_OrdersRequireRoleAndAuthority
+OK Crew_ExhaustionBlocksDutyButAllowsRelief
+OK Crew_TraitsModifyChecksWithoutStackingOnLoad
+OK Crew_DangerAndInjuryAreDistinct
+OK Crew_RetiredOrReplacedConversationCannotCommit
+OK Crew_ContextKeepsRecentPledgesPrivatePerMember
+OK HasSave_WithoutNewGame_IsFalse
+OK NewGame_CreatesPersistentSave
+OK NewGame_GeneratesExpectedInitialState
+OK Save_Then_Load_RestoresAllFields
+OK SeedData_Counts_AreCorrect
+OK SeedData_Category_Distribution_Is_8_8_4
+OK SeedData_Is_Idempotent
+OK NewGame_FaultRestoresPreviousSnapshot BEFORE INSERT ON players
+OK NewGame_FaultRestoresPreviousSnapshot AFTER INSERT ON ships
+OK NewGame_FaultRestoresPreviousSnapshot BEFORE INSERT ON crew_agents
+OK Save_RejectsStaleConfirmationAndBrokenReferences
+OK Save_FaultDoesNotPublishPartialChanges
+OK ConflictAndLegacy_DoNotPickOrModifyEitherFile
+OK MissingEmptyCorruptAndFuture_AreDistinct
+OK RecoveryCopy_IncludesCommittedWalAndCanBeReopened
+OK LegacyMemoryAndMigration_RollBackThenUpgradeOnce
+OK Memory_ReopensTwiceWithExactFactsAndCrewMetadata
+OK Memory_RejectsUnknownOrForeignSnapshotWithoutReset version 99
+OK Memory_RejectsUnknownOrForeignSnapshotWithoutReset crew_id 'other'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE players SET money=4294967796
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE players SET inventory_json='[]'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE ships SET cargo_json='null'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET stats_json='{}'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET stats_json=json_set(stats_json,'$.affinity',999)
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET stats_json=json_set(stats_json,'$.skills.Trading',9999999999)
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET memory_json='{}'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET memory_json=json_set(memory_json,'$.extra','unknown')
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET traits_json='["unknown"]'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET role='bogus'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement DROP TABLE trait_defs
+OK InvalidPayload_BlocksPreviewLoadAndReplacement CREATE TABLE other_game (now TEXT)
+OK SaveJson_RejectsAmbiguousOrDeepInput
+OK SchemaOnlyUpgrade_PreservesMemory True
+OK SchemaOnlyUpgrade_PreservesMemory False
+OK Voyage_RoundTripKeepsModeClockAndPose shore
+OK Voyage_RoundTripKeepsModeClockAndPose deck
+OK Voyage_RoundTripKeepsModeClockAndPose helm
+OK Voyage_MissingKeyAndNewGameClearPose
+OK Voyage_FailedCommitDoesNotPublishCandidate
+OK Voyage_InvalidPayloadPreservesCommittedState version 999
+OK Voyage_InvalidPayloadPreservesCommittedState tick 1.5
+OK Voyage_InvalidPayloadPreservesCommittedState tick 17
+OK Voyage_InvalidPayloadPreservesCommittedState mode 'bad'
+OK Voyage_InvalidPayloadPreservesCommittedState boat null
+OK Voyage_RejectsInconsistentOrNonFinitePose
+OK CrewOrders_DeckIsIndependentOfHelm
+OK CrewOrders_OnlyDelegatedHelmMaySteer
+OK CrewOrders_CommandsGuardArgumentsAndReplay
+OK CrewOrders_RejectUnauthorizedOrExhausted
+OK CrewOrders_RestoreDoesNotGrantAuthority
+OK Weather_PauseAndRestorePreserveState
+OK Weather_SeedAndClockRepeatAcrossDays
+OK Weather_TransitionsAreBoundedAndCrossNorth
+OK Weather_InvalidTimeIsRejected
+OK Sea_FlatReferenceAndLocalConditions
+OK Sea_WavesIgnoreRenderCadenceAndRestoreExactly
+OK Sea_NormalAndVelocityMatchFiniteDifferences
+OK Sea_InvalidSamplesReturnSafeFallback
+OK Vessel_FlatCalmAndAnchorStayStill
+OK Vessel_DownwindBeatsHeadwindAndCoastsToRest
+OK Vessel_BeamReachRespondsToTrimAndReefing
+OK Vessel_RudderTurnsWithWayAndNoSpinAtRest
+OK Vessel_CargoAndShoalsRespectDraft
+OK Vessel_DockBoundaryStopsBeforeMoving
+OK Vessel_CommandsCheckOwnerAndArguments
+OK Vessel_OarsAllowLowSpeedReverseAndPivot
+OK Vessel_OarsCannotStackOrBypassShore
+OK Vessel_ReplayAndBadInputsStayBounded
+OK Vessel_SnapshotRestoresMidTurnExactly
+OK Vessel_SnapshotRejectsInvalidFields
+passed=78/78
+
+范围不含 Unity 运行时、游戏 UI、真正登录或模型响应质量。离线和取消均为可重放合成故障。

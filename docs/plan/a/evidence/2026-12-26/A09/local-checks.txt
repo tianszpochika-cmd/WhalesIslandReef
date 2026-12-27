@@ -1,0 +1,94 @@
+A09-01 · 2026-12-26 · 工具复测
+Windows / Python 3.10.11 / Git 2.46.2.windows.1 / master ff065e72 + 工作区
+运行命令见 A09。每次运行有独立临时目录、Git 状态、版本及结果摘要。原始日志仅留本机。
+
+core      exit 0    .NET 9.0.304，0 错误 0 警告，14/14，Mock 好感 0 → 1。
+                     Python Draft-07 与 C# 各 65/65，+50 连续两次拒绝，好感 0 → 0。
+server    exit 0    PowerShell 7.6.9，Node 22.14.0，npm 10.9.2，155 个包。
+                     npm ci --ignore-scripts，npm run build，NestJS 127.0.0.1:54830 HTTP 200。
+contract  exit 1    正确检出 OpenAPI 第 85 行 YAML 语法错误和悬空相对引用。
+                     回复样本仍 65/65。完整契约修复由 A08-01 至 04 负责。
+report    旧基线    复核真实 ed2.xml 共 19/19（含 7 项历史用例）通过。当时 ed1.xml 只有 7 项，退出 1。
+                     扩展到 34 项后重读 ed2.xml 退出 1，旧结果不能代表新代码。
+
+核名器进程级自测使用临时合成 XML，仅验证核名行为。实际游戏数据未参与。
+test_additional_fixture_must_also_pass (__main__.TestVerifier) ... ok
+test_bad_counter_or_status (__main__.TestVerifier) ... ok
+test_duplicate_parameter_case (__main__.TestVerifier) ... ok
+test_empty_or_truncated (__main__.TestVerifier) ... ok
+test_original_names_and_complete (__main__.TestVerifier) ... ok
+test_replaced_original_with_same_count (__main__.TestVerifier) ... ok
+test_replaced_parameter_with_same_count (__main__.TestVerifier) ... ok
+test_wrong_platform (__main__.TestVerifier) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 15.615s
+
+OK
+
+追加真实 XML 复核
+report    exit 0     原始 ed5.xml 全部 34 项通过，34 个实例均纳入必检，含 A01 首批 7 项。
+                      Unity 记录时间 2026-12-26 03:20:31Z，总计 1.6480524 秒。仅复核既有 XML。
+
+追加必检清单
+Navigation.Tests.NavigationTests 新增 8 个具名测试，最低要求升至 42。模拟单个航行测试丢失与额外失败测试均被拒绝。
+test_additional_fixture_must_also_pass (__main__.TestVerifier) ... ok
+test_bad_counter_or_status (__main__.TestVerifier) ... ok
+test_duplicate_parameter_case (__main__.TestVerifier) ... ok
+test_empty_or_truncated (__main__.TestVerifier) ... ok
+test_missing_navigation_method (__main__.TestVerifier) ... ok
+test_original_names_and_complete (__main__.TestVerifier) ... ok
+test_replaced_original_with_same_count (__main__.TestVerifier) ... ok
+test_replaced_parameter_with_same_count (__main__.TestVerifier) ... ok
+test_wrong_platform (__main__.TestVerifier) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 15.589s
+
+OK
+
+A08-01 至 04 合流后 11:25 回归
+contract  exit 0     已修复 YAML 和响应相对引用。POST /agent/chat 200 → ../agent-reply.schema.json。
+                      JWT 200/402/429 与 12 条请求通过，Python Draft-07 和 C# 回复均 65/65。
+                      C# 请求映射 12/12，+50 两次拒绝，实际好感不变。
+core      exit 0     .NET 9.0.304 编译零警告，14 项通过，Mock 好感 0 → 1。
+server    exit 0     Node 22.14.0 / npm 10.9.2 新锁文件，162 个包，构建及真实回环 HTTP 200。
+                      server/package-lock.json SHA256 9FE3F8B6C0208FC508319C0B1EA8EF1A650AF020AB82FCD1F34EBD8811392812。
+report    exit 1     旧 ed5.xml 缺少 8 个新的航行用例，不能用来验收新版本。
+
+新增船只与航程回归
+report    exit 0     实际 ed6.xml 共 63 项，按当时 63 个实例逐项核验通过。
+                      Unity 记录时间 2026-12-26 03:31:40Z，耗时 2.1936547 秒。
+report    exit 1     新增低速划桨后再读 ed6.xml，正确报告缺失两项，当前至少须 65 项。
+test_additional_fixture_must_also_pass (__main__.TestVerifier) ... ok
+test_bad_counter_or_status (__main__.TestVerifier) ... ok
+test_duplicate_parameter_case (__main__.TestVerifier) ... ok
+test_empty_or_truncated (__main__.TestVerifier) ... ok
+test_missing_navigation_method (__main__.TestVerifier) ... ok
+test_missing_vessel_method (__main__.TestVerifier) ... ok
+test_missing_voyage_method (__main__.TestVerifier) ... ok
+test_original_names_and_complete (__main__.TestVerifier) ... ok
+test_replaced_original_with_same_count (__main__.TestVerifier) ... ok
+test_replaced_parameter_with_same_count (__main__.TestVerifier) ... ok
+test_wrong_platform (__main__.TestVerifier) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 12.573s
+
+OK
+
+最终冷启动 · 2026-12-26 11:37:15 至 11:39:13（UTC+8）
+python tools/verify_local.py unity      exit 0
+Unity 6000.0.80f1 / StandaloneWindows64 / WhaleboneURP / batchmode / nographics / EditMode / Save.Tests
+仅从主仓库读取 Assets、Packages、ProjectSettings，临时工程和临时数据库位于独立运行目录，无已有 Library。
+Test run completed. Exiting with code 0 (Ok). Run completed.
+65/65 通过，0 失败，0 跳过，0 未决，XML 用时 2.6800213 秒，含导入、构建和清理共 117.70 秒。
+XML SHA256 34E1839D00931E0D20D639FF1B710753307C92CCE42A04D46EF1F8D30C589F13
+完整实例名、状态与时长见 editmode-65.csv。编辑器日志未检出 CS 警告或错误、Shader error。
+测试脚本在隔离副本和复测结束时的主工作区逐项一致，以下为实例数及 SHA-256。
+NavigationTests.cs   8   0FA6144E8E1FAAD7D03A944CA82BF2AD284BEEACBD2B495E191F24AC3BBFAA7E
+SaveSystemTests.cs   34  A4D9C4B0DD82ABCAD1CFA92845E014C4589BFD784BEBE4416F949E4CEECF7351
+VesselTests.cs       12  B77A1F71535ACA43C4FF8A80D1C624A172CC779F424C950989F2935FABDEF6C4
+VoyageSaveTests.cs   11  D36A6FB86E89D1AC150022631BDBFF9AF6F367A07D23AF9B829011E0F362F428
+两处历史存档只查文件元数据，长度、UTC 修改时间和旁文件清单未变。未读取玩家业务内容。结束后临时工程已自动清理。
+这次测试覆盖本机 EditMode，GPU 渲染、实际键鼠与独立 EXE 另验。

@@ -1,0 +1,22 @@
+oldReview original tick=128741 open=Returned balance=553
+oldArchive original tick=128741 open=Preparing balance=540
+active buy Water x10 status=Applied live=542 reload=False
+active payroll trade=53 provision=11 operating=42 wages=3 bonus=7 cash=532
+active cold money=532 stock=30/30 supplied=26/16 oldClosures=1 readUnchanged=true
+active prior reader rejected write=true backupReadable=true priorBalance=553
+closed buy Food x5 status=Applied live=524 reload=False
+closed cold money=524 stock=40/25 supplied=16/21 oldClosures=1 readUnchanged=true
+closed prior reader rejected write=true backupReadable=true priorBalance=540
+same race Water x3 status=Applied live=549 reload=False
+same race Water x3 status=Replay live=553 reload=True
+same cold money=549 stock=37/30 supplied=19/16 oldClosures=0 readUnchanged=true
+same prior reader rejected write=true backupReadable=true priorBalance=553
+different race Water x3 status=Conflict live=553 reload=True
+different race Food x3 status=Applied live=543 reload=False
+different cold money=543 stock=40/27 supplied=16/19 oldClosures=0 readUnchanged=true
+different prior reader rejected write=true backupReadable=true priorBalance=553
+other race Water x3 status=Stale live=553 reload=True
+other race Water x3 status=Applied live=549 reload=False
+other cold money=549 stock=37/30 supplied=19/16 oldClosures=0 readUnchanged=true
+other prior reader rejected write=true backupReadable=true priorBalance=553
+Independent SQLite audit: 5 worlds, 5 verified v1 backups, 5 paid service orders; each treasury + merchant + wages + cash = 8300.

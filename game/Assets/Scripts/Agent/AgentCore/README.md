@@ -1,22 +1,8 @@
-# AgentCore 硬链接镜像目录
+# AgentCore · Unity 镜像目录
 
-> 本目录是 `game/AgentCore/` 的 **NTFS 硬链接镜像**（同一物理文件，编辑任一侧即同步两侧）。
+维护源为 [game/AgentCore](../../../../AgentCore/README.md)，本目录仅供 Unity 编译。Git 检出后可能是独立副本，不能假设两个目录是同一物理文件。修改前后在仓库根目录运行 `pwsh -File tools/rebuild_agentcore_links.ps1` 核对内容与链接状态。分叉须人工对照处理，工具会停止。需要 NTFS 链接时，确认两边完全相同后再显式使用 `-Link`。
 
-## 铁律（必须遵守）
-
-1. **唯一写者 = `game/AgentCore/`**：所有源码修改都在 `game/AgentCore/` 中进行
-   （它是纯 C# 独立库，铁律 4：可独立 `dotnet build`，AgentCore.csproj 不动）。
-2. **本目录禁止直接编辑**：这里的 .cs 与 AgentCore 是同一物理文件，改这里就是改 AgentCore，
-   但为了保持"唯一写者"约定清晰，请一律从 `game/AgentCore/` 改起。
-3. **新增/删除文件时**：在 `game/AgentCore/` 添加文件后，必须在本目录同步建立硬链接：
-   ```powershell
-   New-Item -ItemType HardLink -Path "Assets/Scripts/Agent/AgentCore/<新文件>.cs" `
-            -Target "..\..\..\..\AgentCore\<新文件>.cs"
-   ```
-4. **git checkout 后若硬链接失效**（Git 可能以独立文件重建）：运行根目录工具
-   `tools/rebuild_agentcore_links.ps1` 重建全部链接。
-
-## 当前链接文件
+## 镜像文件
 
 | Unity 侧（本目录） | 源（game/AgentCore/） |
 |---|---|
@@ -31,6 +17,4 @@
 
 ## 归属程序集
 
-本目录归属 asmdef `Whalebone.Agent.Runtime`（见 `../Whalebone.Agent.Runtime.asmdef`）。
-注意：AgentCore 含 LLM 网络代码（LLMClient.cs），因此其程序集属于 **Agent 层**，
-绝不能放入 `Assets/Scripts/Systems/`（Systems 红线：禁 LLM/网络）。
+本目录归属 `Whalebone.Agent.Runtime`。Unity 编译排除 CLI 和直接访问回环 Ollama 的诊断适配器。网络及模型接入只能在 Agent 层处理，不能下移到 Systems。

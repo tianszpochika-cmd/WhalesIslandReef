@@ -1,0 +1,615 @@
+test,status,seconds
+Combat.Tests.BattleStateTests.BoardingRequiresContinuousClearanceSpeedAndAnEligibleParty,Passed,0.089200
+Combat.Tests.BattleStateTests.DecodeRejectsCounterPartyClockProgressAndInventorySubstitution,Passed,0.006909
+Combat.Tests.BattleStateTests.DefeatAndRetreatRequireActualShipConditions,Passed,0.019194
+Combat.Tests.BattleStateTests.EnemyRetreatPersistsButNeverAutomaticallyAwardsGoods,Passed,0.143297
+"Combat.Tests.BattleStateTests.IncomingSolidProvidesFullRequestEvenForPatchedZeroHull(150,138)",Passed,0.010526
+"Combat.Tests.BattleStateTests.IncomingSolidProvidesFullRequestEvenForPatchedZeroHull(5,0)",Passed,0.009275
+"Combat.Tests.BattleStateTests.IncomingSolidProvidesFullRequestEvenForPatchedZeroHull(0,0)",Passed,0.008771
+Combat.Tests.BattleStateTests.InvalidFrameAndDuplicateIntentCannotSkipThePhysicsClock,Passed,0.001013
+Combat.Tests.BattleStateTests.LatePromptDrawsThreeRoundsNoExtraOpportunities,Passed,0.014536
+Combat.Tests.BattleStateTests.LegalButMissedBroadsideStillConsumesAnItem,Passed,0.008688
+Combat.Tests.BattleStateTests.MooringClearsPendingSurrenderAndReturnsLoadedRounds,Passed,0.007930
+Combat.Tests.BattleStateTests.MooringDuringBoardingEndsWithoutFinishingOrWoundingAnyone,Passed,0.005819
+"Combat.Tests.BattleStateTests.MooringPrecedesSimultaneousFireButNotOwnWreck(False,False,Escape)",Passed,0.009310
+"Combat.Tests.BattleStateTests.MooringPrecedesSimultaneousFireButNotOwnWreck(False,True,Escape)",Passed,0.009395
+"Combat.Tests.BattleStateTests.MooringPrecedesSimultaneousFireButNotOwnWreck(True,False,Wreck)",Passed,0.009611
+"Combat.Tests.BattleStateTests.MooringPrecedesSimultaneousFireButNotOwnWreck(True,True,Wreck)",Passed,0.011020
+Combat.Tests.BattleStateTests.MovingOneGunnerPausesLeftAndCannotFireFromVacantSide,Passed,0.016892
+"Combat.Tests.BattleStateTests.PromptCanBeUsedOnceWithAnUnambiguousSettlement(Accept,Prize)",Passed,0.006224
+"Combat.Tests.BattleStateTests.PromptCanBeUsedOnceWithAnUnambiguousSettlement(Release,Release)",Passed,0.005668
+"Combat.Tests.BattleStateTests.PromptCanBeUsedOnceWithAnUnambiguousSettlement(Surrender,Release)",Passed,0.005712
+Combat.Tests.BattleStateTests.RetreatCannotStartAnAutomaticBoardingRoundOnTheDecisionTick(49),Passed,0.010412
+Combat.Tests.BattleStateTests.RetreatCannotStartAnAutomaticBoardingRoundOnTheDecisionTick(50),Passed,0.013001
+Combat.Tests.BattleStateTests.SameTickFireUsesBothGunnersAndCanRetryFromTheUnchangedInput,Passed,0.021207
+Combat.Tests.BattleStateTests.SpecialShotRebindsCooldownAndDoesNotDirectlyChangeActors(2),Passed,0.007829
+Combat.Tests.BattleStateTests.SpecialShotRebindsCooldownAndDoesNotDirectlyChangeActors(3),Passed,0.013523
+Combat.Tests.BattleStateTests.SurrenderThresholdAndTimeoutAndWreckPrecedence,Passed,0.012935
+Combat.Tests.BattleStateTests.ThirdRoundAndSurrenderCanBeRestoredWithTwoFighters,Passed,0.013074
+"Combat.Tests.CombatObservationTests.Battery_GunnerEligibilityComesFromTheSameMember(75,100,60,60,Allowed)",Passed,0.001512
+"Combat.Tests.CombatObservationTests.Battery_GunnerEligibilityComesFromTheSameMember(80,100,60,60,TooTired)",Passed,0.000238
+"Combat.Tests.CombatObservationTests.Battery_GunnerEligibilityComesFromTheSameMember(10,29,60,60,Unfit)",Passed,0.000100
+"Combat.Tests.CombatObservationTests.Battery_GunnerEligibilityComesFromTheSameMember(10,80,19,60,Refused)",Passed,0.000077
+"Combat.Tests.CombatObservationTests.Battery_GunnerEligibilityComesFromTheSameMember(10,80,60,14,Refused)",Passed,0.000070
+Combat.Tests.CombatObservationTests.Battery_RejectsImpostorsAndDoubleBooking,Passed,0.000929
+Combat.Tests.CombatObservationTests.Battery_VerifiesRegistryAndNeverInfersHistoricalAmmunition,Passed,0.000652
+Combat.Tests.CombatObservationTests.Battery_WatchAndLookoutCannotFillStations,Passed,0.000414
+Combat.Tests.CombatObservationTests.Rules_NoPublicConstructorCanIssueCommandsOrInventCrew,Passed,0.000316
+Combat.Tests.CombatObservationTests.Shipboard_TwoPhysicalVesselsUseTheSameWeatherAndRosterWithoutPublishingAnyChange,Passed,0.028550
+Combat.Tests.CombatObservationTests.Sight_RejectsStaleMissingOrAmbiguousContactsAndForeignWeather,Passed,0.000858
+Combat.Tests.CombatObservationTests.Sight_UsesPartsOfTheRealIslandAndOtherHullOutlines,Passed,0.000800
+Combat.Tests.CombatObservationTests.Sight_UsesSignedGameBearingAndCurrentWeather,Passed,0.001369
+"Ecology.Tests.FaunaCrossingTests.Crossing_AnchoredHullAndKnownBottomMustBothFit(Humpback,106054,280,166,1.576d,1.64d,5.2d)",Passed,0.006316
+"Ecology.Tests.FaunaCrossingTests.Crossing_AnchoredHullAndKnownBottomMustBothFit(ReefShark,300,313,394,0.466d,0.288d,1.4d)",Passed,0.001028
+"Ecology.Tests.FaunaCrossingTests.Crossing_AnchoredHullAndKnownBottomMustBothFit(Manta,500,593,288,0.6d,0.6d,1.4d)",Passed,0.000181
+"Ecology.Tests.FaunaCrossingTests.Crossing_AnchoredHullAndKnownBottomMustBothFit(GreenTurtle,100,278,442,0.32d,0.32d,0.6d)",Passed,0.000115
+"Ecology.Tests.FaunaCrossingTests.Crossing_RecordedApproachKeepsWhaleBelowKeelWithoutMovingItsTrack(106025,281.746585d,168.8392d)",Passed,0.001118
+"Ecology.Tests.FaunaCrossingTests.Crossing_RecordedApproachKeepsWhaleBelowKeelWithoutMovingItsTrack(106054,281.350208d,168.5651956d)",Passed,0.000239
+Ecology.Tests.FaunaCrossingTests.Crossing_SurfaceAndKnownBottomLeaveRoomForTheWhale,Passed,0.000317
+Ecology.Tests.FaunaCrossingTests.Crossing_TransitionIsContinuousAndFarBoatKeepsOriginalPose,Passed,0.006985
+Ecology.Tests.FaunaTests.Fauna_CullingDisabledAndReentryDoNotCreateNewTracksOrQueries,Passed,0.002467
+Ecology.Tests.FaunaTests.Fauna_DepthVisibilityAndLongTicksRemainBounded,Passed,0.003005
+Ecology.Tests.FaunaTests.Fauna_DolphinsEscortMovingBoatAndResumeExactlyFromSavedPose,Passed,0.004490
+Ecology.Tests.FaunaTests.Fauna_FieldRejectsMissingOrUnsynchronisedInputs,Passed,0.000980
+Ecology.Tests.FaunaTests.Fauna_MacawsLeadTowardTheExistingGroveAndMantasLeap,Passed,0.001255
+Ecology.Tests.FaunaTests.Fauna_SharkUsesOnlyLocalFreshBloodAndYieldsToDanger,Passed,0.000854
+Ecology.Tests.FaunaTests.Fauna_ShoreSpeciesReactToHabitatTimeAndDistance,Passed,0.000904
+Ecology.Tests.FaunaTests.Fauna_StrongWindSuppressesDolphinLeapsAndLocalWavesMoveTheBody,Passed,0.001685
+Ecology.Tests.FaunaTests.Fauna_WhaleCorridorIsPeriodicAndIndependentOfObserver,Passed,0.001055
+Ecology.Tests.SloopFaunaTests.Sloop_BowEscortsAreOutsideTheOccupiedVolumeIncludingDuringAlarm,Passed,0.009730
+"Ecology.Tests.SloopFaunaTests.Sloop_KeelAndBottomClearanceUseRealHull(Humpback,106054,281,167,14.7d,1.576d,1.64d,5.2d)",Passed,0.001159
+"Ecology.Tests.SloopFaunaTests.Sloop_KeelAndBottomClearanceUseRealHull(ReefShark,300,313,394,9.5d,0.466d,0.288d,2)",Passed,0.000487
+"Ecology.Tests.SloopFaunaTests.Sloop_KeelAndBottomClearanceUseRealHull(Manta,500,593,288,11,0.6d,0.6d,2)",Passed,0.000339
+"Ecology.Tests.SloopFaunaTests.Sloop_KeelAndBottomClearanceUseRealHull(GreenTurtle,100,278,442,8.9d,0.32d,0.32d,2)",Passed,0.000280
+Economy.Tests.MarketTests.Market_AllStockLevelsMatchIndependentRounding,Passed,0.013092
+Economy.Tests.MarketTests.Market_AvailabilityAndBothWalletsAreRequired,Passed,0.002162
+Economy.Tests.MarketTests.Market_BothSidesConserveMoneyAndPackages,Passed,0.001178
+Economy.Tests.MarketTests.Market_CandidateAndStorageFailureAreSideEffectFree,Passed,0.000392
+Economy.Tests.MarketTests.Market_CapacityAndWeightUseTheWholeHold,Passed,0.000307
+Economy.Tests.MarketTests.Market_ChangedTermsRequireFreshOffer,Passed,0.000381
+Economy.Tests.MarketTests.Market_ExpiryClockAndDayCursor,Passed,0.000658
+Economy.Tests.MarketTests.Market_OrderIdentityIsStructuralAndSurvivesExpiry,Passed,0.000414
+Economy.Tests.MarketTests.Market_OverflowDoesNotPublish,Passed,0.000315
+Economy.Tests.MarketTests.Market_QuotesAndCatalogueAreImmutable,Passed,0.000846
+Economy.Tests.MarketTests.Market_RejectsInvalidAndUnreachableRequests,Passed,0.000470
+Economy.Tests.MarketTests.Market_RejectsInvalidPolicyStockAndCargo,Passed,0.000228
+Economy.Tests.MarketTests.Market_RepairsRespectPortCostAndDamage,Passed,0.000242
+Economy.Tests.MarketTests.Market_TwoCallersCannotOversellOrDoubleCharge,Passed,0.003738
+"Economy.Tests.ShipyardEstimateTests.Estimate_AllowanceUsesAgeAndCondition(0,60,225)",Passed,0.000551
+"Economy.Tests.ShipyardEstimateTests.Estimate_AllowanceUsesAgeAndCondition(19,60,225)",Passed,0.000080
+"Economy.Tests.ShipyardEstimateTests.Estimate_AllowanceUsesAgeAndCondition(20,60,222)",Passed,0.000032
+"Economy.Tests.ShipyardEstimateTests.Estimate_AllowanceUsesAgeAndCondition(20,30,111)",Passed,0.000027
+"Economy.Tests.ShipyardEstimateTests.Estimate_AllowanceUsesAgeAndCondition(20,29,107)",Passed,0.000029
+"Economy.Tests.ShipyardEstimateTests.Estimate_AllowanceUsesAgeAndCondition(700,60,120)",Passed,0.000027
+"Economy.Tests.ShipyardEstimateTests.Estimate_AllowanceUsesAgeAndCondition(int.MaxValue,60,120)",Passed,0.000026
+"Economy.Tests.ShipyardEstimateTests.Estimate_AllowanceUsesAgeAndCondition(0,0,0)",Passed,0.000024
+Economy.Tests.ShipyardEstimateTests.Estimate_InvalidInputsAreRefused,Passed,0.000444
+Economy.Tests.ShipyardEstimateTests.Estimate_RefitRoundsUpAndCannotCreateChange,Passed,0.000347
+Economy.Tests.ShipyardEstimateTests.Estimate_ShortfallChangeAndNoProfitableReturn,Passed,0.000178
+Navigation.Tests.CoastalWeatherTests.Coastal_ActualDriftStopsWhenAnchored,Passed,0.002078
+Navigation.Tests.CoastalWeatherTests.Coastal_CurrentReversesAndSheltersApproaches,Passed,0.000422
+Navigation.Tests.CoastalWeatherTests.Coastal_InvalidCoordinatesAndOffsetsFailClosed,Passed,0.000285
+Navigation.Tests.CoastalWeatherTests.Coastal_LoadedBerthsStayFixedAtBothExtremes,Passed,0.009359
+Navigation.Tests.CoastalWeatherTests.Coastal_OnlyDryTargetsSplitIntoFiveKinds,Passed,0.001359
+Navigation.Tests.CoastalWeatherTests.Coastal_PauseJumpAndLargeTicksAreDeterministic,Passed,0.000976
+Navigation.Tests.CoastalWeatherTests.Coastal_SeaLevelDepthAndVelocityUseOneTide,Passed,0.000565
+Navigation.Tests.CoastalWeatherTests.Coastal_TideChangesShallowWaterDecision,Passed,0.000305
+Navigation.Tests.CoastalWeatherTests.Coastal_WindRainAndSunRemainOnOriginalClock,Passed,0.014972
+Navigation.Tests.CrewOrdersTests.CrewOrders_CommandsGuardArgumentsAndReplay,Passed,0.002086
+Navigation.Tests.CrewOrdersTests.CrewOrders_DeckIsIndependentOfHelm,Passed,0.000548
+Navigation.Tests.CrewOrdersTests.CrewOrders_OnlyDelegatedHelmMaySteer,Passed,0.001037
+Navigation.Tests.CrewOrdersTests.CrewOrders_RejectUnauthorizedOrExhausted,Passed,0.000557
+Navigation.Tests.CrewOrdersTests.CrewOrders_RestoreDoesNotGrantAuthority,Passed,0.000240
+"Navigation.Tests.FloodLoadTests.Flood_AdditionalDraftCanGroundAnAnchoredVesselButCannotCreateImpact(""small_fishing"")",Passed,0.000666
+"Navigation.Tests.FloodLoadTests.Flood_AdditionalDraftCanGroundAnAnchoredVesselButCannotCreateImpact(""sloop"")",Passed,0.000073
+"Navigation.Tests.FloodLoadTests.Flood_CurrentsUseRelativeWaterSpeedAndRollStaysInsideSaveBounds(""small_fishing"")",Passed,0.028177
+"Navigation.Tests.FloodLoadTests.Flood_CurrentsUseRelativeWaterSpeedAndRollStaysInsideSaveBounds(""sloop"")",Passed,0.027063
+"Navigation.Tests.FloodLoadTests.Flood_UsesSurveyRangeWithoutChangingCargoOrSnapshot(""small_fishing"")",Passed,0.001136
+"Navigation.Tests.FloodLoadTests.Flood_UsesSurveyRangeWithoutChangingCargoOrSnapshot(""sloop"")",Passed,0.000329
+"Navigation.Tests.FloodLoadTests.Flood_WetVesselAcceleratesAndTurnsMoreSlowlyAndReplaysWithExternalState(""small_fishing"")",Passed,0.008502
+"Navigation.Tests.FloodLoadTests.Flood_WetVesselAcceleratesAndTurnsMoreSlowlyAndReplaysWithExternalState(""sloop"")",Passed,0.008606
+Navigation.Tests.FloodLoadTests.Impact_ActualTownPierFromLoadedBoatAtGale,Passed,0.052609
+Navigation.Tests.FloodLoadTests.Impact_SeabedUsesOnlyMeasuredDepthAndMovingBoat(-1),Passed,0.001592
+Navigation.Tests.FloodLoadTests.Impact_SeabedUsesOnlyMeasuredDepthAndMovingBoat(0),Passed,0.001121
+Navigation.Tests.FloodLoadTests.Impact_SeabedUsesOnlyMeasuredDepthAndMovingBoat(1),Passed,0.001111
+Navigation.Tests.FloodLoadTests.Impact_StaticObstacleUsesGroundSpeedAndCannotRepeatUnderContinuedThrust,Passed,0.003486
+Navigation.Tests.HullTrialTests.Catalog_CoversFiveTypesWithoutChangingTwoSaveSeeds,Passed,0.001320
+Navigation.Tests.HullTrialTests.Damage_LeakPumpAndSinkingAreIsolatedFromTheOriginalSurvey,Passed,0.000937
+Navigation.Tests.HullTrialTests.Draft_IncreasesWithMassAndNeverAdmitsOverload,Passed,0.000982
+Navigation.Tests.HullTrialTests.Heel_ThresholdsAreStrictOnBothSides(-1),Passed,0.000288
+Navigation.Tests.HullTrialTests.Heel_ThresholdsAreStrictOnBothSides(1),Passed,0.000067
+Navigation.Tests.HullTrialTests.Trial_AllDesignsUseTheSameWindAndRespondToTheRudder,Passed,0.150137
+Navigation.Tests.HullTrialTests.Trial_SailsAndWaterInfluenceTheSameDynamics,Passed,0.073339
+Navigation.Tests.HullTrialTests.Trial_SmallBoatAndSavedMotionMatchUnderVariableWeather,Passed,0.032850
+Navigation.Tests.LiveRefitTests.Canvas_RebindMatchesTrialAndNeverExtendsThePhysicalSnapshot,Passed,0.014719
+Navigation.Tests.LiveRefitTests.Plan_RejectsASecondFittingAndKeepsPortAndDamageChecksOnRemoval,Passed,0.001305
+"Navigation.Tests.LiveRefitTests.Pump_BalancedOrSmallerLeakStillNeedsPatch(""small_fishing"",60,27)",Passed,0.001777
+"Navigation.Tests.LiveRefitTests.Pump_BalancedOrSmallerLeakStillNeedsPatch(""sloop"",150,66)",Passed,0.000138
+Navigation.Tests.LiveRefitTests.Pump_EarlyDryClearsManualWorkBeforeItsNextPulse,Passed,0.000355
+"Navigation.Tests.LiveRefitTests.Pump_NetRateAndDryingOnTheOriginalClock(""small_fishing"",60,7)",Passed,0.000756
+"Navigation.Tests.LiveRefitTests.Pump_NetRateAndDryingOnTheOriginalClock(""sloop"",150,18)",Passed,0.000664
+Navigation.Tests.LiveRefitTests.Racks_AuthorizeExtraSlotsOnlyOnFittedShipIncludingSalvage,Passed,0.002447
+"Navigation.Tests.LiveRefitTests.Racks_SalvageRechecksCapacityWhenTheWorkCompletes(True,Recovered)",Passed,0.001403
+"Navigation.Tests.LiveRefitTests.Racks_SalvageRechecksCapacityWhenTheWorkCompletes(False,Interrupted)",Passed,0.000331
+"Navigation.Tests.LiveRefitTests.Upgrade_DecodesOnlyOneAndDoesNotRewriteOldKeys(""small_fishing"",BilgePump,""hull"")",Passed,0.001358
+"Navigation.Tests.LiveRefitTests.Upgrade_DecodesOnlyOneAndDoesNotRewriteOldKeys(""sloop"",BilgePump,""hull"")",Passed,0.000198
+"Navigation.Tests.LiveRefitTests.Upgrade_DecodesOnlyOneAndDoesNotRewriteOldKeys(""sloop"",CargoRacks,""cargoRacks"")",Passed,0.000117
+"Navigation.Tests.LiveRefitTests.Upgrade_DecodesOnlyOneAndDoesNotRewriteOldKeys(""sloop"",Sailcloth,""sail"")",Passed,0.000085
+Navigation.Tests.LiveRefitTests.Upgrade_InvalidStateCannotBeLaunderedByRemovingAnItem,Passed,0.000926
+Navigation.Tests.NavigationTests.Sea_FlatReferenceAndLocalConditions,Passed,0.000498
+Navigation.Tests.NavigationTests.Sea_InvalidSamplesReturnSafeFallback,Passed,0.000496
+Navigation.Tests.NavigationTests.Sea_NormalAndVelocityMatchFiniteDifferences,Passed,0.004965
+Navigation.Tests.NavigationTests.Sea_WavesIgnoreRenderCadenceAndRestoreExactly,Passed,0.024770
+Navigation.Tests.NavigationTests.Weather_InvalidTimeIsRejected,Passed,0.000677
+Navigation.Tests.NavigationTests.Weather_PauseAndRestorePreserveState,Passed,0.004566
+Navigation.Tests.NavigationTests.Weather_SeedAndClockRepeatAcrossDays,Passed,0.000837
+Navigation.Tests.NavigationTests.Weather_TransitionsAreBoundedAndCrossNorth,Passed,0.141013
+Navigation.Tests.SailComparisonTests.Comparison_BatchingAndOrderDoNotBiasResults,Passed,0.057421
+Navigation.Tests.SailComparisonTests.Comparison_NoAutomaticRunAndBoundedBatches,Passed,0.028387
+"Navigation.Tests.SailComparisonTests.Comparison_ObservedTrialMatchesSingleBoatInputs(False,0,2.558459249d,4.020768353d,757.313282d,1068.739748d)",Passed,0.028209
+"Navigation.Tests.SailComparisonTests.Comparison_ObservedTrialMatchesSingleBoatInputs(True,0,1.732211183d,3.32554674d,507.041886d,763.424153d)",Passed,0.028104
+"Navigation.Tests.SailComparisonTests.Comparison_ObservedTrialMatchesSingleBoatInputs(False,180,2.558459249d,4.020738713d,754.472279d,1068.107243d)",Passed,0.028365
+"Navigation.Tests.SailComparisonTests.Comparison_ObservedTrialMatchesSingleBoatInputs(True,180,1.732211183d,3.324497777d,503.541763d,762.347577d)",Passed,0.028690
+Navigation.Tests.SailComparisonTests.Comparison_RejectsUnavailableSurveyAndLeavesLiveClockAlone,Passed,0.000977
+Navigation.Tests.SailComparisonTests.Comparison_RouteIncludesLeewayAndMatchesDirectIntegration(False),Passed,0.043248
+Navigation.Tests.SailComparisonTests.Comparison_RouteIncludesLeewayAndMatchesDirectIntegration(True),Passed,0.043520
+Navigation.Tests.ShipyardPlanTests.Yard_AssessesFreshHullWithoutApplyingATransfer,Passed,0.000489
+Navigation.Tests.ShipyardPlanTests.Yard_DowngradeCannotDismissCrewOrDiscardCargoAndGuns,Passed,0.000258
+Navigation.Tests.ShipyardPlanTests.Yard_OneRefitCannotIncreaseSmallBoatCargoOrRepairHull,Passed,0.000349
+Navigation.Tests.ShipyardPlanTests.Yard_RejectsMissingAuthorityOrInsufficientClearance,Passed,0.000264
+Navigation.Tests.SloopHandlingTests.Handling_ShiftTurnRespectsAuthorityStoresAndSharedEffort,Passed,0.000335
+"Navigation.Tests.SloopHandlingTests.Handling_SternSweepCanTurnAfterClearingPier(0,-1)",Passed,0.013599
+"Navigation.Tests.SloopHandlingTests.Handling_SternSweepCanTurnAfterClearingPier(0,1)",Passed,0.013166
+"Navigation.Tests.SloopHandlingTests.Handling_SternSweepCanTurnAfterClearingPier(9000,-1)",Passed,0.013970
+"Navigation.Tests.SloopHandlingTests.Handling_SternSweepCanTurnAfterClearingPier(9000,1)",Passed,0.013960
+Navigation.Tests.SloopNavigationTests.LiveBoat_AllBerthsMatchGateAndNoHelmIsAssigned,Passed,0.001192
+Navigation.Tests.SloopNavigationTests.LiveBoat_DynamicPierClearanceIncludesSternAndStrictLimits,Passed,0.000841
+Navigation.Tests.SloopNavigationTests.LiveBoat_FullLoadChangesDraftAndRowingInertia,Passed,0.000454
+Navigation.Tests.SloopNavigationTests.LiveBoat_MassAndTrialOnlyTypesAreRejected,Passed,0.000518
+Navigation.Tests.SloopNavigationTests.LiveBoat_ShipTypeControlsBothFreightChecksAndTradeCandidate,Passed,0.000652
+Navigation.Tests.SloopNavigationTests.LiveBoat_SloopUsesIdenticalForcesAndRestoresMidLeg(0),Passed,0.030440
+Navigation.Tests.SloopNavigationTests.LiveBoat_SloopUsesIdenticalForcesAndRestoresMidLeg(180),Passed,0.030220
+Navigation.Tests.SloopNavigationTests.LiveBoat_SloopUsesIdenticalForcesAndRestoresMidLeg(9000),Passed,0.030216
+Navigation.Tests.SloopNavigationTests.LiveBoat_SnapshotVersionAndIdentityMustAgree,Passed,0.000852
+Navigation.Tests.VesselTests.Vessel_BeamReachRespondsToTrimAndReefing,Passed,0.004526
+Navigation.Tests.VesselTests.Vessel_CargoAndShoalsRespectDraft,Passed,0.000714
+Navigation.Tests.VesselTests.Vessel_CommandsCheckOwnerAndArguments,Passed,0.000226
+Navigation.Tests.VesselTests.Vessel_DockBoundaryStopsBeforeMoving,Passed,0.000876
+Navigation.Tests.VesselTests.Vessel_DownwindBeatsHeadwindAndCoastsToRest,Passed,0.013449
+Navigation.Tests.VesselTests.Vessel_FlatCalmAndAnchorStayStill,Passed,0.010440
+Navigation.Tests.VesselTests.Vessel_OarsAllowLowSpeedReverseAndPivot,Passed,0.004688
+Navigation.Tests.VesselTests.Vessel_OarsCannotStackOrBypassShore,Passed,0.001539
+Navigation.Tests.VesselTests.Vessel_ReplayAndBadInputsStayBounded,Passed,0.094101
+Navigation.Tests.VesselTests.Vessel_RudderTurnsWithWayAndNoSpinAtRest,Passed,0.000599
+Navigation.Tests.VesselTests.Vessel_SnapshotRejectsInvalidFields,Passed,0.001037
+Navigation.Tests.VesselTests.Vessel_SnapshotRestoresMidTurnExactly,Passed,0.012901
+Save.Tests.CampEventTests.CampEvent_AbortJustTheEvent,Passed,0.665279
+Save.Tests.CampEventTests.CampEvent_AbortJustTheRest,Passed,0.212166
+Save.Tests.CampEventTests.CampEvent_ColdBetweenBothTransactions,Passed,0.181513
+Save.Tests.CampEventTests.CampEvent_EmberAtEnd,Passed,0.570106
+Save.Tests.CampEventTests.CampEvent_GroveAtEnd,Passed,0.369459
+Save.Tests.CampEventTests.CampEvent_MidwayFruitAndLateCompletion,Passed,0.247624
+Save.Tests.CampEventTests.CampEvent_NewLookoutCannotReceiveRest,Passed,0.180276
+Save.Tests.CampRestTests.Camp_BadBackupExpiredSessionAndCorruptPayloadAreSafe,Passed,0.134462
+Save.Tests.CampRestTests.Camp_CompletionRollbackDoesNotPublishFatigue,Passed,0.502725
+Save.Tests.CampRestTests.Camp_CrossHourColdResumeMatchesUninterruptedWatch,Passed,0.260297
+Save.Tests.CampRestTests.Camp_DistanceSightAndDutyAreRechecked,Passed,0.134637
+Save.Tests.CampRestTests.Camp_FeetSampleAvoidsSnapshotsAndDetectsMovingAway,Passed,0.156963
+Save.Tests.CampRestTests.Camp_IdlePausedOrSkippedTimeCannotGrantRecovery,Passed,0.112228
+Save.Tests.CampRestTests.Camp_ManualCancelAndSameTickExtinguishBothForfeitBonus,Passed,0.323853
+Save.Tests.CampRestTests.Camp_RainStopsFireBeforeRecovery,Passed,0.124041
+Save.Tests.CampRestTests.Camp_RationsAtTheFinalStepTakePriority,Passed,0.319470
+Save.Tests.CampRestTests.Camp_RealWatchRestoresOnlyOffDutyHandsOnce,Passed,0.149489
+Save.Tests.CrewPayTests.Pay_BadAmountsAndDatesDoNotCreateClaims,Passed,0.001042
+Save.Tests.CrewPayTests.Pay_CandidateIsIsolatedAndPublishesOnce,Passed,0.005189
+Save.Tests.CrewPayTests.Pay_DeltasUseTraitsAndActualClippedValues,Passed,0.000484
+Save.Tests.CrewPayTests.Pay_RefusalShareAndRewardUseDifferentFacts,Passed,0.000564
+Save.Tests.CrewPayTests.Pay_RejectsForeignLateOrRetiredResponses,Passed,0.000762
+Save.Tests.CrewPayTests.Pay_ReloadNeverRepeatsOrRewritesSettlement,Passed,0.000736
+Save.Tests.CrewRecruitmentTests.Recruitment_EventInputsRemainSeparateFromWarning,Passed,0.000859
+Save.Tests.CrewRecruitmentTests.Recruitment_EveryTraitHasAnObservableEffect,Passed,0.001378
+Save.Tests.CrewRecruitmentTests.Recruitment_LegacyTraitsAreNeverRerolled,Passed,0.000391
+Save.Tests.CrewRecruitmentTests.Recruitment_PrimarySkillsPersistWhenRolesChange,Passed,0.004105
+Save.Tests.CrewRecruitmentTests.Recruitment_QuotasAndExclusionsAcrossSeeds,Passed,0.019910
+Save.Tests.CrewRecruitmentTests.Recruitment_WorkAndRestAreDirectional,Passed,0.000531
+Save.Tests.CrewTests.Crew_AffinityIsValidatedAgainAndClamped,Passed,0.000972
+Save.Tests.CrewTests.Crew_ContextKeepsRecentPledgesPrivatePerMember,Passed,0.006798
+Save.Tests.CrewTests.Crew_DangerAndInjuryAreDistinct,Passed,0.000474
+Save.Tests.CrewTests.Crew_ExhaustionBlocksDutyButAllowsRelief,Passed,0.000286
+Save.Tests.CrewTests.Crew_OrdersRequireRoleAndAuthority,Passed,0.000259
+Save.Tests.CrewTests.Crew_ReadOnlyIdentityAndTraits,Passed,0.000862
+Save.Tests.CrewTests.Crew_RetiredOrReplacedConversationCannotCommit,Passed,0.023923
+Save.Tests.CrewTests.Crew_TraitsModifyChecksWithoutStackingOnLoad,Passed,0.000338
+Save.Tests.CrewWatchTests.Watch_FailedBindingAndReentryAreSideEffectFree,Passed,0.001572
+Save.Tests.CrewWatchTests.Watch_GrowingRosterPreservesHoursAndRejectsDuplicates,Passed,0.001725
+Save.Tests.CrewWatchTests.Watch_HourBoundaryPauseAndDuplicateTicks,Passed,0.000595
+Save.Tests.CrewWatchTests.Watch_JumpMatchesSteppingAndRetryIsIdempotent,Passed,0.005731
+Save.Tests.CrewWatchTests.Watch_MidHourStartDoesNotChargeEarlierService,Passed,0.000816
+Save.Tests.CrewWatchTests.Watch_NoSuitableReliefReportsSpecificReason,Passed,0.001038
+Save.Tests.CrewWatchTests.Watch_PartialHoursTrackOnlyActualDuty,Passed,0.000463
+Save.Tests.CrewWatchTests.Watch_ProposalDoesNotRelievePreviousOfficer,Passed,0.000848
+Save.Tests.CrewWatchTests.Watch_RejectsInvalidSnapshotsAndStaleAssignments,Passed,0.001843
+Save.Tests.CrewWatchTests.Watch_RestoreRetainsPendingTicksAndUsesFreshMembers,Passed,0.000755
+Save.Tests.CrewWatchTests.Watch_SameTickHandoverCannotFakeRest,Passed,0.000448
+Save.Tests.CrewWatchTests.Watch_SingleSailorRequiresRealHandover,Passed,0.000665
+Save.Tests.CrewWatchTests.Watch_SkillPreferenceAndStableTies,Passed,0.000727
+Save.Tests.CrewWatchTests.Watch_TwoPostPlanDoesNotDoubleBookAnyone,Passed,0.001056
+Save.Tests.CrewWatchTests.Watch_WeatherFoodAndWaterAffectWorkAndRest,Passed,0.000567
+Save.Tests.DeliveryTests.Transfer_AwaySloopCannotPublishDetachedTownPose,Passed,0.605193
+Save.Tests.DeliveryTests.Transfer_CancelAndNewPreviewRevokeApproval,Passed,0.140453
+Save.Tests.DeliveryTests.Transfer_CargoMemoryAndCoinsContinueWithNewPhysics,Passed,0.482270
+Save.Tests.DeliveryTests.Transfer_ExactFundsAdmitted,Passed,0.272614
+Save.Tests.DeliveryTests.Transfer_ExternalRevisionCannotOverwriteOtherWorld,Passed,0.164033
+Save.Tests.DeliveryTests.Transfer_FailedBackupRefusesPurchase,Passed,0.167752
+"Save.Tests.DeliveryTests.Transfer_FailedWriteOrReadbackRollsBackWholeOrder(""BEFORE INSERT ON ships WHEN NEW.ship_type_id='sloop' BEGIN SELECT RAISE(ABORT,'blocked'); END"")",Passed,0.379841
+"Save.Tests.DeliveryTests.Transfer_FailedWriteOrReadbackRollsBackWholeOrder(""AFTER INSERT ON ships WHEN NEW.ship_type_id='sloop' BEGIN UPDATE ships SET hull=59; END"")",Passed,0.332658
+"Save.Tests.DeliveryTests.Transfer_FailedWriteOrReadbackRollsBackWholeOrder(""AFTER INSERT ON players BEGIN UPDATE players SET money=money+1; END"")",Passed,0.322684
+"Save.Tests.DeliveryTests.Transfer_FailedWriteOrReadbackRollsBackWholeOrder(""AFTER INSERT ON crew_agents BEGIN UPDATE crew_agents SET name='other'; END"")",Passed,0.202134
+Save.Tests.DeliveryTests.Transfer_MustBeAtSameCounterAndWithinQuoteTime,Passed,0.200802
+Save.Tests.DeliveryTests.Transfer_QuoteExpiresOnFirstTickOfNextMarketDay,Passed,0.296199
+Save.Tests.DeliveryTests.Transfer_RejectsLostPurchaseEvidence,Passed,0.249818
+Save.Tests.DeliveryTests.Transfer_StarterCannotSpendAndPreviewDoesNotWrite,Passed,0.081357
+Save.Tests.EventSaveTests.EventSave_AbortedSquallPreservesLiveDuty,Passed,0.098803
+Save.Tests.EventSaveTests.EventSave_AbortLeavesNoRewardsAndNormalSaveStillWorks,Passed,0.137512
+Save.Tests.EventSaveTests.EventSave_CorruptionCannotBeOverwritten,Passed,0.339073
+Save.Tests.EventSaveTests.EventSave_EmbersExtinguishOnlyARealFire,Passed,0.135587
+Save.Tests.EventSaveTests.EventSave_ForeignRevisionCancelsCandidate,Passed,0.059264
+Save.Tests.EventSaveTests.EventSave_FruitUsesActualPatchAndColdReloadDoesNotGrantTwice,Passed,0.098004
+Save.Tests.EventSaveTests.EventSave_HiringAndMarketPreservePassageAndEvents,Passed,0.231599
+Save.Tests.EventSaveTests.EventSave_NoReadsOrWritesBeforeAnEligibleHit,Passed,0.051643
+Save.Tests.EventSaveTests.EventSave_PaymentAndEarlierIncidentReopenTogether,Passed,0.173673
+Save.Tests.EventSaveTests.EventSave_RealAccessIsRequired,Passed,0.012168
+Save.Tests.EventSaveTests.EventSave_SilentActorMutationRollsBack,Passed,0.069127
+Save.Tests.EventSaveTests.EventSave_SquallReleasesTiredLookoutAndKeepsPlayerHelm,Passed,0.057863
+Save.Tests.HiringTests.Hiring_DutyOrWriteFailureLeavesOriginalCrew,Passed,0.128869
+Save.Tests.HiringTests.Hiring_FullRosterPersistsWithProvisions,Passed,0.074859
+Save.Tests.HiringTests.Hiring_NewIdsStayOpaqueAndExistingCrewKeepTheirIdentity,Passed,0.078940
+Save.Tests.HiringTests.Hiring_PreviewCannotModifyContractOrRepeat,Passed,0.041947
+Save.Tests.HullDamageTests.Damage_AdriftCargoExpiresAtThreeDaysAndCannotBeTakenFromShore,Passed,0.693679
+Save.Tests.HullDamageTests.Damage_CollisionRepairAndBailSurviveReload,Passed,0.303633
+Save.Tests.HullDamageTests.Damage_FailedImpactCannotBeSkippedOrPostedTwice,Passed,0.214566
+Save.Tests.HullDamageTests.Damage_FailedSafetyBackupLeavesOldWorldAndRetries,Passed,0.314173
+Save.Tests.HullDamageTests.Damage_LeavingAnchorInterruptsUnfinishedPatch,Passed,0.314463
+"Save.Tests.HullDamageTests.Damage_ModifiedStateNotAccepted(""UPDATE ships SET state_json=json_set(state_json,'$.hullConditionV1.water',1)"")",Passed,0.156766
+"Save.Tests.HullDamageTests.Damage_ModifiedStateNotAccepted(""UPDATE ships SET state_json=json_remove(state_json,'$.hullConditionV1')"")",Passed,0.356180
+"Save.Tests.HullDamageTests.Damage_ModifiedStateNotAccepted(""UPDATE ships SET state_json=json_set(state_json,'$.tilt',5)"")",Passed,0.248604
+"Save.Tests.HullDamageTests.Damage_ModifiedStateNotAccepted(""DELETE FROM asset_postings WHERE kind='hull-v1'"")",Passed,0.155703
+Save.Tests.HullDamageTests.Damage_SameTickOldHelmCannotReplaceLiveAnchorage,Passed,0.218467
+Save.Tests.HullDamageTests.Damage_SinkingTowAndRecoverOnce,Passed,0.390129
+Save.Tests.HullDamageTests.Damage_StaleWorldCannotRetryOrClaimRepair,Passed,0.149608
+Save.Tests.IslandChartTests.Island_ForeignShoreCannotMismatchShipOrSaveHeader,Passed,0.282486
+Save.Tests.IslandChartTests.Island_MooringRequiresAnchorClearanceAndStrictRadius,Passed,0.000835
+Save.Tests.IslandChartTests.Island_NoMarketOnReefOrThroughWrongPortCallback,Passed,0.075514
+Save.Tests.IslandChartTests.Island_OldClearSeaBesideNewPiersRemainsNavigable,Passed,0.089148
+Save.Tests.IslandChartTests.Island_OldSeaOverlapStaysReadOnlyWithoutRelocation,Passed,0.977569
+Save.Tests.IslandChartTests.Island_OnlyNewerPlayableSaveOffersReturn,Passed,0.070258
+Save.Tests.IslandChartTests.Island_OriginalShoreCannotClaimVillageCoordinates,Passed,0.067598
+Save.Tests.IslandChartTests.Island_OriginalShoreKeepsBeachRampDockAndGangplank,Passed,0.169130
+Save.Tests.IslandChartTests.Island_RealStepsStopBeforeEachPierAndBeach,Passed,0.007108
+Save.Tests.IslandChartTests.Island_RotatedHullClearsBridgeCornerAndCurvedCoast,Passed,0.000755
+Save.Tests.IslandChartTests.Island_ShoreWithDistantShipCannotEnterPlay,Passed,0.091374
+Save.Tests.IslandChartTests.Island_ThreeSitesUseDistinctLandAndBerths,Passed,0.000960
+Save.Tests.LegacyPayrollTests.LegacyPayroll_EmptyDepartureClosesAtZeroAndUnlocksHiring,Passed,0.140199
+Save.Tests.LegacyPayrollTests.LegacyPayroll_LateMemberStartsPayOnNextVoyageOnly,Passed,0.251776
+Save.Tests.LegacyPayrollTests.LegacyPayroll_MissingHandBlocksWriteOffButKeepsVoyageUsable,Passed,0.199512
+Save.Tests.LegacyPayrollTests.LegacyPayroll_NativeV2RosterStillRejectsSubstitution,Passed,0.155114
+"Save.Tests.MarketSaveTests.MarketSave_AbortedWriteNeverPublishes(""trade_receipts"")",Passed,0.219480
+"Save.Tests.MarketSaveTests.MarketSave_AbortedWriteNeverPublishes(""players"")",Passed,0.112098
+"Save.Tests.MarketSaveTests.MarketSave_AbortedWriteNeverPublishes(""ships"")",Passed,0.151176
+"Save.Tests.MarketSaveTests.MarketSave_AbortedWriteNeverPublishes(""crew_agents"")",Passed,0.099242
+"Save.Tests.MarketSaveTests.MarketSave_AbortedWriteNeverPublishes(""save_revision"")",Passed,0.089888
+Save.Tests.MarketSaveTests.MarketSave_ClockChangeDuringAuthorizationCannotPublish,Passed,0.022613
+Save.Tests.MarketSaveTests.MarketSave_ClockRolloverReplaysSupplyOnce,Passed,0.086374
+Save.Tests.MarketSaveTests.MarketSave_CommitPreservesTwoCrewAndPhysicalState,Passed,0.173362
+Save.Tests.MarketSaveTests.MarketSave_ConfirmedNewGameClearsOnlyTheOldWorld,Passed,0.057578
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET delta=0"")",Passed,0.097282
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET tax=0"")",Passed,0.077183
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET gross=999"")",Passed,0.070895
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET issued=99999"")",Passed,0.162435
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET item_id='other'"")",Passed,0.074276
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET order_id='bad token'"")",Passed,0.077468
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET ship_id='somebody'"")",Passed,0.078028
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE trade_receipts SET revision=999"")",Passed,0.072538
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""DELETE FROM trade_receipts"")",Passed,0.077521
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE market_state SET receipt_count=77"")",Passed,0.076463
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE market_state SET town_json=json_set(town_json,'$.stock.sugar',97)"")",Passed,0.098587
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE market_state SET market_day=9"")",Passed,0.091016
+"Save.Tests.MarketSaveTests.MarketSave_DamagedJournalIsReadOnly(""UPDATE ships SET state_json=json_set(state_json,'$.voyage.boat.cargo',0)"")",Passed,0.076715
+Save.Tests.MarketSaveTests.MarketSave_DowngradedV2StaysReadOnlyUntilRealWrite,Passed,0.257903
+Save.Tests.MarketSaveTests.MarketSave_MultiplePortsAndRepairConserveAllAccounts,Passed,0.113367
+Save.Tests.MarketSaveTests.MarketSave_PreservesActualV2OpeningAndTurnover,Passed,0.071855
+Save.Tests.MarketSaveTests.MarketSave_ReplayDoesNotRequireActiveScene,Passed,0.142826
+Save.Tests.MarketSaveTests.MarketSave_SecondConnectionAndLostAccessRejectCandidate,Passed,0.027184
+"Save.Tests.MarketSaveTests.MarketSave_SilentSubstitutionRollsBack(""players"",""UPDATE players SET money=money+100;"")",Passed,0.056525
+"Save.Tests.MarketSaveTests.MarketSave_SilentSubstitutionRollsBack(""ships"",""UPDATE ships SET cargo_json='{\""hides\"":10}';"")",Passed,0.035551
+"Save.Tests.MarketSaveTests.MarketSave_SilentSubstitutionRollsBack(""ships"",""UPDATE ships SET hull=hull-1;"")",Passed,0.043024
+"Save.Tests.MarketSaveTests.MarketSave_SilentSubstitutionRollsBack(""ships"",""UPDATE ships SET state_json=json_set(state_json,'$.voyage.boat.pitch',4);"")",Passed,0.066711
+"Save.Tests.MarketSaveTests.MarketSave_SilentSubstitutionRollsBack(""trade_receipts"",""UPDATE trade_receipts SET order_id='different';"")",Passed,0.071263
+"Save.Tests.MarketSaveTests.MarketSave_SilentSubstitutionRollsBack(""players"",""UPDATE trade_receipts SET order_id='different'; UPDATE asset_postings SET source_id='different';"")",Passed,0.060231
+"Save.Tests.MarketSaveTests.MarketSave_SilentSubstitutionRollsBack(""players"",""UPDATE players SET money=money+100; UPDATE market_state SET opening_json=json_set(opening_json,'$.money',600);"")",Passed,0.198631
+"Save.Tests.MarketSaveTests.MarketSave_SilentSubstitutionRollsBack(""players"",""UPDATE trade_receipts SET tick=tick-1,issued=issued-1; UPDATE asset_postings SET tick=tick-1;"")",Passed,0.068610
+"Save.Tests.MarketSaveTests.MarketSave_UnauthorizedMemoryCannotBecomeAnOpeningOrPosting(""money"")",Passed,0.153679
+"Save.Tests.MarketSaveTests.MarketSave_UnauthorizedMemoryCannotBecomeAnOpeningOrPosting(""cargo"")",Passed,0.071854
+"Save.Tests.MarketSaveTests.MarketSave_UnauthorizedMemoryCannotBecomeAnOpeningOrPosting(""hull"")",Passed,0.065056
+Save.Tests.MarketSaveTests.MarketSave_UnknownV2CargoRemainsReadableButCannotUpgrade,Passed,0.106148
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE players SET money=money+100"")",Passed,0.084373
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE ships SET cargo_json='{\""hides\"":1}'"")",Passed,0.090041
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE ships SET hull=hull-1"")",Passed,0.270873
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE market_state SET rules_version=222"")",Passed,0.178021
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE market_state SET opening_json=json_set(opening_json,'$.ship','other')"")",Passed,0.124090
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE trade_receipts SET order_id='different'"")",Passed,0.086150
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""DELETE FROM asset_postings"")",Passed,0.071480
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE asset_postings SET kind='unowned_reward'"")",Passed,0.083641
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE asset_postings SET sequence=7"")",Passed,0.206586
+"Save.Tests.MarketSaveTests.MarketSave_UnregisteredDiskChangesBlockAllWrites(""UPDATE ships SET cargo_json='{\""herbs\"":42}',state_json=json_set(state_json,'$.voyage.boat.cargo',252)"")",Passed,0.098871
+Save.Tests.MarketSaveTests.MarketSave_V2MigrationAndDbWritesRollbackTogether,Passed,0.199578
+Save.Tests.MarketSaveTests.MarketSave_V3CannotWriteFutureOrUnresolvedDualSave,Passed,0.075897
+Save.Tests.MarketWeatherTests.Weather_ArchivedIslandTimingsReplayBothPortsAndPreserveMoney,Passed,0.449125
+Save.Tests.MarketWeatherTests.Weather_ChangeRequiresConfirmationEvenWhenRoundedAmountAndIconAreUnchanged,Passed,0.168427
+Save.Tests.MarketWeatherTests.Weather_CounterAndPortNewsAgreeForEveryItemAtHighWind,Passed,0.127912
+Save.Tests.MarketWeatherTests.Weather_FirstBackupFailureCannotPublishAssets,Passed,0.043293
+Save.Tests.MarketWeatherTests.Weather_LegacyJournalUsesActualOldAmountsThenAcceptsNewOrders,Passed,0.197444
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE market_state SET town_json=json_remove(town_json,'$.weatherV1')"")",Passed,0.180095
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE market_state SET town_json=json_set(town_json,'$.weatherV1[0][6]',11000)"")",Passed,0.088185
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE market_state SET town_json=json_set(town_json,'$.weatherV1[0][5]',0)"")",Passed,0.186405
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE market_state SET town_json=json_set(town_json,'$.weatherV1[0][3]',99)"")",Passed,0.100803
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE market_state SET town_json=json_set(town_json,'$.weatherV1[0][4]',0)"")",Passed,0.082623
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE asset_postings SET kind='trade-v1'"")",Passed,0.191525
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE asset_postings SET kind='trade-weather-v2'"")",Passed,0.118489
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE trade_receipts SET issued=issued-1"")",Passed,0.093089
+"Save.Tests.MarketWeatherTests.Weather_MissingOrChangedProofCannotLoadOrWrite(""UPDATE trade_receipts SET gross=gross+1"")",Passed,0.111850
+Save.Tests.MarketWeatherTests.Weather_OldThreeWeatherWorldDoesNotGainCoastalFog,Passed,0.070042
+"Save.Tests.MarketWeatherTests.Weather_SameObservationRepricesBothSidesWithoutChangingLedger(180,Normal,10000)",Passed,0.092564
+"Save.Tests.MarketWeatherTests.Weather_SameObservationRepricesBothSidesWithoutChangingLedger(3000,Rain,10400)",Passed,0.063605
+"Save.Tests.MarketWeatherTests.Weather_SameObservationRepricesBothSidesWithoutChangingLedger(6000,Normal,10000)",Passed,0.281068
+"Save.Tests.MarketWeatherTests.Weather_SameObservationRepricesBothSidesWithoutChangingLedger(24000,LowVisibility,10800)",Passed,0.102445
+"Save.Tests.MarketWeatherTests.Weather_SameObservationRepricesBothSidesWithoutChangingLedger(33000,HighWind,11200)",Passed,0.071314
+Save.Tests.MigrationTests.Migration_BackupFailurePreservesOldFile,Passed,0.200195
+Save.Tests.MigrationTests.Migration_CommitFailureLeavesVerifiedBackup,Passed,0.137563
+Save.Tests.MigrationTests.Migration_CurrentSaveCannotBeUpgradedAgain,Passed,0.027527
+Save.Tests.MigrationTests.Migration_RejectsIncompatibleHull,Passed,0.380559
+Save.Tests.MigrationTests.Migration_RejectsOverCapacityAndWrongMass,Passed,0.224603
+Save.Tests.MigrationTests.Migration_StaleApprovalAndDualPathRefuse,Passed,0.423947
+Save.Tests.MigrationTests.Migration_UnknownGoodsStayReadOnly,Passed,0.087510
+Save.Tests.MigrationTests.Migration_V1BacksUpBeforePublish,Passed,0.166113
+Save.Tests.MigrationTests.Migration_V2KeepsCargoAndCrew,Passed,0.110448
+Save.Tests.MigrationTests.Migration_WalCopyContainsCommittedChanges,Passed,0.109152
+Save.Tests.PassageTests.Passage_CarrySurvivesRealReturnAndReopen,Passed,0.228798
+Save.Tests.PassageTests.Passage_CostProrationConservesExtremeAndSmallTotals,Passed,0.036023
+Save.Tests.PassageTests.Passage_PartialSalesConsumeMixedLotsExactlyOnce,Passed,0.130442
+Save.Tests.PassageTests.Passage_PreexistingHistoryIsUnassignedButCarriesItsBasis,Passed,0.460038
+Save.Tests.PassageTests.Passage_RenamedSourceRequiresFreshApprovalEvenAtSameRevision,Passed,0.214805
+Save.Tests.PassageTests.Passage_SamePierLossIsNotAReturn,Passed,0.124651
+Save.Tests.PassageTests.Passage_StaleRevisionChangedCrewAndNewWorldNeedReview,Passed,0.237561
+Save.Tests.PassageTests.Passage_TriggerCannotRewriteConfirmationOrPublishOnFailure,Passed,0.423656
+Save.Tests.PassageTests.Passage_UnknownOpeningDoesNotBecomeProfitAndRepairsCountOnce,Passed,0.280904
+Save.Tests.PayrollTests.Payroll_DayBoundaryBonusRemainderAndNoOverdraft,Passed,0.012648
+Save.Tests.PayrollTests.Payroll_FaultCannotPublishMoneyRosterOrMemory,Passed,0.410330
+Save.Tests.PayrollTests.Payroll_InsufficientFundsDoNotCreateDebtOrPayTwice,Passed,0.317013
+Save.Tests.PayrollTests.Payroll_MissingCostCannotDistributeProceeds,Passed,0.253971
+Save.Tests.PayrollTests.Payroll_OfflineReceiptPostingAndBalanceMismatchRejectLoad,Passed,0.576442
+Save.Tests.PayrollTests.Payroll_RefusalAndSameIdNeverDuplicateReaction,Passed,0.146435
+Save.Tests.PayrollTests.Payroll_SecondDepartureInvalidatesFirstReturnAndOldQuote,Passed,0.527422
+Save.Tests.PayrollTests.Payroll_WagesPersistAcrossMarketAndOrdinarySave,Passed,0.275301
+Save.Tests.PortAccessTests.Port_ExactMooringLimits,Passed,0.000201
+Save.Tests.PortAccessTests.Port_OnlyAuthorizedOrderCanSettle,Passed,0.000517
+Save.Tests.PortAccessTests.Port_RejectsNonFiniteCoordinates,Passed,0.000160
+Save.Tests.PortAccessTests.Port_RequiresShoreCounterAndClearView,Passed,0.000110
+Save.Tests.PortAccessTests.Port_StockAndLoadProjection,Passed,0.000366
+Save.Tests.PortNewsTests.News_DoesNotAdvanceMarketAtMidnight,Passed,0.098419
+Save.Tests.PortNewsTests.News_DoesNotExposeQuotesWalletOrEventActor,Passed,0.015229
+Save.Tests.PortNewsTests.News_FirstVisitRevealsOnlyThisCounter,Passed,0.048491
+Save.Tests.PortNewsTests.News_ForeignOrdersAndFutureDataRemainUnknown,Passed,0.049586
+Save.Tests.PortNewsTests.News_NoRemoteDeskHelmDeckOrLostAccess,Passed,0.028951
+Save.Tests.PortNewsTests.News_OnlyPublicHitsAreNearAnIsland,Passed,0.013381
+Save.Tests.PortNewsTests.News_PreservesLastItemAndActualPostingOrder,Passed,0.011616
+Save.Tests.PortNewsTests.News_RealBuyAndReloadUseCurrentStockAndOfficialForecast,Passed,0.099125
+Save.Tests.PortNewsTests.News_RejectsUnfundedAndImpossibleSuggestions,Passed,0.012813
+Save.Tests.PortNewsTests.News_ReleasedSkiffBlocksSpoofedShore,Passed,0.021096
+Save.Tests.PortNewsTests.News_RightBeforeMidnightIsOldAtNextTick,Passed,0.013905
+Save.Tests.PortNewsTests.News_StaleOrReplacedWorldHasNoFacts,Passed,0.085900
+Save.Tests.PortWarrantTests.Flags_CancelExpiredRemoteAndReplayCannotPost,Passed,0.365494
+Save.Tests.PortWarrantTests.Flags_FailedPostDoesNotAffectCargoOrStanding,Passed,0.142605
+Save.Tests.PortWarrantTests.Flags_FourAuthoritiesObserveOneClock,Passed,0.064821
+Save.Tests.PortWarrantTests.Flags_IgnoreLegacyCollisionUntilFirstGovernedOrder,Passed,0.076206
+Save.Tests.PortWarrantTests.Flags_LegacyNamesSurviveAndExternalEditsAreRejected,Passed,0.213953
+Save.Tests.PortWarrantTests.Flags_MiddayChangeInvalidatesPriorExport,Passed,0.085160
+Save.Tests.PortWarrantTests.Flags_NoOldPriceBypassAfterFirstWarrant,Passed,0.081164
+Save.Tests.PortWarrantTests.Flags_NormalTradeStillReplaysAfterFirstWarrant,Passed,0.109951
+Save.Tests.PortWarrantTests.Flags_OffshoreCannotReceiveStanding,Passed,0.041437
+Save.Tests.PortWarrantTests.Flags_RejectsCorruptReputation,Passed,0.110518
+Save.Tests.PortWarrantTests.Flags_RejectsMissingPolicyEvidence,Passed,0.434959
+Save.Tests.PortWarrantTests.Flags_SeizureReleasesByTimeAndRecordsFineSeparately,Passed,0.264905
+Save.Tests.PortWarrantTests.Flags_StoredWarrantAndTaxRecomputeFromSupply,Passed,0.236530
+Save.Tests.PortWarrantTests.Flags_WatchBoundaryDoesNotSilentlyChangeConsent,Passed,0.412655
+Save.Tests.ProvisionCounterTests.Counter_BadBackupAndFailedTransactionKeepOldWorld,Passed,0.675593
+Save.Tests.ProvisionCounterTests.Counter_ChangingSceneDuringCommitRollsBackBothOwners,Passed,0.084974
+Save.Tests.ProvisionCounterTests.Counter_DifferentIdsStaleQuotesAndNoResale,Passed,0.083257
+Save.Tests.ProvisionCounterTests.Counter_MidnightRejectsStillTimedButOutdatedQuote,Passed,0.065644
+Save.Tests.ProvisionCounterTests.Counter_OfflineMismatchAndStaleSessionAreRejected,Passed,0.649473
+Save.Tests.ProvisionCounterTests.Counter_PaidOrdersAppearSeparatelyFromFifoAndTax,Passed,0.106653
+Save.Tests.ProvisionCounterTests.Counter_RealIsletAndFreeActionsCannotIssuePaidStores,Passed,0.016948
+Save.Tests.ProvisionCounterTests.Counter_RejectsCapacityMoneyInvalidUnitsAndForgedPrice,Passed,0.076529
+Save.Tests.ProvisionCounterTests.Counter_RepaysCurrentShortageBeforeFillingContainers,Passed,0.261110
+Save.Tests.ProvisionCounterTests.Counter_SkiffAwayAndOtherPortCannotTransfer,Passed,0.094399
+Save.Tests.ProvisionCounterTests.Counter_TownUsesExistingTillAndOnlyShipStores,Passed,0.071886
+Save.Tests.ProvisionCounterTests.Counter_VillageOffersOnlyWaterAndRefillsOnceAtMidnight,Passed,0.185332
+Save.Tests.PumpHostTests.EarlyDryRetryDoesNotSpendTwice,Passed,0.454517
+"Save.Tests.PumpHostTests.Midnight(10,False)",Passed,0.223677
+"Save.Tests.PumpHostTests.Midnight(10,True)",Passed,0.401840
+"Save.Tests.PumpHostTests.Midnight(40,False)",Passed,0.316609
+Save.Tests.PumpHostTests.OffsetLeakStillRequiresPatch,Passed,0.315741
+Save.Tests.PumpHostTests.WreckTowAndRecoverFullCargo,Passed,0.469661
+Save.Tests.RationSummaryTests.Summary_HistoryPendingCommitAndReloadAreDistinct,Passed,0.233658
+Save.Tests.RationSummaryTests.Summary_LegacyReadDoesNotMigrateOrStartAHistory,Passed,0.086780
+Save.Tests.RationSummaryTests.Summary_PriorDebtRepaymentIsNotPartOfTheNextMeal,Passed,0.194481
+Save.Tests.RationSummaryTests.Summary_RawFishCanSpoilWithoutAnyFreshPortion,Passed,0.084523
+"Save.Tests.RationSummaryTests.Summary_RefusesExternalRevisionAndAlteredReceipts(""UPDATE save_revision SET revision=revision || '_other'"")",Passed,0.073209
+"Save.Tests.RationSummaryTests.Summary_RefusesExternalRevisionAndAlteredReceipts(""UPDATE ships SET state_json=json_set(state_json,'$.survival.history[0][3]',9)"")",Passed,0.095424
+"Save.Tests.RationSummaryTests.Summary_RefusesExternalRevisionAndAlteredReceipts(""UPDATE ships SET supplies_json=json_set(supplies_json,'$.fruit',6)"")",Passed,0.235985
+Save.Tests.RationSummaryTests.Summary_RejectsForeignThreadNullHostAndSwitchDuringCapture,Passed,0.015101
+Save.Tests.RationSummaryTests.Summary_TruncatesOnlyToLastThreeCompletedMeals,Passed,0.276540
+Save.Tests.RefitTransactionTests.Workshop_AnotherWindowRequiresReloadAndCannotCharge,Passed,0.083741
+"Save.Tests.RefitTransactionTests.Workshop_ExactChargeBoundary(35,False)",Passed,0.125138
+"Save.Tests.RefitTransactionTests.Workshop_ExactChargeBoundary(36,True)",Passed,0.281927
+Save.Tests.RefitTransactionTests.Workshop_MissingEquipmentReceiptIsNotLoadable,Passed,0.072410
+Save.Tests.RefitTransactionTests.Workshop_NewBoatPumpAndFreeRemovalKeepHistory,Passed,0.130606
+Save.Tests.RefitTransactionTests.Workshop_OnlyActiveCounterCanCommitReviewedWork,Passed,0.078940
+Save.Tests.RefitTransactionTests.Workshop_QuoteExpiresAtMidnight,Passed,0.039474
+Save.Tests.RefitTransactionTests.Workshop_RackCapacitySurvivesReloadAndRequiresUnloading,Passed,0.385992
+Save.Tests.RefitTransactionTests.Workshop_SaleResetsPumpButRetainsCapitalSpending,Passed,0.352923
+Save.Tests.RefitTransactionTests.Workshop_SettledTradeInvalidatesOldQuote,Passed,0.063378
+"Save.Tests.RefitTransactionTests.Workshop_TransactionFailureKeepsCurrentWorld(""BEFORE INSERT ON ships BEGIN SELECT RAISE(ABORT,'refused'); END"")",Passed,0.167647
+"Save.Tests.RefitTransactionTests.Workshop_TransactionFailureKeepsCurrentWorld(""AFTER INSERT ON ships BEGIN UPDATE ships SET upgrades_json='{}'; END"")",Passed,0.130692
+"Save.Tests.RefitTransactionTests.Workshop_TransactionFailureKeepsCurrentWorld(""AFTER INSERT ON players BEGIN UPDATE players SET money=123; END"")",Passed,0.128673
+Save.Tests.SaveSystemTests.ConflictAndLegacy_DoNotPickOrModifyEitherFile,Passed,0.079328
+Save.Tests.SaveSystemTests.HasSave_WithoutNewGame_IsFalse,Passed,0.000910
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE players SET money=4294967796"")",Passed,0.056948
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE players SET inventory_json='[]'"")",Passed,0.054825
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE ships SET cargo_json='null'"")",Passed,0.052440
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET stats_json='{}'"")",Passed,0.056559
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET stats_json=json_set(stats_json,'$.affinity',999)"")",Passed,0.163352
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET stats_json=json_set(stats_json,'$.skills.Trading',9999999999)"")",Passed,0.054145
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET memory_json='{}'"")",Passed,0.051803
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET memory_json=json_set(memory_json,'$.extra','unknown')"")",Passed,0.053146
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET traits_json='[\""unknown\""]'"")",Passed,0.053781
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""UPDATE crew_agents SET role='bogus'"")",Passed,0.056554
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""DROP TABLE trait_defs"")",Passed,0.067941
+"Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(""CREATE TABLE other_game (now TEXT)"")",Passed,0.056582
+Save.Tests.SaveSystemTests.LegacyMemoryAndMigration_RollBackThenUpgradeOnce,Passed,0.242799
+"Save.Tests.SaveSystemTests.Memory_RejectsUnknownOrForeignSnapshotWithoutReset(""version"",""99"")",Passed,0.026286
+"Save.Tests.SaveSystemTests.Memory_RejectsUnknownOrForeignSnapshotWithoutReset(""crew_id"",""'other'"")",Passed,0.024518
+Save.Tests.SaveSystemTests.Memory_ReopensTwiceWithExactFactsAndCrewMetadata,Passed,0.043228
+Save.Tests.SaveSystemTests.MissingEmptyCorruptAndFuture_AreDistinct,Passed,0.060073
+Save.Tests.SaveSystemTests.NewGame_CreatesPersistentSave,Passed,0.032805
+"Save.Tests.SaveSystemTests.NewGame_FaultRestoresPreviousSnapshot(""BEFORE INSERT ON players"")",Passed,0.026263
+"Save.Tests.SaveSystemTests.NewGame_FaultRestoresPreviousSnapshot(""AFTER INSERT ON ships"")",Passed,0.028164
+"Save.Tests.SaveSystemTests.NewGame_FaultRestoresPreviousSnapshot(""BEFORE INSERT ON crew_agents"")",Passed,0.027814
+Save.Tests.SaveSystemTests.NewGame_GeneratesExpectedInitialState,Passed,0.014031
+Save.Tests.SaveSystemTests.RecoveryCopy_IncludesCommittedWalAndCanBeReopened,Passed,0.094242
+Save.Tests.SaveSystemTests.Save_FaultDoesNotPublishPartialChanges,Passed,0.017977
+Save.Tests.SaveSystemTests.Save_RejectsStaleConfirmationAndBrokenReferences,Passed,0.053427
+Save.Tests.SaveSystemTests.Save_Then_Load_RestoresAllFields,Passed,0.082284
+Save.Tests.SaveSystemTests.SaveJson_RejectsAmbiguousOrDeepInput,Passed,0.001409
+Save.Tests.SaveSystemTests.SchemaOnlyUpgrade_PreservesMemory(True),Passed,0.176347
+Save.Tests.SaveSystemTests.SchemaOnlyUpgrade_PreservesMemory(False),Passed,0.062496
+Save.Tests.SaveSystemTests.SeedData_Category_Distribution_Is_8_8_4,Passed,0.010736
+Save.Tests.SaveSystemTests.SeedData_Counts_AreCorrect,Passed,0.011502
+Save.Tests.SaveSystemTests.SeedData_Is_Idempotent,Passed,0.019748
+Save.Tests.SeaActionTests.Encounter_FailedSettlementFreezesExactStep,Passed,0.314544
+Save.Tests.SeaActionTests.Encounter_FishingSurrendersThreeItemsExactlyOnce,Passed,0.153472
+Save.Tests.SeaActionTests.Encounter_OutfitLoadResumeAndTakePrize,Passed,0.938487
+Save.Tests.SeaActionTests.Encounter_PartialLoadExpiresWithoutInventingARefund,Passed,0.819007
+Save.Tests.SeaActionTests.Encounter_RejectsChangedRivalWithoutRewritingCheckpoint,Passed,0.200760
+Save.Tests.SkiffAssistTests.Assist_FailedClockAndMotherReleaseControl,Passed,0.004621
+Save.Tests.SkiffAssistTests.Assist_GaleCrosswindKeepsWestPierClearWithLowPower,Passed,0.047638
+Save.Tests.SkiffAssistTests.Assist_LowerPowerAndColdRestartUseTheSameLegalInput,Passed,0.170777
+Save.Tests.SkiffAssistTests.Assist_NoGateOrOffsetNeverCreatesAShortcut,Passed,0.002136
+Save.Tests.SkiffAssistTests.Assist_NoPowerAbortsAndStaysOffUntilRequested,Passed,0.015325
+Save.Tests.SkiffAssistTests.Assist_RejectsShallowWaterAndStopsWhenStuck,Passed,0.001372
+Save.Tests.SkiffAssistTests.Assist_ReverseCourseBeforeArrivalWithoutMovingTheBoat,Passed,0.001556
+Save.Tests.SkiffAssistTests.Assist_RoundsEveryIslandThroughExplicitTransfers,Passed,0.115894
+Save.Tests.SkiffSaveTests.Tender_ActiveNeedsSceneRebind,Passed,0.091988
+Save.Tests.SkiffSaveTests.Tender_ClockMotherAndOwnershipMismatch,Passed,0.071755
+Save.Tests.SkiffSaveTests.Tender_CopiesCannotSubstituteForTheLiveClock,Passed,0.015762
+Save.Tests.SkiffSaveTests.Tender_DeckSnapRequiresRecoveredSameTick,Passed,0.212720
+Save.Tests.SkiffSaveTests.Tender_FirstActivationBackupFailure,Passed,0.079997
+Save.Tests.SkiffSaveTests.Tender_MidStrokeKeepsVelocity,Passed,0.065141
+Save.Tests.SkiffSaveTests.Tender_MissingOrAlteredRecordIsReadOnly,Passed,0.648773
+Save.Tests.SkiffSaveTests.Tender_OffPierColdRoundTrip,Passed,0.278884
+Save.Tests.SkiffSaveTests.Tender_OldTownV1UpgradesWithBackup,Passed,0.196848
+Save.Tests.SkiffSaveTests.Tender_OldVillageV2UpgradesWithBackup,Passed,0.126928
+Save.Tests.SkiffSaveTests.Tender_OnlyOriginalShoreAndFeet,Passed,0.066324
+Save.Tests.SkiffSaveTests.Tender_PayrollRequiresRealReturnAndTransfer,Passed,0.167324
+Save.Tests.SkiffSaveTests.Tender_RealPierCannotUseFalseShoreOrDeckRead,Passed,0.063541
+Save.Tests.SkiffSaveTests.Tender_RecoverRollbackAndRetry,Passed,0.251727
+Save.Tests.SkiffSaveTests.Tender_SpringCannotSupplyButClockContinues,Passed,0.256608
+Save.Tests.SkiffSaveTests.Tender_StaleWorldCannotReplaceBoat,Passed,0.056378
+Save.Tests.SkiffSaveTests.Tender_TruePierStillCannotTradeOrHire,Passed,0.223347
+Save.Tests.SkiffSaveTests.Tender_UnrecordedReturnNeedsOriginalSide,Passed,0.030618
+Save.Tests.SkiffSaveTests.Tender_ValidFormatCannotForgeCaptainOrIsland,Passed,0.070479
+Save.Tests.SkiffTests.Skiff_DistanceBoundaryStopsCrossIslandShortcut,Passed,0.006251
+Save.Tests.SkiffTests.Skiff_FastTransferAndUnsoundChannelAreRejected,Passed,0.002651
+Save.Tests.SkiffTests.Skiff_OffshoreDepartureAndWestPierRemainLocal,Passed,0.077606
+Save.Tests.SkiffTests.Skiff_RealHullPierAndShoreCannotBeCrossed,Passed,0.019243
+Save.Tests.SkiffTests.Skiff_RequiresAnchoredMotherNearbyCaptainAndFreeRail,Passed,0.001135
+Save.Tests.SkiffTests.Skiff_SnapshotRequiresCorrectMotherClockAndRole,Passed,0.001517
+Save.Tests.SkiffTests.Skiff_ThreePhysicalTripsAndRestore,Passed,0.077476
+Save.Tests.SkiffTests.Skiff_TransferRequiresPhysicalContactOnSamePier,Passed,0.010344
+Save.Tests.SkiffTests.Skiff_WeatherPowerAndUnknownDepthRemainDistinct,Passed,0.004135
+Save.Tests.SkiffTests.Skiff_WorldStepAndMotherAuthorityCannotBeBypassed,Passed,0.001418
+Save.Tests.SloopFishingTests.SloopFishing_HelmShoreAndUnanchoredStayBlocked,Passed,0.168495
+Save.Tests.SloopFishingTests.SloopFishing_RealDeckAndTaperedEndsUseLocalCoordinates,Passed,0.157898
+Save.Tests.SloopFishingTests.SloopFishing_ReleasedHelmCanCastOnceAndReload,Passed,0.181087
+Save.Tests.SupplyTests.Supply_CatchCookLightAndRainHaveDistinctCosts,Passed,0.259451
+Save.Tests.SupplyTests.Supply_ExtraCrewConsumesOnlyFromNextRation,Passed,0.102051
+Save.Tests.SupplyTests.Supply_FailedFirstBackupPreservesWorldAndBacksOff,Passed,0.082434
+Save.Tests.SupplyTests.Supply_FaultAndRecordMutationRollBackWithoutPublishing,Passed,0.200599
+Save.Tests.SupplyTests.Supply_FreshBatchesExpireAndFruitPrecedesRations,Passed,0.274433
+Save.Tests.SupplyTests.Supply_IdleAndReadNeverWriteOrCapturePerTick,Passed,0.038975
+Save.Tests.SupplyTests.Supply_MarketAndF5SettleEachIntervalExactlyOnce,Passed,0.119135
+Save.Tests.SupplyTests.Supply_OfflineDamageNeverRegeneratesStockOrHistory,Passed,0.237057
+Save.Tests.SupplyTests.Supply_OldV3BeginsAtSavedTickBacksUpAndReplays,Passed,0.095639
+Save.Tests.SupplyTests.Supply_RecheckSceneBeforePublishAndRejectForeignEdits,Passed,0.076670
+Save.Tests.SupplyTests.Supply_SceneDistanceHeightDeckAndAnchorAreMandatory,Passed,0.038900
+Save.Tests.SupplyTests.Supply_ShortageAndRepaymentSurviveSaveAndReload,Passed,0.550289
+Save.Tests.SupplyTests.Supply_SourceDepletionRefreshesOnceAtMidnight,Passed,0.236918
+Save.Tests.SupplyTests.Supply_StaleHostAndDirectStockEditsCannotWrite,Passed,0.050796
+Save.Tests.SupplyTests.Supply_ToolImprovesYieldWithoutExceedingCapacity,Passed,0.065931
+Save.Tests.SupplyTests.Supply_UnsupportedLegacyStoresArePreviewOnly,Passed,1.101777
+Save.Tests.VoyageEventTests.Events_Agitation,Passed,0.003014
+Save.Tests.VoyageEventTests.Events_AtCooldownBoundaryOneNewAttemptIsAllowed,Passed,0.000466
+Save.Tests.VoyageEventTests.Events_CommitFailureRollsBackCrewAndSupplies,Passed,0.000931
+Save.Tests.VoyageEventTests.Events_Embers,Passed,0.001717
+Save.Tests.VoyageEventTests.Events_FogWatch,Passed,0.001793
+Save.Tests.VoyageEventTests.Events_ParrotGrove,Passed,0.000512
+Save.Tests.VoyageEventTests.Events_RationFight,Passed,0.000454
+Save.Tests.VoyageEventTests.Events_RefusalHistoryStaysPrivateAndUnpaid,Passed,0.000765
+Save.Tests.VoyageEventTests.Events_RejectMismatchedHistory,Passed,0.000545
+Save.Tests.VoyageEventTests.Events_Squall,Passed,0.001649
+Save.Tests.VoyageEventTests.Events_StaleFrameAndRetiredCrewCannotCommit,Passed,0.001118
+Save.Tests.VoyageEventTests.Events_TavernQuarrel,Passed,0.000420
+Save.Tests.VoyageEventTests.Events_WreckClue,Passed,0.001639
+Save.Tests.VoyageSaveTests.Voyage_FailedCommitDoesNotPublishCandidate,Passed,0.108254
+"Save.Tests.VoyageSaveTests.Voyage_InvalidPayloadPreservesCommittedState(""version"",""999"")",Passed,0.059395
+"Save.Tests.VoyageSaveTests.Voyage_InvalidPayloadPreservesCommittedState(""tick"",""1.5"")",Passed,0.061089
+"Save.Tests.VoyageSaveTests.Voyage_InvalidPayloadPreservesCommittedState(""tick"",""17"")",Passed,0.063164
+"Save.Tests.VoyageSaveTests.Voyage_InvalidPayloadPreservesCommittedState(""mode"",""'bad'"")",Passed,0.078958
+"Save.Tests.VoyageSaveTests.Voyage_InvalidPayloadPreservesCommittedState(""boat"",""null"")",Passed,0.061075
+Save.Tests.VoyageSaveTests.Voyage_MissingKeyAndNewGameClearPose,Passed,0.032070
+Save.Tests.VoyageSaveTests.Voyage_RejectsInconsistentOrNonFinitePose,Passed,0.014620
+"Save.Tests.VoyageSaveTests.Voyage_RoundTripKeepsModeClockAndPose(""shore"")",Passed,0.031298
+"Save.Tests.VoyageSaveTests.Voyage_RoundTripKeepsModeClockAndPose(""deck"")",Passed,0.135899
+"Save.Tests.VoyageSaveTests.Voyage_RoundTripKeepsModeClockAndPose(""helm"")",Passed,0.024285
+Save.Tests.WatchSaveTests.WatchSave_ColdWriteBeforeBindingPreservesClock,Passed,0.046101
+Save.Tests.WatchSaveTests.WatchSave_CorruptRecordsBlockLoadAndOverwrite,Passed,0.417066
+Save.Tests.WatchSaveTests.WatchSave_ExhaustedLookoutIsReleasedWithoutTakingHelm,Passed,0.130543
+Save.Tests.WatchSaveTests.WatchSave_ExplicitLookoutAndRestAreNotSteering,Passed,0.101618
+Save.Tests.WatchSaveTests.WatchSave_FailedCommitDoesNotRepublishOrDoubleApply,Passed,0.072583
+Save.Tests.WatchSaveTests.WatchSave_HiringUsesCandidateAndOriginalShipIdentity,Passed,0.083043
+Save.Tests.WatchSaveTests.WatchSave_LiveHelmRequiresConfirmedHolder,Passed,0.047686
+Save.Tests.WatchSaveTests.WatchSave_LookoutReplacedByRealHandOver,Passed,0.047350
+Save.Tests.WatchSaveTests.WatchSave_MarketAndPassageShareOneClock,Passed,0.131607
+Save.Tests.WatchSaveTests.WatchSave_OpenAndReadDoNotTouchDisk,Passed,0.048925
+Save.Tests.WatchSaveTests.WatchSave_RosterGrowthStartsAtJoinTime,Passed,0.042415
+Save.Tests.WatchSaveTests.WatchSave_ShortageAndWeatherApplyOnFollowingHour,Passed,1.557158
+Save.Tests.WatchSaveTests.WatchSave_TiredHelmNeedsActualCaptainTakeover,Passed,0.111860
+Save.Tests.WeatherSaveTests.WeatherSave_DiagonalRowingCannotBypassLowStores,Passed,0.010176
+Save.Tests.WeatherSaveTests.WeatherSave_KeepCoastalClockAndMarineState,Passed,0.022472
+Save.Tests.WeatherSaveTests.WeatherSave_OldWorldWithoutVoyageKeepsLegacy,Passed,0.028302
+Save.Tests.WeatherSaveTests.WeatherSave_RejectUnsupportedOnReadAndChangeOnWrite,Passed,0.067870
+Survival.Tests.WatchHealthTests.Ration_DirectFruitAndPaidStoresRemainDistinctFromStocks,Passed,0.000493
+Survival.Tests.WatchHealthTests.Ration_ExpiryPrecedesMealAndCatchIsNotFreshFoodServed,Passed,0.000447
+Survival.Tests.WatchHealthTests.Ration_LateFreshFoodIsCountedOnceAndCannotReplaceTheNextMeal,Passed,0.001524
+Survival.Tests.WatchHealthTests.Ration_OnlyDirectDebtSettlementCountsFreshCookedFood,Passed,0.002094
+Survival.Tests.WatchHealthTests.Ration_StaffJoinedAfterMealAndCorruptReceiptsCannotRewriteEarlierCoverage,Passed,0.000805
+Survival.Tests.WatchHealthTests.Watch_DryStoresCanStallButRecoveryAndReplayAreNonDestructive,Passed,0.001307
+"Survival.Tests.WatchHealthTests.Watch_GrayTideNeedsBothTheLowStatAndTheGameExposure(29.0f,4,True)",Passed,0.000491
+"Survival.Tests.WatchHealthTests.Watch_GrayTideNeedsBothTheLowStatAndTheGameExposure(30.0f,4,False)",Passed,0.000125
+"Survival.Tests.WatchHealthTests.Watch_GrayTideNeedsBothTheLowStatAndTheGameExposure(29.0f,1,False)",Passed,0.000049
+"Survival.Tests.WatchHealthTests.Watch_GrayTideNeedsBothTheLowStatAndTheGameExposure(100.0f,4,False)",Passed,0.000050
+Survival.Tests.WatchHealthTests.Watch_OnlyASeparateAvailableMedicCanOfferSupport,Passed,0.000496
+Survival.Tests.WatchHealthTests.Watch_ReadsRealRationFightOutcomeWithoutApplyingTheExistingCostAgain(True),Passed,0.002749
+Survival.Tests.WatchHealthTests.Watch_ReadsRealRationFightOutcomeWithoutApplyingTheExistingCostAgain(False),Passed,0.000508
+Survival.Tests.WatchHealthTests.Watch_RejectsRepeatedOutOfOrderCrossWorldAndWrongMemberInputs,Passed,0.001529
+Survival.Tests.WatchHealthTests.Watch_RestAndCabinRequireCompletedParticipationAndHerbRequestGivesNoFreePoints,Passed,0.000888

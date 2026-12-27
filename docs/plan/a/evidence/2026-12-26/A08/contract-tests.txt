@@ -1,0 +1,90 @@
+A08-01 至 04 / 2026-12-26 / master ff065e72 + 当日 A03 及 A08-07、08 工作副本
+仓库外候选在全新目录复建。以下依次为时间、Node、npm、.NET SDK、Python、根目录检查、server 子目录复查、server 和 web 锁文件安装与构建验证、两次类型生成哈希。
+2026-12-26T11:23:38.3597552+08:00
+v22.14.0
+10.9.2
+9.0.304
+Python 3.10.11
+PASS POST /agent/chat 200 -> ../agent-reply.schema.json
+JWT 200/402/429 requests: 12/12 mismatches=[]
+Draft-07 + JSON: 65/65 mismatches=[]
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:06.15
+C# request mapping: 12/12
+AgentReply: 65/65
++50 repeated: calls=2 affinity=0->0 action=none
+PASS POST /agent/chat 200 -> ../agent-reply.schema.json
+JWT 200/402/429 requests: 12/12 mismatches=[]
+Draft-07 + JSON: 65/65 mismatches=[]
+
+added 162 packages in 16s
+
+> whalebone-server@0.1.0 test:contract
+> node tests/contract.cjs
+
+requests 12/12
+replies 65/65
+PASS bearerAuth JWT, 200/402/429, external AgentReply
+
+> whalebone-server@0.1.0 build
+> tsc -p tsconfig.json
+
+
+added 33 packages in 3s
+
+> test
+> node scripts/generate.mjs --check && tsc --noEmit
+
+PASS generated types match the OpenAPI source
+
+> generate
+> node scripts/generate.mjs
+
+generated 1 SHA256 5368FCC8A21CCC6D0C6581127FF17113BDE759EAA8C446050C121D8D33ECB699
+
+> generate
+> node scripts/generate.mjs
+
+generated 2 SHA256 5368FCC8A21CCC6D0C6581127FF17113BDE759EAA8C446050C121D8D33ECB699
+contracts/openapi/v1.yaml SHA256 2BC1E3210AAA4CCABC4DB2B3DCE79AC115781E349D42B56CD5C7C72233C387B5
+server/package-lock.json SHA256 9FE3F8B6C0208FC508319C0B1EA8EF1A650AF020AB82FCD1F34EBD8811392812
+web/package-lock.json SHA256 EBD713F01FEB7D7F97567DE55B2406874C2DE0E41FC67F70E7522B2E39F8558B
+Complete
+
+负例编译。实验副本去掉 tests/contracts.ts 的七条 @ts-expect-error，并保持类型导入路径等价，用同一 TypeScript 版本单独编译，预期三条 TS2741、四条 TS2322。
+failing.ts(21,7): error TS2741: Property 'player_input' is missing in type '{ crew_id: string; }' but required in type '{ crew_id: string; player_input: string; persona_snapshot?: string | undefined; }'.
+failing.ts(22,7): error TS2741: Property 'crew_id' is missing in type '{ player_input: string; }' but required in type '{ crew_id: string; player_input: string; persona_snapshot?: string | undefined; }'.
+failing.ts(23,7): error TS2741: Property 'action' is missing in type '{ speech: string; emotion: "happy"; affinity_change: number; }' but required in type '{ speech: string; emotion: "neutral" | "suspicious" | "happy" | "angry" | "sad" | "afraid"; affinity_change: number; action: string; action_args?: string[] | undefined; }'.
+failing.ts(24,39): error TS2322: Type '"relaxed"' is not assignable to type '"neutral" | "suspicious" | "happy" | "angry" | "sad" | "afraid"'.
+failing.ts(25,50): error TS2322: Type 'number' is not assignable to type 'string'.
+failing.ts(26,29): error TS2322: Type 'string' is not assignable to type 'number'.
+failing.ts(27,74): error TS2322: Type 'number' is not assignable to type 'string'.
+
+实验副本依次回退为 ./agent-reply.schema.json、把 429 改为 428、将已生成的 speech 从 string 改为 boolean。引用检查、状态码检查、类型漂移检查均返回非零，恢复后复查通过。
+独立复核者 service 在候选目录复跑 Python --core、server test:contract、web test 及负例编译，结果相同。
+
+合入后逐文件比较候选与仓库哈希，并从仓库根和 web 子目录复查，Node 20 使用隔离目录内安装的 devDependencies 再测仓库版 server/tests/contract.cjs，最后一行为仓库内生成类型的 SHA256。
+PASS POST /agent/chat 200 -> ../agent-reply.schema.json
+JWT 200/402/429 requests: 12/12 mismatches=[]
+Draft-07 + JSON: 65/65 mismatches=[]
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:05.77
+C# request mapping: 12/12
+AgentReply: 65/65
++50 repeated: calls=2 affinity=0->0 action=none
+PASS POST /agent/chat 200 -> ../agent-reply.schema.json
+JWT 200/402/429 requests: 12/12 mismatches=[]
+Draft-07 + JSON: 65/65 mismatches=[]
+v20.19.5
+requests 12/12
+replies 65/65
+PASS bearerAuth JWT, 200/402/429, external AgentReply
+5368FCC8A21CCC6D0C6581127FF17113BDE759EAA8C446050C121D8D33ECB699

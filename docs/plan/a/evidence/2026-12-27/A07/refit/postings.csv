@@ -1,0 +1,45 @@
+fixture,sequence,tick,operation,loadedSlots,loadedKg,delta,cashAfter
+capacity,1,1,None to BilgePump,0,0,-36,11964
+capacity,2,1,swap,,,-2775,9189
+capacity,3,1,None to Sailcloth,0,0,-360,8829
+capacity,4,1,Sailcloth to None,0,0,0,8829
+capacity,5,1,None to CargoRacks,0,0,-360,8469
+capacity,6,1,buy rum,,,-1469,7000
+capacity,7,1,buy sugar,,,-796,6204
+capacity,8,1,buy tobacco,,,-600,5604
+capacity,9,1,sell tobacco,,,417,6021
+capacity,10,1,CargoRacks to None,120,1686,0,6021
+capacity,11,1,None to CargoRacks,120,1686,-360,5661
+capacity,12,1,buy tobacco,,,-523,5138
+capacity,13,5355,impact,,,0,5138
+capacity,14,17450,overboard,,,0,5138
+capacity,15,18750,salvage,,,0,5138
+capacity,16,39630,repair hull,,,-237,4901
+capacity,17,39630,repair hull,,,-237,4664
+capacity,18,39630,sell rum,,,1167,5831
+capacity,19,39630,wages,,,-1,5830
+capacity,20,39630,CargoRacks to None,56,882,0,5830
+capacity,21,39630,None to Sailcloth,56,882,-360,5470
+capacity,22,50908,impact,,,0,5470
+exact,1,1,None to BilgePump,0,0,-36,0
+exact,2,1,BilgePump to None,0,0,0,0
+failures,1,1,None to BilgePump,0,0,-36,464
+failures,2,1,BilgePump to None,0,0,0,464
+failures,3,1,None to BilgePump,0,0,-36,428
+failures,4,1,BilgePump to None,0,0,0,428
+market_day,1,1,None to BilgePump,0,0,-36,464
+market_day,2,40000,BilgePump to None,0,0,0,464
+market_day,3,40000,None to BilgePump,0,0,-36,428
+pump_then_yard,1,1,None to BilgePump,0,0,-36,11964
+pump_then_yard,2,1,buy sugar,,,-139,11825
+pump_then_yard,3,29561,impact,,,0,11825
+pump_then_yard,4,31400,overboard,,,0,11825
+pump_then_yard,5,31800,overboard,,,0,11825
+pump_then_yard,6,31850,wreck,,,0,11825
+pump_then_yard,7,31850,tow,,,0,11825
+pump_then_yard,8,31850,repair hull,,,-189,11636
+pump_then_yard,9,31850,wages,,,-1,11635
+pump_then_yard,10,31850,swap,,,-2775,8860
+pump_then_yard,11,31850,None to Sailcloth,0,0,-360,8500
+starter,1,1,None to BilgePump,0,0,-36,464
+starter,2,1,BilgePump to None,0,0,0,464

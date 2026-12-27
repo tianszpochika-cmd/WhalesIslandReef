@@ -1,0 +1,14 @@
+sample,seq,order,port,side,item,units,gross,tax,delta,tick
+verify,1,sugar_buy,santa_margarita,0,sugar,10,132,7,-139,1
+verify,2,sugar_sell,cove_village,1,sugar,10,170,5,165,70464
+verify,3,herbs_buy,cove_village,0,herbs,6,83,3,-86,70464
+verify,4,herbs_sell,santa_margarita,1,herbs,6,119,6,113,128741
+cases/pier,1,local_buy,santa_margarita,0,sugar,10,132,7,-139,0
+cases/pier,2,local_sell,santa_margarita,1,sugar,10,110,6,104,0
+cases/partial,1,a,santa_margarita,0,sugar,7,89,5,-94,0
+cases/partial,2,b,santa_margarita,0,sugar,4,58,3,-61,0
+cases/partial,3,sell_a,santa_margarita,1,sugar,2,25,2,23,0
+cases/partial,4,mix,santa_margarita,1,sugar,6,68,4,64,0
+cases/unknown,1,repair,santa_margarita,2,hull,5,15,1,-16,0
+cases/unknown,2,known,santa_margarita,0,sugar,5,62,4,-66,0
+cases/unknown,3,mixed,santa_margarita,1,sugar,4,42,3,39,0

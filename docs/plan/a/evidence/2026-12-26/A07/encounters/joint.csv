@@ -1,0 +1,9 @@
+sample,observation,seed,tick,events,kind,camp,extraRecovery,restingFatigue,scoutFatigue,lookout,fire,freshFruit,grove,silver
+AbortJustTheEvent,rollback,10,1250,0,,Completed,2,12.25,10,guard,True,0,12,500
+AbortJustTheRest,rollback,10,1250,1,ParrotGrove,Interrupted,0,17.25,10,guard,True,2,10,500
+ColdBetweenBothTransactions,recovered,10,1251,1,ParrotGrove,Completed,2,13.75,10,guard,True,2,10,500
+EmberAtEnd,after,0,1250,1,Embers,NeedFire,0,16.5,10,guard,False,0,12,500
+EmberAtEnd,hour,0,2500,1,Embers,NeedFire,0,13.5,14,guard,False,0,12,500
+GroveAtEnd,after,10,1250,1,ParrotGrove,Completed,2,15.25,10,guard,True,2,10,500
+MidwayFruitAndLateCompletion,later,10,1700,1,ParrotGrove,Completed,2,10.75,10,guard,True,2,10,500
+NewLookoutCannotReceiveRest,cancelled,10,1250,1,ParrotGrove,DutyChanged,0,13.5,10,crew_55b9a70fdb7b490fa7d81bd3a91f02a9,True,2,10,500

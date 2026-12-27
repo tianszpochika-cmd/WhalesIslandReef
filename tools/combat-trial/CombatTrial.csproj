@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UseSharedCompilation>false</UseSharedCompilation>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../game/Assets/Scripts/Systems/Combat/BatteryState.cs" Link="BatteryState.cs" />
+    <Compile Include="../../game/Assets/Scripts/Systems/Combat/Gunnery.cs" Link="Gunnery.cs" />
+  </ItemGroup>
+</Project>

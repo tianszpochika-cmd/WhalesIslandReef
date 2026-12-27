@@ -10,4 +10,8 @@
     <AssemblyName>Whalebone.AgentCore</AssemblyName>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="../Assets/Scripts/Systems/Crew/*.cs" Link="Crew/%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

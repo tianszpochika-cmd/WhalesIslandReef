@@ -1,0 +1,404 @@
+{
+  "engines": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "version": "153.0.8010.12",
+      "elapsedTo401ms": 17392
+    },
+    {
+      "id": "mobile",
+      "width": 390,
+      "height": 844,
+      "version": "153.0.8010.12"
+    },
+    {
+      "id": "webkit",
+      "width": 768,
+      "height": 1024,
+      "version": "26.6"
+    }
+  ],
+  "checks": [
+    "desktop genuine login, wallet, update, no persistent credentials",
+    "desktop logout, clean new wallet, no charge",
+    "desktop pending read clears old values, prevents duplicate calls",
+    "desktop browser offline, retry with genuine summary",
+    "desktop simulated HTTP 503 service-error",
+    "desktop simulated HTTP 200 invalid",
+    "desktop simulated HTTP 403 denied",
+    "desktop real database session expiry, 401 clears values, fresh login",
+    "desktop injected max safe integers at 320px",
+    "mobile genuine login, wallet, update, no persistent credentials",
+    "mobile logout, clean new wallet, no charge",
+    "webkit genuine login, wallet, update, no persistent credentials",
+    "webkit logout, clean new wallet, no charge"
+  ],
+  "unexpected": [],
+  "evidence": [
+    {
+      "file": "desktop-login.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 900,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-summary.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 900,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-empty.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 900,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-loading.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 900,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-offline.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 944,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-service-error.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 944,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-invalid.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 944,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-denied.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 900,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-expired.png",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "fullHeight": 900,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "desktop-max-count-320.png",
+      "width": 320,
+      "height": 640,
+      "scrollWidth": 320,
+      "fullHeight": 763,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "mobile-login.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "fullHeight": 844,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "mobile-summary.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "fullHeight": 844,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "mobile-empty.png",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "fullHeight": 844,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "webkit-login.png",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "fullHeight": 1024,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "webkit-summary.png",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "fullHeight": 1024,
+      "imageOK": true,
+      "clipped": false
+    },
+    {
+      "file": "webkit-empty.png",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "fullHeight": 1024,
+      "imageOK": true,
+      "clipped": false
+    }
+  ],
+  "traffic": [
+    [
+      "desktop",
+      "/api/v1/auth/steam",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/auth/steam",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      503,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      403,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/auth/steam",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      401,
+      true
+    ],
+    [
+      "desktop",
+      "/api/v1/auth/steam",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "desktop",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "mobile",
+      "/api/v1/auth/steam",
+      200,
+      false
+    ],
+    [
+      "mobile",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "mobile",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "mobile",
+      "/api/v1/auth/steam",
+      200,
+      false
+    ],
+    [
+      "mobile",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "webkit",
+      "/api/v1/auth/steam",
+      200,
+      false
+    ],
+    [
+      "webkit",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "webkit",
+      "/api/v1/wallet",
+      200,
+      false
+    ],
+    [
+      "webkit",
+      "/api/v1/auth/steam",
+      200,
+      false
+    ],
+    [
+      "webkit",
+      "/api/v1/wallet",
+      200,
+      false
+    ]
+  ],
+  "ok": true
+}

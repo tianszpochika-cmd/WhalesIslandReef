@@ -1,0 +1,60 @@
+PASS synthetic v2 upgrade
+PASS registered session.db
+PASS original opening
+PASS ready to fit near routine on-board consumption
+PASS clock=30001 issued=29901 expiry=30651 supply=Applied changed save during confirmation
+PASS quote remains available with 650 ticks by the initial UI rule
+PASS service rejected now-stale offer with ReviewAgain and no charge
+PASS fresh quote on that step has same terms
+PASS cancel stops resubmit
+PASS switch to delivery revokes work
+PASS switch to work revokes delivery
+PASS list preview revokes prior work
+PASS leaving town rejects pending offer
+PASS return does not revive rejected offer
+PASS another counter cannot accept a foreign offer
+PASS one accepted purchase changes wallet once
+PASS ten old-host callbacks unchanged
+PASS synthetic v2 upgrade
+PASS registered staleness.db
+PASS original opening
+PASS current save has matching revision
+PASS same registration and external revision detected
+PASS same counter reopen remains unavailable
+PASS old counter remains unavailable even after original snapshot restored
+PASS full v3 cold read
+PASS registration, refit and wallet preserved
+PASS freshly bound counter reopens successfully
+PASS synthetic v2 upgrade
+PASS registered clock.db
+PASS original opening
+PASS refit expiry capped to one tick at 39999
+PASS delayed input crossing day rejects refit before UI redraw
+PASS post-boundary exchange valid for 750 ticks
+PASS delayed input beyond quote limit rejects delivery
+PASS close and reopen clear pending offer
+PASS authorized BilgePump cost 36
+PASS applied once BilgePump
+PASS correct posting BilgePump
+PASS stale host cannot debit again
+PASS full v3 cold read
+PASS registration, refit and wallet preserved
+PASS rebound actual vessel
+PASS occupied slot has no second approval
+PASS current fitting eligible for free removal
+PASS switch from removal to trade-in revokes free work
+PASS old pump not transferred, price exact
+PASS full v3 cold read
+PASS registration, refit and wallet preserved
+PASS switching sloop trial cannot pay for previous option
+PASS correct sloop item committed
+PASS full v3 cold read
+PASS registration, refit and wallet preserved
+PASS occupied slot prevents replacement before removal
+PASS synthetic v2 upgrade
+PASS registered exchange_timer.db
+PASS original opening
+PASS trade-in initially available
+PASS trade-in terms stale after Applied at 30001, 650 ticks left
+PASS delivery also blocked without charge
+Checks 59

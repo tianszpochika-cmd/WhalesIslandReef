@@ -1,0 +1,38 @@
+IL2CPP   1280x720   same test database after island-cove
+before.log
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS restored cove_village
+[Island] walk from (649.46, 0.50, 339.27) to (649.14, 0.00, 339.88) stalled
+island-return.log
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS restored cove_village
+[Voyage] PASS board and take helm cove_village
+[Voyage] PASS opened chart
+[Voyage] PASS choose santa_margarita
+[Voyage] PASS selection did not alter physics
+[Voyage] PASS chart closed safely
+[Voyage] PASS ready for pilot
+[Voyage] PASS mid-ocean snapshot
+[Voyage] PASS arrived santa_margarita tick=131171 row=58242 sail=0
+[Voyage] PASS one ship and one sailor
+[Voyage] PASS release helm santa_margarita
+[Voyage] PASS ashore santa_margarita
+[Voyage] PASS correct port santa_margarita
+[Voyage] PASS repair limited to town
+[Voyage] PASS settled herbs 6 purse=553
+[Voyage] PASS saved shore santa_margarita
+[Voyage] PASS no Unity error
+[Voyage] DONE island-return
+island-check.log
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS restored santa_margarita
+[Voyage] PASS final balance after restart
+[Voyage] PASS correct port santa_margarita
+[Voyage] PASS repair limited to town
+[Voyage] PASS board and take helm santa_margarita
+[Voyage] PASS next departure
+[Voyage] PASS no Unity error
+[Voyage] DONE island-check

@@ -1,0 +1,62 @@
+A08-15 · 2026-12-26 · UTC 本地日结
+master ff065e72 + 当日工作区。Node 22.14.0 / npm 10.9.2 / PostgreSQL 16.16 / Prisma 6.19.3。
+./ops/scripts/test-local-server.ps1 -Storage -Auth -Billing -Worker
+依赖均从离线缓存安装，四组使用独立数据库，所有身份和用量均为合成样本。
+package-lock.json SHA256 6F0239C6737D81C7EB1BCAA85FB0E9DF07AB4B867E807954DBD6D842E737CFF4
+added 163 packages in 8s
+> tsc -p tsconfig.json
+PostgreSQL 127.0.0.1:52539
+Redis 127.0.0.1:52540 PONG
+NestJS http://127.0.0.1:53223 200 0.1.0
+No difference detected.
+Upgrade preserved existing account, no implicit wallet or quota
+Restart and restore: 7 tables identical after repeated seed
+Source and restore: 2 x 6 invalid writes rejected, atomic rollback confirmed
+Datasource "db": PostgreSQL database "wir_auth", schema "public" at "127.0.0.1:58377"
+ok 1 - normalized email, salted password, session hash and same-key restart
+ok 2 - missing user, wrong password, invalid input and disabled identity issue no session
+ok 3 - wrong owner, key or malformed credential rejected; revoked access cannot replay
+ok 4 - live JWT requires active user and unexpired persistent session
+ok 5 - expired signed JWT rejected even if the corresponding session is still active
+ok 6 - only bound simulated Steam identities succeed; concurrent ticket replay rejected
+# tests 6
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 5650.7168
+Datasource "db": PostgreSQL database "wir_billing", schema "public" at "127.0.0.1:58377"
+ok 1 - simulated receipt and usage replays from two connections post exactly once
+ok 2 - same IDs belong to different users, template and local cost zero
+ok 3 - insufficient balance rejects concurrent debits without overdraft
+ok 4 - refund references original movement, replay cannot credit twice or overdraw
+ok 5 - RPM boundary rejects second request and preserves replay
+ok 6 - TPM boundary rejects second request and preserves replay
+ok 7 - daily boundary rejects second request and preserves replay
+ok 8 - monthly boundary rejects second request and preserves replay
+ok 9 - disabled and missing account, demo cloud, malformed usage and zero credit rejected
+ok 10 - rolling and UTC windows expire without forgetting a past request ID
+ok 11 - BIGINT boundary preserves exact points without number conversion
+ok 12 - failed final usage insert rolls back balance, wallet version and movement before retry
+# tests 12
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 7080.2949
+Datasource "db": PostgreSQL database "wir_worker", schema "public" at "127.0.0.1:58377"
+ok 1 - UTC close matches independent ledger and usage rows without duplicating writes
+ok 2 - cross-midnight pair and exclusive end boundary avoid false alarms
+ok 3 - cross-account reference cannot reconcile a missing movement or wrong amount
+ok 4 - read failures produce a local alert without exposing the error or writing money
+ok 5 - invalid or unfinished day rejected and empty day yields a zero report
+# tests 5
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 2851.2
+
+日结重复执行后重新读取钱包、流水和用量，逐字段一致。跨 UTC 午夜配对没有误报。
+合成不一致记录识别出 3 项差异，重跑不重复记录告警。模拟读取失败只发本地摘要，不包含异常原文。
+退出码 0。临时容器、网络及卷已清理。未配置定时服务或外部通知。

@@ -1,0 +1,24 @@
+[Review] device=NVIDIA GeForce RTX 4070 Ti product=Whalebone
+[Review] initialized isolated=True
+[Review] step=0 scene=MainMenu timeScale=1
+[Review] captured menu
+[Review] click BtnNewGame
+[Review] step=1 scene=MainMenu timeScale=1
+[Review] click BtnConfirm
+[Review] step=2 scene=InitialHarbor timeScale=1
+[Review] captured harborUI
+[Review] captured side
+[Review] camera position=(0.00, 3.98, -13.76) rotation=(18.00, 0.00, 0.00)
+[Review] ph_ship_fishing Boat boundsMin=(-0.49, -0.01, -6.30) boundsMax=(0.55, 0.43, -4.07)
+[Review] ph_ship_fishing Sail boundsMin=(-0.01, 0.07, -5.67) boundsMax=(0.06, 2.19, -3.76)
+[Review] ph_ship_fishing renderers=2 vertices=1544 materials=ph_mat_boat_hull,DarkWood,Steel,Sail
+[Review] ph_crew_male Human_Mesh boundsMin=(-0.30, 1.04, -3.24) boundsMax=(0.30, 1.87, -2.64)
+[Review] ph_crew_male renderers=1 vertices=4721 materials=ph_mat_crew_cloth
+[Review] memoryBefore=True
+[Review] step=3 scene=InitialHarbor timeScale=0
+[Review] click MainMenu
+[Review] step=4 scene=MainMenu timeScale=1
+[Review] click BtnContinue
+[Review] step=5 scene=InitialHarbor timeScale=1
+[Review] memoryAfter=False
+[Review] PASS flow

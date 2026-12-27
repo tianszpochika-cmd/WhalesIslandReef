@@ -1,0 +1,46 @@
+A08-09 · 2026-12-26 · 内部身份校验
+master ff065e72 + 当日工作区。仅访问 npm 官方公开仓库获取锁定的 jose 6.3.1（MIT），随后离线安装构建与回归。
+全部用例在本项目临时 PostgreSQL 中使用随机生成的测试口令、进程密钥、模拟身份与 .invalid 邮箱，没有真实帐号或验票请求。
+./ops/scripts/test-local-server.ps1 -Auth -NodeDirectory "$HOME/Tools/node-v20.19.5-win-x64"
+Node 20.19.5 / npm 10.8.2 / PostgreSQL 16.16，独立库 wir_auth。
+package-lock.json SHA256 6F0239C6737D81C7EB1BCAA85FB0E9DF07AB4B867E807954DBD6D842E737CFF4
+added 163 packages in 34s
+> tsc -p tsconfig.json
+PostgreSQL 127.0.0.1:64476
+Redis 127.0.0.1:64477 PONG
+NestJS http://127.0.0.1:59771 200 0.1.0
+The schema at db\schema.prisma is valid 🚀
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 128ms
+Datasource "db": PostgreSQL database "wir_auth", schema "public" at "127.0.0.1:64476"
+Applying migration `20261226000100_accounts`
+Applying migration `20261226000200_ledger`
+All migrations have been successfully applied.
+ok 1 - normalized email, salted password, session hash and same-key restart
+ok 2 - missing user, wrong password, invalid input and disabled identity issue no session
+ok 3 - wrong owner, key or malformed credential rejected; revoked access cannot replay
+ok 4 - live JWT requires active user and unexpired persistent session
+ok 5 - expired signed JWT rejected even if the corresponding session is still active
+ok 6 - only bound simulated Steam identities succeed; concurrent ticket replay rejected
+# tests 6
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 3180.18
+A08-05/06 原有网关回归重跑。npm run test:gateway 在 20.19.5 / 22.14.0 均通过 18/18，另验 12 条共享请求和 65 条回复。
+签发类没有挂入生产 HTTP。网关测试装配仍只接受该测试进程单独生成的临时身份。
+
+联合复测。Node 22.14.0 / npm 10.9.2，七表恢复及异常写入回归后，另起独立认证数据库。
+Datasource "db": PostgreSQL database "wir_auth", schema "public" at "127.0.0.1:58377"
+ok 1 - normalized email, salted password, session hash and same-key restart
+ok 2 - missing user, wrong password, invalid input and disabled identity issue no session
+ok 3 - wrong owner, key or malformed credential rejected; revoked access cannot replay
+ok 4 - live JWT requires active user and unexpired persistent session
+ok 5 - expired signed JWT rejected even if the corresponding session is still active
+ok 6 - only bound simulated Steam identities succeed; concurrent ticket replay rejected
+# tests 6
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 5650.7168

@@ -133,5 +133,5 @@
 |---|---|---|
 | `DATA_MODELS.md` | 实体与数据模型（Crew/Ship/Island/Trader/Animal/Event 字段） | M0 前 |
 | `BALANCE.md` | 数值平衡基线（经济/战斗/成长/声望） | M1 前 |
-| `COMBAT.md` | 战斗设计（海战炮击/登船战简化格斗） | M2 前 |
+| [COMBAT.md](COMBAT.md) | 海战炮击与接舷简化格斗 | M2 首轮规则草案，未接游戏 |
 | `PROGRESSION.md` | 成长与进度（技能/声望/岛屿经营） | M2 前 |

@@ -1,0 +1,179 @@
+## seed (6)
+menu interactive + single input
+empty save
+name focus
+two submits, one creation, one transition
+new state committed
+no Unity error
+
+## focus (11)
+menu interactive + single input
+name focus
+target summary + Keep default
+suspended modal
+held submit suppressed
+restore safe focus
+cancel preserves draft
+cancel leaves original intact
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## stale (7)
+menu interactive + single input
+name focus
+target summary + Keep default
+conflict or write rollback retains original
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## v1_cancel (7)
+menu interactive + single input
+older save available for review
+upgrade summary, safe default and original unchanged
+cancel returns to menu without modifying the old file
+menu interactive + single input
+controls respond after migration cancellation
+no Unity error
+
+## v2_cancel (7)
+menu interactive + single input
+older save available for review
+upgrade summary, safe default and original unchanged
+cancel returns to menu without modifying the old file
+menu interactive + single input
+controls respond after migration cancellation
+no Unity error
+
+## unknown_v1 (6)
+menu interactive + single input
+unrecognized cargo blocks overwrite
+disabled controls leave incompatible save alone
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## unknown_v2 (6)
+menu interactive + single input
+unrecognized cargo blocks overwrite
+disabled controls leave incompatible save alone
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## v1_stale (8)
+menu interactive + single input
+older save available for review
+upgrade summary, safe default and original unchanged
+same id, changed facts rejected
+cancel returns to menu without modifying the old file
+menu interactive + single input
+controls respond after migration cancellation
+no Unity error
+
+## backup_fault (8)
+menu interactive + single input
+older save available for review
+upgrade summary, safe default and original unchanged
+upgrade failure retains original
+cancel returns to menu without modifying the old file
+menu interactive + single input
+controls respond after migration cancellation
+no Unity error
+
+## migration (8)
+menu interactive + single input
+older save available for review
+upgrade summary, safe default and original unchanged
+upgrade failure retains original
+cancel returns to menu without modifying the old file
+menu interactive + single input
+controls respond after migration cancellation
+no Unity error
+
+## v1_upgrade (6)
+menu interactive + single input
+older save available for review
+upgrade summary, safe default and original unchanged
+two approvals, no new game, one entry
+old assets and memory restored
+no Unity error
+
+## v2_upgrade (6)
+menu interactive + single input
+older save available for review
+upgrade summary, safe default and original unchanged
+two approvals, no new game, one entry
+old assets and memory restored
+no Unity error
+
+## v2_replace (7)
+menu interactive + single input
+name focus
+target summary + Keep default
+legacy replacement backup warning
+two submits, one creation, one transition
+new state committed
+no Unity error
+
+## corrupt (5)
+menu interactive + single input
+protected save + recovery location
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## future (5)
+menu interactive + single input
+protected save + recovery location
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## changed (6)
+menu interactive + single input
+valid save focused
+late read failure
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## missing (6)
+menu interactive + single input
+name focus
+missing scene before writes
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## throw (6)
+menu interactive + single input
+valid save focused
+failed transition unlocks
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## null (6)
+menu interactive + single input
+valid save focused
+failed transition unlocks
+menu interactive + single input
+controls respond after failure
+no Unity error
+
+## return_fault (5)
+menu interactive + single input
+paused before attempted return
+failed return keeps pause controls
+resume after failed return
+no Unity error
+
+## replace (6)
+menu interactive + single input
+name focus
+target summary + Keep default
+two submits, one creation, one transition
+new state committed
+no Unity error

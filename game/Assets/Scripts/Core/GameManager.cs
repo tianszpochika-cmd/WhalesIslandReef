@@ -1,18 +1,3 @@
-// ============================================================
-// GameManager —— 全局游戏状态机与场景切换（P1A 控制中台）
-//
-// 归属：Core（全局流程控制，见 DEVELOPMENT_STANDARDS §1）
-// 职责：
-//   1. 单例 + DontDestroyOnLoad（跨场景常驻）
-//   2. 游戏状态枚举：MainMenu / NewGame / InGame
-//   3. 场景切换封装：LoadMainMenu() / LoadInitialHarbor()
-//      （P1C 场景暂不存在时只打日志，不抛异常）
-//
-// 说明：
-//   - 不包含任何 LLM/网络代码（Systems 红线之外，本类为纯流程）
-//   - 其他系统通过 GameManager.Instance.State 查询当前状态
-// ============================================================
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -45,34 +30,68 @@ namespace Whalebone.Core
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            if (SceneManager.GetActiveScene().name == "InitialHarbor") State = GameState.InGame;
         }
 
-        /// <summary>切换到主菜单场景（P1A 场景）。</summary>
-        public void LoadMainMenu()
+        /// <summary>切换期间拒绝重复请求，只有目标场景加载成功才发布状态。</summary>
+        public bool IsLoading { get; private set; }
+
+        private void OnEnable()
         {
-            State = GameState.MainMenu;
-            Time.timeScale = 1f;
-            SceneManager.LoadScene("MainMenu");
+            if (Instance == this) SceneManager.sceneLoaded += OnLoaded;
         }
 
-        /// <summary>
-        /// 切换到初始港口场景（P1C 实现）。场景暂不存在时仅记录日志，不抛异常。
-        /// </summary>
-        public void LoadInitialHarbor()
+        private void OnDisable()
         {
-            State = GameState.InGame;
-            Time.timeScale = 1f;
+            SceneManager.sceneLoaded -= OnLoaded;
+        }
 
-            // 修复 P1A 在 Editor 下 Application.CanStreamedLevelBeLoaded 假阳性 + LoadScene 抛异常导致流程中断（2026-08-08 统筹）
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
+        private void OnLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (mode != LoadSceneMode.Single) return;
+            IsLoading = false;
+            if (scene.name == "MainMenu") State = GameState.MainMenu;
+            else if (scene.name == "InitialHarbor") State = GameState.InGame;
+            Time.timeScale = 1f;
+        }
+
+        /// <summary>返回主菜单，加载失败时保留当前操作上下文。</summary>
+        public bool LoadMainMenu() => RequestScene("MainMenu");
+
+        /// <summary>进入初始港口，返回值表示是否成功发起切换。</summary>
+        public bool LoadInitialHarbor() => RequestScene("InitialHarbor");
+
+        /// <summary>创建或载入快照前先检查目标。发起切换时仍须再次检查。</summary>
+        public bool CanEnterHarbor => !IsLoading && IsIncluded("InitialHarbor");
+
+        private static bool IsIncluded(string name) =>
+            SceneUtility.GetBuildIndexByScenePath("Assets/Scenes/" + name + ".unity") >= 0;
+
+        /// <summary>船坞提交后按新船重建场景，旧船的值更、交易和输入绑定不能复用。</summary>
+        public bool ReloadHarbor() => SceneManager.GetActiveScene().name == "InitialHarbor" &&
+            RequestScene("InitialHarbor", true);
+
+        private bool RequestScene(string name, bool replace = false)
+        {
+            if (IsLoading || !replace && SceneManager.GetActiveScene().name == name) return false;
+            if (!IsIncluded(name))
+                return false;
+            IsLoading = true;
             try
             {
-                SceneManager.LoadScene("InitialHarbor");
+                if (SceneManager.LoadSceneAsync(name, LoadSceneMode.Single) != null) return true;
             }
-            catch (UnityException ex)
+            catch (System.Exception e)
             {
-                Debug.LogWarning("[GameManager] InitialHarbor 加载失败（不在 Build Settings？sceneCountInBuildSettings="
-                    + UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings + "）：" + ex.Message);
+                Debug.LogWarning($"[GameManager] {name} 加载失败，{e.Message}");
             }
+            IsLoading = false;
+            return false;
         }
     }
 }

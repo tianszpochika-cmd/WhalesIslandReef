@@ -1,0 +1,33 @@
+PowerShell 7.6.9 / .NET 10.0.14 / Microsoft Windows NT 10.0.26300.0
+SHA256 95E7ED95E6329FBDE90733DE09929AF108B3883B1B7E94E947D073CB9A456EDF CrewMember.cs
+SHA256 D0000204A484FF99122ECF1C0EA87879690A31F5A66121DB59EACAE29D7E5B29 CrewMemory.cs
+SHA256 31A7B2E3068C6C170E3AC0FB6EA9D50F063E27E608FFD35F4CB0D30F503E9A2D CrewRecruitment.cs
+SHA256 8F65F24E3B43D54B9874D32CB29099E24FB038C7F132C03807B73EDE0FA569AF CrewSnapshot.cs
+SHA256 A2F4ABDF4BB76ED40D33C31930915693D86FA50606B53BB33E68B23F0C4D3107 CrewStats.cs
+SHA256 B99763CA18B51130B99E7B04BF8A595E96ADE66C6615535BF13827D0CF5DBEDF TraitDef.cs
+SHA256 C7F0F65DD707A368B684BFBFD354FA199233CFAED17BDB95EAA19441D9BFA372 TraitSeed.cs
+SHA256 71C662F602CED3F9C74449CC35C6517F126DB09A4150F94DE83F4CD6F927A9FB CrewDetails.cs
+SHA256 DAA4F4567B9B2F169BB9BFBFCF8CEB01BC41F61A007156852D100C0C67F1F6EF CrewAgentCodec.cs
+SHA256 07BABC3C7E698C092C91BB6A2F8C3E565B52147CDCF83FAC6DFB874BFBE96F85 SaveJson.cs
+SHA256 57A8269F896B8137970D58D139C03F44CF40320FED95431889B2EEE23A39C992 RecruitmentReview.cs
+SHA256 E256BC9AB8BAC275A67ADBFA46EAC7A7ADBC10B8D1E4F1CF88B65C4B4116E525 SaveSystem.cs
+SHA256 F972580A90CEFC74683FCFBCE33992290D962077649E2780020E665682E665C0 SaveSystemTests.cs
+SHA256 408425056540A98F3C4ADCE5A089E0D39E187C25000428210966F2940EE8E798 CrewRecruitmentTests.cs
+SHA256 E25C1EB29E25588DC8D8BFDDD2A8B66F8A5CADCF2FD3E663BA10934915AFF550 verify-recruitment.ps1
+Inputs only for static review (not compiled): SaveSystem.cs, SaveSystemTests.cs, CrewRecruitmentTests.cs.
+Scope: rules and CrewAgentCodec in memory. No Unity, SQLite database, or player data.
+Before is a replay of the old algorithm observed during review, not a new run of the old project.
+[before: replay]
+pairs=1024 distinctTraits=20 conflictOrDuplicateFailures=0
+testMoraleFailures=99 fixed88WouldFail=99 effectMismatches=0 veteranCodecRoundTrips=1024
+captainQuotaFailures=458 veteranQuotaFailures=464 veteranExperienceFailures=608
+seed=5 captain=trait_lung_disease,trait_cautious,trait_grudge veteran=trait_old_sailor,trait_weak,trait_good_stomach,trait_hearty morale=89.4
+seed=13 captain=trait_fallen_noble,trait_former_navy,trait_drunkard,trait_greedy veteran=trait_old_sailor,trait_fallen_noble,trait_good_stomach,trait_hearty morale=89.4
+[after: actual CrewRecruitment]
+pairs=1024 distinctTraits=20 conflictOrDuplicateFailures=0
+testMoraleFailures=0 fixed88WouldFail=99 effectMismatches=0 veteranCodecRoundTrips=1024
+captainQuotaFailures=0 veteranQuotaFailures=0 veteranExperienceFailures=0
+seed=5 captain=trait_weak,trait_optimist,trait_drunkard veteran=trait_old_sailor,trait_strong,trait_good_stomach,trait_hearty morale=89.4
+seed=13 captain=trait_good_eyes,trait_good_stomach,trait_cowardly,trait_fallen_noble veteran=trait_old_sailor,trait_good_eyes,trait_good_stomach,trait_hearty morale=89.4
+candidateRoleAndCodecRoundTrips=7168
+PASS old conflict preserved, all post-fix checks passed.

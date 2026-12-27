@@ -1,0 +1,59 @@
+FAIL YAML v1.yaml:85 expected ',' or '}', but got '<scalar>'
+FAIL contracts/openapi/./agent-reply.schema.json does not resolve to contracts/agent-reply.schema.json
+Draft-07 + JSON: 65/65 mismatches=[]
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:08.07
+FAIL AgentReply escaped
+FAIL AgentReply integer-1E1
+FAIL AgentReply integer-100e-1
+FAIL AgentReply missing-emotion
+FAIL AgentReply null-emotion
+FAIL AgentReply missing-affinity_change
+FAIL AgentReply null-affinity_change
+FAIL AgentReply missing-action
+FAIL AgentReply null-action
+FAIL AgentReply emotion-"Neutral"
+FAIL AgentReply emotion-"calm"
+FAIL AgentReply emotion-"1"
+FAIL AgentReply emotion-"happy,angry"
+FAIL AgentReply action-1
+FAIL AgentReply action-[]
+FAIL AgentReply action_args-null
+FAIL AgentReply action_args-[0]
+FAIL AgentReply action_args-["a", null]
+FAIL AgentReply action_args-{}
+FAIL AgentReply action_args-"fast"
+FAIL AgentReply affinity_change-50
+FAIL AgentReply affinity_change-11
+FAIL AgentReply affinity_change--11
+FAIL AgentReply affinity_change-1.5
+FAIL AgentReply affinity_change-true
+FAIL AgentReply affinity_change-"1"
+FAIL AgentReply affinity_change-{}
+FAIL AgentReply extra
+FAIL AgentReply nested
+FAIL AgentReply wrapped
+FAIL AgentReply bad-number-01
+FAIL AgentReply bad-number-+1
+FAIL AgentReply bad-number-1.
+FAIL AgentReply bad-number-1e
+FAIL AgentReply bad-number-1e999
+FAIL AgentReply bad-number--1e-999
+FAIL AgentReply bad-number-0.99999999999999999999999999999
+FAIL AgentReply bad-number-NaN
+FAIL AgentReply bad-number-Infinity
+FAIL AgentReply duplicate
+FAIL AgentReply duplicate-escaped
+FAIL AgentReply trailing
+FAIL AgentReply comma
+FAIL AgentReply bad-escape
+FAIL AgentReply raw-lf
+FAIL AgentReply unclosed
+FAIL AgentReply multiple
+FAIL AgentReply comment
+AgentReply: 17/65
++50 repeated: calls=1 affinity=0->50 action=none

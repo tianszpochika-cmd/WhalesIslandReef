@@ -1,0 +1,192 @@
+{
+  "model": "house_port_warehouse_v1",
+  "blender": "4.5.18 LTS",
+  "parts": {
+    "door_east": {
+      "expected_unity_pivot_m": [
+        0.8659999966621399,
+        0.3630000054836273,
+        -0.9179999828338623
+      ],
+      "vertices": 452,
+      "triangles": 764,
+      "max_vertex_delta_m": 1.7881393432617188e-07
+    },
+    "door_west": {
+      "expected_unity_pivot_m": [
+        -0.8659999966621399,
+        0.3630000054836273,
+        -0.9179999828338623
+      ],
+      "vertices": 452,
+      "triangles": 764,
+      "max_vertex_delta_m": 1.7881393432617188e-07
+    },
+    "house_port_warehouse_v1": {
+      "expected_unity_pivot_m": [
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "vertices": 9798,
+      "triangles": 15524,
+      "max_vertex_delta_m": 4.76837158203125e-07
+    },
+    "shutter_east0_left": {
+      "expected_unity_pivot_m": [
+        2.757000207901001,
+        1.3489999771118164,
+        0.19899997115135193
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 8.940696716308594e-08
+    },
+    "shutter_east0_right": {
+      "expected_unity_pivot_m": [
+        2.757000207901001,
+        1.3489999771118164,
+        1.090999960899353
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 1.1920928955078125e-07
+    },
+    "shutter_front0_left": {
+      "expected_unity_pivot_m": [
+        -2.2079999446868896,
+        1.3489999771118164,
+        -0.9670000076293945
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 1.1920928955078125e-07
+    },
+    "shutter_front0_right": {
+      "expected_unity_pivot_m": [
+        -1.315999984741211,
+        1.3489999771118164,
+        -0.9670000076293945
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 1.1920928955078125e-07
+    },
+    "shutter_front2_left": {
+      "expected_unity_pivot_m": [
+        1.315999984741211,
+        1.3489999771118164,
+        -0.9670000076293945
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 1.1920928955078125e-07
+    },
+    "shutter_front2_right": {
+      "expected_unity_pivot_m": [
+        2.2079999446868896,
+        1.3489999771118164,
+        -0.9670000076293945
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 1.1920928955078125e-07
+    },
+    "shutter_rear0_left": {
+      "expected_unity_pivot_m": [
+        0.44600000977516174,
+        1.3489999771118164,
+        2.257000207901001
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 0.0
+    },
+    "shutter_rear0_right": {
+      "expected_unity_pivot_m": [
+        -0.44600000977516174,
+        1.3489999771118164,
+        2.257000207901001
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 0.0
+    },
+    "shutter_west0_left": {
+      "expected_unity_pivot_m": [
+        -2.757000207901001,
+        1.3489999771118164,
+        1.090999960899353
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 1.1920928955078125e-07
+    },
+    "shutter_west0_right": {
+      "expected_unity_pivot_m": [
+        -2.757000207901001,
+        1.3489999771118164,
+        0.19899997115135193
+      ],
+      "vertices": 192,
+      "triangles": 316,
+      "max_vertex_delta_m": 8.940696716308594e-08
+    },
+    "vent_front": {
+      "expected_unity_pivot_m": [
+        -0.0,
+        4.013000011444092,
+        -0.8600000143051147
+      ],
+      "vertices": 72,
+      "triangles": 108,
+      "max_vertex_delta_m": 0.0
+    },
+    "vent_rear": {
+      "expected_unity_pivot_m": [
+        -0.0,
+        4.013000011444092,
+        2.1500000953674316
+      ],
+      "vertices": 72,
+      "triangles": 108,
+      "max_vertex_delta_m": 0.0
+    }
+  },
+  "triangles": 20428,
+  "material": "house_port_warehouse_v1",
+  "texture": "house_port_warehouse_v1_albedo.png",
+  "size": [
+    2048,
+    2048
+  ],
+  "UV": "UVMap",
+  "separated_leaf_pairs": 91,
+  "min_blender_m": [
+    -3.03851318359375,
+    -2.5164997577667236,
+    -0.8000001907348633
+  ],
+  "max_blender_m": [
+    3.03851318359375,
+    2.48799991607666,
+    5.113500118255615
+  ],
+  "expected_unity_min_m": [
+    -3.03851318359375,
+    -0.8000001907348633,
+    -2.48799991607666
+  ],
+  "expected_unity_max_m": [
+    3.03851318359375,
+    5.113500118255615,
+    2.5164997577667236
+  ],
+  "shell_tests": {
+    "door_clear_rays": 72,
+    "window_clear_rays": 125,
+    "wall_hits": 5,
+    "vent_clear_rays": 18,
+    "floor_hits": 9
+  }
+}

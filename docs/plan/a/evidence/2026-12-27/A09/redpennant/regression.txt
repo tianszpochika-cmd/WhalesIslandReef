@@ -1,0 +1,142 @@
+Unity EditMode / AgentCore / contracts
+
+{
+  "group": "report",
+  "python": "3.10.11",
+  "result": "passed",
+  "started": "2026-12-27T08:00:29.607941+00:00",
+  "git": "git version 2.46.2.windows.1",
+  "head": "ff065e72e2536cefb62562ba7627dd3567fd3c66",
+  "projectUnity": "6000.0.80f1",
+  "passed": 600,
+  "required": 600,
+  "original": 7,
+  "testStarted": "2026-12-27 07:54:21Z",
+  "durationSeconds": "42.2376408",
+  "ended": "2026-12-27T08:00:30.168332+00:00"
+}
+
+{
+  "group": "core",
+  "python": "3.10.11",
+  "result": "passed",
+  "started": "2026-12-27T07:59:47.104582+00:00",
+  "git": "git version 2.46.2.windows.1",
+  "head": "ff065e72e2536cefb62562ba7627dd3567fd3c66",
+  "projectUnity": "6000.0.80f1",
+  "dotnet": "9.0.304",
+  "tests": 17,
+  "mockAffinity": [
+    0,
+    1
+  ],
+  "ended": "2026-12-27T07:59:51.250097+00:00"
+}
+
+{
+  "group": "contract",
+  "python": "3.10.11",
+  "result": "passed",
+  "started": "2026-12-27T07:59:51.353389+00:00",
+  "git": "git version 2.46.2.windows.1",
+  "head": "ff065e72e2536cefb62562ba7627dd3567fd3c66",
+  "projectUnity": "6000.0.80f1",
+  "ended": "2026-12-27T07:59:53.359810+00:00"
+}
+
+armory
+
+build 已用时间 00:00:02.30
+run Checks 98
+
+prize
+
+build 已用时间 00:00:02.18
+run Checks 125
+
+equipment
+
+已用时间 00:00:02.23
+Checks 374
+
+checkpoints
+
+7 / 7 read + negative control
+
+yardledger
+
+已用时间 00:00:02.09
+Checks passed 93
+
+hull-host
+
+已用时间 00:00:02.12
+Host checks passed 84
+
+hull-ledger
+
+已用时间 00:00:02.14
+Checks passed 66
+
+earnings
+
+已用时间 00:00:02.17
+PURCHASED after 11 voyages. Final 84
+Verified boundary cases 24
+Isolated before.db and after.db verified
+
+interop
+
+build-mono OK
+build-dotnet 已用时间 00:00:02.12
+mono-reject ﻿PASS rejected 9 copied negative controls unchanged
+net-reject PASS rejected 9 copied negative controls unchanged
+write ﻿PASS two cross-runtime saves, delivery and all cold reads
+read PASS all three files returned to originating runtime
+write PASS two cross-runtime saves, delivery and all cold reads
+read ﻿PASS all three files returned to originating runtime
+Both directions passed, originals preserved
+
+tale
+
+Passed 33/33 isolated tests
+
+launcher
+
+test_direct_offline_replay_does_not_request_a_model (__main__.LocalTalesLauncherTests) ... ok
+test_malformed_trade_fixture_never_starts_a_player (__main__.LocalTalesLauncherTests) ... ok
+test_missing_replay_gateway_never_becomes_a_success (__main__.LocalTalesLauncherTests) ... ok
+test_offline_never_inherits_opt_in_or_identity (__main__.LocalTalesLauncherTests) ... ok
+test_other_apps_are_not_launched (__main__.LocalTalesLauncherTests) ... ok
+test_preload_fails_closed (__main__.LocalTalesLauncherTests) ... ok
+test_preload_uses_no_prompt_or_identity (__main__.LocalTalesLauncherTests) ... ok
+test_preview_requires_successful_local_assembly (__main__.LocalTalesLauncherTests) ... ok
+test_tale_flag_alone_is_rejected (__main__.LocalTalesLauncherTests) ... ok
+test_tale_replay_is_explicit_and_scoped_to_fixture (__main__.LocalTalesLauncherTests) ... ok
+test_unmarked_player_is_rejected (__main__.LocalTalesLauncherTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.305s
+
+OK
+
+CombatTrial twice vs prior SHA256 4cdf980276bb21b22b504e69b06d76bb550a13832da593430bdbb1e59bb91cbf
+
+links 13 tables 3 examples 14 single-item combinations 14641 SHA256 ee44e955f5127f8af3264d5fc01e4c8af42bfd5a280654c83a7a51887149d3d5
+
+
+sloop pump z=-0.370 sweep 341 positions, closest (17.0, 'fork1', 'tiller'), min projection gap 0.000 mm
+projection overlaps (degrees, part, Z span in mm) [(17.0, 'fork1', 0.305)]
+sloop pump z=-0.400 sweep 341 positions, closest (17.0, 'fork1', 'tiller'), min projection gap 28.684 mm
+continuous projection lower bound 27.452 mm (subtract arc travel 1.232 mm)
+lever vs tiller >= 94.76 mm
+piston vs tiller >= 37.54 mm
+lever vs lamp >= 48.49 mm
+outlet vs aft rail top >= 134.50 mm
+elbow vs rail back >= 184.00 mm
+fishing pump vs steering handle, 701 positions, continuous projection >= 144.16 mm
+fishing lever above handle >= 241.24 mm
+PASS
+
+
+Server source, project and lockfile matched the isolated worktree. tsc --noEmit exit 0.

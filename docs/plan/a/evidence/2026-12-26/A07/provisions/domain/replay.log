@@ -1,0 +1,20 @@
+old v3 created tick=41916 water=13 food=8 hash=4078DCD9FB6BD8FAEF80ED2C926973799198260DF5E5D47B400BFA27FAFCD155
+idle iterations=1000000 bytes=0 captureCalls=0 elapsedMs=78.467
+F5 first write backups=1 origin=41916 water=17 food=8 stock=20 next=71916
+seed68 dry windows(0..132000) [0,2100] [6000,11100] [18000,20100] [24000,26100] [39000,50100] [60000,62100] [78000,80100] [90000,92100] [99000,104100] [108000,110100] [117000,122100] [126000,131100]
+reopen replay=Replay hashUnchanged=true consumptionAt=71916 water=15 food=8 next=100000
+old reader status=Corrupt blocked=true currentHashUnchanged=true backupLoad=true tick=41916 water=13 food=8
+second cold resume time=71916 water=15 food=8 refresh=100000 nextRation=101916 no duplicate delivery
+route v1 normal => Ready/None menuLoad=False upgrade=True bytesSame=False
+route v1 salt => LegacyReadOnly/UnknownCargo menuLoad=False upgrade=False bytesSame=True
+route v1 low => LegacyReadOnly/UnsupportedStores menuLoad=False upgrade=False bytesSame=True
+route v1 weather => Corrupt/None menuLoad=False upgrade=False bytesSame=True
+route v2 normal => Ready/None menuLoad=False upgrade=True bytesSame=False
+route v2 salt => LegacyReadOnly/UnknownCargo menuLoad=False upgrade=False bytesSame=True
+route v2 low => LegacyReadOnly/UnsupportedStores menuLoad=False upgrade=False bytesSame=True
+route v2 weather => Corrupt/None menuLoad=False upgrade=False bytesSame=True
+route v3 normal => Ready/None menuLoad=True upgrade=False bytesSame=True
+route v3 salt => Corrupt/None menuLoad=False upgrade=False bytesSame=True
+route v3 low => LegacyReadOnly/UnsupportedStores menuLoad=False upgrade=False bytesSame=True
+route v3 weather => Corrupt/None menuLoad=False upgrade=False bytesSame=True
+Python SQLite schema 3 original dump equals backup, integrity ok, FK violations=0. Activated stores: {'water': 15, 'food': 8, 'fruit': 0, 'fish': 0, 'wood': 0}

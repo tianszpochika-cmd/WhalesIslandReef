@@ -1,0 +1,80 @@
+using System;
+using System.Linq;
+using System.IO;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using NUnit.Framework;
+using Whalebone.Systems.Ecology;
+using Whalebone.Systems.Navigation;
+
+namespace Fauna.Tools
+{
+    public sealed class Replay
+    {
+        [Test]
+        public void RecordReadOnlySamples()
+        {
+            var csv=new List<string>{"Tick,Kind,Track,Action,Medium,X,Y,Z,Heading,StrokePhase,Pitch,SurfaceOffset"};
+            var actions=new HashSet<(AnimalKind,AnimalAction)>();
+            var species=new HashSet<AnimalKind>();
+            var water=new SeaSampler();
+            var output=new AnimalPose[FaunaField.Capacity];
+            int frames=0,poses=0;
+            using var buffer=new MemoryStream();
+            using var writer=new BinaryWriter(buffer);
+            var signal=new AnimalCue(new WeatherClock(68,100,WeatherModel.Coastal).Current,343,393.55);
+            var alarm=new AnimalCue(new WeatherClock(68,900,WeatherModel.Coastal).Current,343,393.55);
+            void Check(FaunaView view, long tick) {
+                ++frames;
+                var n=FaunaField.Sample(view,output);
+                writer.Write(tick);writer.Write(n);
+                for(int i=0;i<n;++i){
+                    var p=output[i];
+                    ++poses;
+                    writer.Write(p.Track);writer.Write((int)p.Kind);writer.Write((int)p.Action);writer.Write((int)p.Medium);
+                    writer.Write(p.X);writer.Write(p.Z);writer.Write(p.Y??double.MinValue);writer.Write(p.Heading);
+                    writer.Write(p.SurfaceOffset);writer.Write(p.StrokePhase);writer.Write(p.Pitch);
+                    writer.Write(p.Length);writer.Write(p.DepthKnown);
+                    if(p.Medium==AnimalMedium.Water && IslandChart.ShoreAt(p.X,p.Z)!=null)Assert.Fail("Water on shore");
+                    if(p.Medium==AnimalMedium.Ground && (p.Y.HasValue||IslandChart.ShoreAt(p.X,p.Z)==null))
+                        Assert.Fail("Ground outside shore");
+                    if(!(p.Length>0 && p.Heading>=0 && p.Heading<360 && p.StrokePhase>=0 && p.StrokePhase<1))
+                        Assert.Fail("Pose out of bounds");
+                    for(int j=0;j<i;j++) if(output[j].Track==p.Track)Assert.Fail("Track duplicated");
+                    species.Add(p.Kind);
+                    if(actions.Add((p.Kind,p.Action)))csv.Add(FormattableString.Invariant(
+                        $"{tick},{p.Kind},{p.Track},{p.Action},{p.Medium},{p.X:R},{p.Y:R},{p.Z:R},{p.Heading:R},{p.StrokePhase:R},{p.Pitch:R},{p.SurfaceOffset:R}"));
+                }
+            }
+            foreach(var model in new[]{WeatherModel.Legacy,WeatherModel.Coastal})
+            foreach(int seed in new[]{68,1675,-83}){
+                for(int t=0;t<60000;t+=125){
+                    var w=new WeatherClock(seed,t,model).Current;
+                    Check(new FaunaView(w,water,550,220),t);
+                    Check(new FaunaView(w,water,265,421),t);
+                    Check(new FaunaView(w,water,313,393.55,blood:signal,danger:alarm),t);
+                    Check(new FaunaView(w,water,624,302),t);
+                    Check(new FaunaView(w,water,252,442),t);
+                }
+            }
+            foreach(int start in new[]{3000,33000}){
+                var clock=new WeatherClock(68,start,WeatherModel.Coastal);
+                var boat=new FishingBoat(220,190,clock.Current.WindBearing);
+                boat.Command(HelmSource.Player,VesselCommand.WeighAnchor);
+                boat.Command(HelmSource.Player,VesselCommand.Sail,1);
+                for(int i=0;i<750;i++){
+                    clock.Advance();boat.Step(clock.Current,water);
+                    if(i==500)boat=FishingBoat.Restore(boat.ExportSnapshot());
+                    Check(new FaunaView(clock.Current,water,boat.X,boat.Z,boat),clock.Tick);
+                }
+            }
+            Assert.AreEqual(8,species.Count);Assert.AreEqual(15900,frames);
+            writer.Flush();
+            buffer.Position=0;
+            var digest=Convert.ToHexString(SHA256.HashData(buffer)).ToLowerInvariant();
+            File.WriteAllLines(Path.Combine(Path.GetTempPath(),"samples.csv"),csv);
+            File.WriteAllText(Path.Combine(Path.GetTempPath(),"playback.csv"),
+                $"Frames,Poses,Species,States,SHA256\n{frames},{poses},{species.Count},{actions.Count},{digest}\n");
+        }
+    }
+}

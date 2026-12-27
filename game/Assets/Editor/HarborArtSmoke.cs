@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // HarborArtSmoke —— 港口美化场景冒烟验证（P1C-U2）
 //
 // 归属：Editor 工具（场景美术搭建职责）
@@ -9,14 +9,14 @@
 
 using System;
 using UnityEditor;
-using UnityEditor.SceneManagement;
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Whalebone.EditorTools
 {
-    /// <summary>冒烟验证：加载 InitialHarbor 并断言美化资产齐全。</summary>
+    /// <summary>冒烟验证：检查当前 InitialHarbor 并断言美化资产齐全。</summary>
     public static class HarborArtSmoke
     {
         private const string ScenePath = "Assets/Scenes/InitialHarbor.unity";
@@ -26,13 +26,36 @@ namespace Whalebone.EditorTools
         {
             try
             {
-                Scene scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-                if (!scene.isLoaded) throw new Exception("场景未能加载: " + ScenePath);
+                Scene scene = SceneManager.GetActiveScene();
+                if (!scene.isLoaded || scene.path != ScenePath || SceneManager.sceneCount != 1) throw new Exception("请先单独打开 " + ScenePath);
 
-                // 1. 船（Quaternius FBX 实例）
-                var ship = GameObject.Find("ph_ship_fishing");
-                if (ship == null) throw new Exception("缺少船实例 ph_ship_fishing");
+                // 1. 船（独立船壳、桅与帆）
+                var ship = GameObject.Find("FishingBoat");
+                if (ship == null) throw new Exception("缺少船实例 FishingBoat");
                 if (ship.GetComponentInChildren<MeshRenderer>() == null) throw new Exception("船实例无网格渲染器");
+
+                foreach (var part in new[] { "hull", "mast", "sail" })
+                {
+                    var model = ship.transform.Find("FishingRig/" + part);
+                    if (!model) throw new Exception("船只资源缺失 " + part);
+                    if (part != "sail")
+                    {
+                        if (!model.GetComponentInChildren<MeshRenderer>())
+                            throw new Exception("船只网格缺失 " + part);
+                        continue;
+                    }
+                    var cloth = model.GetComponentInChildren<SkinnedMeshRenderer>();
+                    if (!cloth || !cloth.enabled || !cloth.sharedMesh || !cloth.sharedMaterial ||
+                        cloth.sharedMaterial.name != "ship_fishing_v1")
+                        throw new Exception("主帆网格或材质绑定失败");
+                    foreach (var shape in new[] { "Reef", "SpritArc", "Backwind", "LuffSin", "LuffCos" })
+                        if (cloth.sharedMesh.GetBlendShapeIndex(shape) < 0)
+                            throw new Exception("主帆缺少形态键 " + shape);
+                }
+
+                var atmosphere = ship.GetComponent<Whalebone.Gameplay.HarborAtmosphere>();
+                if (!atmosphere || !atmosphere.RainShader)
+                    throw new Exception("港口缺少天气或降雨着色器绑定");
 
                 // 2. 老水手（Quaternius FBX 实例）站船头附近
                 var crew = GameObject.Find("ph_crew_male");
@@ -41,7 +64,7 @@ namespace Whalebone.EditorTools
                     throw new Exception("老水手不在船头附近");
 
                 // 3. 椰树 ≥3 棵
-                int palms = Count("ph_palm_tree");
+                int palms = Count("palm_coconut");
                 if (palms < 3) throw new Exception("椰树数量不足（应 ≥3）");
 
                 // 4. 岩石 ≥3

@@ -1,0 +1,58 @@
+market-buy
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS merchant is not extra crew
+[Voyage] PASS cannot trade remotely
+[Voyage] counter relative (-0.30, 0.00, -1.61)
+[Voyage] PASS reached counter on foot
+[Voyage] PASS actual market opened with correct purse
+[Voyage] PASS visible ticket and ten lines fit
+[Voyage] PASS market blocks walking and conversation
+[Voyage] PASS empty hold rejected
+[Voyage] PASS healthy hull rejected
+[Voyage] PASS over budget rejected
+[Voyage] PASS sugar quote with duty
+[Voyage] PASS cancel is free
+[Voyage] PASS buy settled and boat loaded
+[Voyage] PASS confirm consumed once
+[Voyage] PASS back to pier without pause
+[Voyage] PASS no Unity error
+[Voyage] DONE market-buy
+market-expired
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS merchant is not extra crew
+[Voyage] PASS purse and hold after restart
+[Voyage] PASS 180kg physics load restored
+[Voyage] PASS actual market opened with correct purse
+[Voyage] PASS visible ticket and ten lines fit
+[Voyage] PASS expired quote has no confirmation
+[Voyage] PASS new quote on request
+[Voyage] PASS back to pier without pause
+[Voyage] PASS no Unity error
+[Voyage] DONE market-expired
+market-fault
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS merchant is not extra crew
+[Voyage] PASS purse and hold after restart
+[Voyage] PASS 180kg physics load restored
+[Voyage] PASS actual market opened with correct purse
+[Voyage] PASS visible ticket and ten lines fit
+[Voyage] PASS commit failure preserves board and purse
+[Voyage] PASS back to pier without pause
+[Voyage] PASS no Unity error
+[Voyage] DONE market-fault
+market-sell
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS set English
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS merchant is not extra crew
+[Voyage] PASS purse and hold after restart
+[Voyage] PASS 180kg physics load restored
+[Voyage] PASS actual market opened with correct purse
+[Voyage] PASS visible ticket and ten lines fit
+[Voyage] PASS resale includes spread, unloaded ship
+[Voyage] PASS back to pier without pause
+[Voyage] PASS no Unity error
+[Voyage] DONE market-sell

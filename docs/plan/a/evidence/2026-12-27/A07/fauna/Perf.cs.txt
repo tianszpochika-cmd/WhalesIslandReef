@@ -1,0 +1,57 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using NUnit.Framework;
+using Whalebone.Systems.Ecology;
+using Whalebone.Systems.Navigation;
+
+namespace Fauna.Tools
+{
+    public sealed class Perf
+    {
+        [Test]
+        public void CullAndReentry()
+        {
+            var sea = new SeaSampler();
+            var pose = new AnimalPose[FaunaField.Capacity];
+            int waterCalls=0;
+            Func<double,double,double?> bed=(x,z)=>{++waterCalls; return 6;};
+            var active = new FaunaView[64];
+            var away = new FaunaView[64];
+            for (int i=0;i<active.Length;i++) {
+                var frame = new WeatherClock(68,1000+i,WeatherModel.Coastal).Current;
+                active[i]=new FaunaView(frame,sea,265,421,depthAt:bed);
+                away[i]=new FaunaView(frame,sea,8500,-7200,depthAt:bed);
+            }
+            using var log=File.CreateText(Path.Combine(Path.GetTempPath(),"cull.csv"));
+            log.WriteLine("Mode,Iterations,Observations,DepthCalls,Bytes,ElapsedMs,NsPerSample");
+            for(int i=0;i<3000;i++) {
+                FaunaField.Sample(active[i%64],pose);
+                FaunaField.Sample(away[i%64],pose);
+                FaunaField.Sample(active[i%64],pose,false);
+            }
+            const int n=20000;
+            for(int pass=0;pass<3;pass++){
+                int Measure(string name, FaunaView[] views, bool enabled) {
+                    int seen=0;
+                    waterCalls=0;
+                    long allocated=GC.GetAllocatedBytesForCurrentThread();
+                    long start=Stopwatch.GetTimestamp();
+                    for(int i=0;i<n;i++) seen+=FaunaField.Sample(views[i%64],pose,enabled);
+                    long elapsed=Stopwatch.GetTimestamp()-start;
+                    long bytes=GC.GetAllocatedBytesForCurrentThread()-allocated;
+                    double ms=elapsed*1000d/Stopwatch.Frequency;
+                    log.WriteLine(FormattableString.Invariant($"{name},{n},{seen},{waterCalls},{bytes},{ms:F5},{1e6*ms/n:F3}"));
+                    if(name=="away" || name=="off"){Assert.AreEqual(0,waterCalls);Assert.AreEqual(0,seen);}
+                    else {Assert.Greater(waterCalls,0);Assert.Greater(seen,0);}
+                    Assert.AreEqual(0,bytes);
+                    return seen;
+                }
+                int count=Measure("active",active,true);
+                Measure("away",away,true);
+                Measure("off",active,false);
+                Assert.AreEqual(count,Measure("return",active,true));
+            }
+        }
+    }
+}

@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // CameraFollow —— 第三人称跟随相机占位（P1C 初始环境场景）
 //
 // 归属：Gameplay（表现层，见 DEVELOPMENT_STANDARDS §1）
@@ -42,6 +42,76 @@ namespace Whalebone.Gameplay
 
         public Transform Target { get => target; set => target = value; }
 
+        private HarborVoyage voyage;
+        private bool chase;
+        private float orbit;
+        private float chaseOffset = 90;
+        private bool watching;
+        private float quarter;
+        private Camera lens;
+
+        // 右侧是交锋页。仅观察仍在视线里的近船，不改变玩家已选的缩放或环视角。
+        private bool FrameContact()
+        {
+            var other = voyage ? voyage.ContactInSight : null;
+            if (!other) return false;
+            Vector3 own = voyage.transform.position;
+            Vector3 line = Vector3.ProjectOnPlane(other.position-own,Vector3.up);
+            float range = line.magnitude;
+            if (range < .1f || range > 90) return false;
+            if (!lens) lens = GetComponent<Camera>();
+            if (!lens) return false;
+            if (!watching)
+                quarter = Vector3.Dot(Vector3.Cross(line,voyage.transform.right),Vector3.up) >= 0 ? 42 : -42;
+            // 近身接舷时抬高观察点，使主帆不再遮住另一条船。保留最初选定的舷侧。
+            float close = Mathf.SmoothStep(0,1,Mathf.InverseLerp(23,14,range));
+            float swing = quarter+Mathf.Sign(quarter)*close*25;
+            var rotation = Quaternion.Euler(22+28*close,Mathf.Atan2(line.x,line.z)*Mathf.Rad2Deg+swing,0);
+            var right = rotation*Vector3.right;
+            float tangent = Mathf.Tan(lens.fieldOfView*.5f*Mathf.Deg2Rad);
+            float aspect = Mathf.Max(1f,lens.aspect);
+            float depth = range*.38f+close*4+Mathf.Max(10f/tangent,(9f+range*.22f)/(aspect*tangent*.58f));
+            Vector3 center = (own+other.position)*.5f+Vector3.up*(6-2*close);
+            float panel = Mathf.Min(.42f,750f/(1080f*aspect));
+            Vector3 point = center-rotation*Vector3.forward*depth+right*(panel*tangent*aspect*depth);
+            transform.SetPositionAndRotation(point,rotation);
+            watching = true;
+            return true;
+        }
+
+        /// <summary>切换步行或舵位镜头，船艏对应灰盒根的右向。</summary>
+        public void Focus(Transform anchor, bool steering)
+        {
+            target = anchor;
+            chase = steering;
+            chaseOffset = 90;
+            orbit = 0;
+            yaw = steering ? anchor.eulerAngles.y + 90 : anchor.eulerAngles.y;
+            // 驾驶时让整根桅杆落在 HUD 与底部操作栏之间，步行时回到肩部。
+            bool large = steering && Whalebone.Systems.Save.GameState.CurrentShip?.ShipTypeId == "sloop";
+            targetOffset = Vector3.up * (large ? 6.8f : steering ? 2.72f : 1.2f);
+            pitch = steering ? 16 : 17;
+            distance = large ? 22f : steering ? 11.8f : 4.6f;
+            velocity = Vector3.zero;
+            transform.position = DesiredPosition();
+            ApplyLookRotation();
+        }
+
+        /// <summary>小艇沿 +Z 前进，船长背向艇艏。略高的跟拍角度兼顾桨叶与靠岸距离。</summary>
+        internal void FocusSkiff(Transform anchor)
+        {
+            target = anchor;
+            chase = true;
+            chaseOffset = orbit = 0;
+            yaw = anchor.eulerAngles.y;
+            targetOffset = Vector3.up*.58f;
+            pitch = 28;
+            distance = 5.45f;
+            velocity = Vector3.zero;
+            transform.position = DesiredPosition();
+            ApplyLookRotation();
+        }
+
         private void Awake()
         {
             // 场景 YAML 或失效 Prefab 可能留下近似但未归一化的旋转；URP 会在相机裁剪阶段直接报错。
@@ -50,10 +120,11 @@ namespace Whalebone.Gameplay
 
         private void Start()
         {
+            voyage = FindFirstObjectByType<HarborVoyage>();
             if (target == null)
             {
                 // 占位场景约定：自动绑定名为 ph_ship_fishing 的对象（场景内组件无需序列化引用实例）
-                var ship = GameObject.Find("ph_ship_fishing");
+                var ship = GameObject.Find("FishingBoat") ?? GameObject.Find("ph_ship_fishing");
                 if (ship != null) target = ship.transform;
             }
             if (target == null)
@@ -64,7 +135,7 @@ namespace Whalebone.Gameplay
                 fallback.transform.position = Vector3.zero;
                 fallbackTarget = fallback.transform;
                 target = fallbackTarget;
-                Debug.LogError("[CameraFollow] 找不到玩家船 ph_ship_fishing，当前使用临时观察锚点。请重新运行 Tools > Whalebone > Install Harbor Art。");
+                Debug.LogError("[CameraFollow] 找不到玩家船 FishingBoat，当前使用临时观察锚点。请检查场景引用及船只资源。");
             }
             // 初始摆位：目标后上方，避免启动瞬间跳变
             ApplyPosition();
@@ -80,8 +151,18 @@ namespace Whalebone.Gameplay
         private void LateUpdate()
         {
             if (target == null) return;
-            HandleInput();
-            ApplyPosition();
+            if (Time.timeScale <= 0) return;
+            // 失焦或对话锁定的是镜头输入，船体仍会移动，跟随不能停在海上。
+            if (!HarborVoyage.InputBlocked && !(voyage && voyage.CapturingInput)) HandleInput();
+            if (chase) yaw = target.eulerAngles.y + chaseOffset + orbit;
+            if (FrameContact()) return;
+            if (watching)
+            {
+                watching = false;
+                velocity = Vector3.zero;
+                transform.position = DesiredPosition();
+            }
+            else ApplyPosition();
             ApplyLookRotation();
         }
 
@@ -124,8 +205,11 @@ namespace Whalebone.Gameplay
             if (mouse.rightButton.isPressed || mouse.middleButton.isPressed)
             {
                 Vector2 delta = mouse.delta.ReadValue();
-                yaw += delta.x * rotateSpeed * Time.deltaTime;
-                pitch -= delta.y * rotateSpeed * Time.deltaTime;
+                // 输入系统报告本帧累计像素，不随帧间隔再缩放。
+                float sensitivity = rotateSpeed / 600f;
+                if (chase) orbit += delta.x * sensitivity;
+                else yaw += delta.x * sensitivity;
+                pitch -= delta.y * sensitivity;
             }
             pitch = Mathf.Clamp(pitch, 5f, 80f);
 
@@ -141,9 +225,24 @@ namespace Whalebone.Gameplay
         /// <summary>球坐标计算目标位置并平滑移动。</summary>
         private void ApplyPosition()
         {
-            Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-            Vector3 desired = target.position + targetOffset + rotation * new Vector3(0f, 0f, -distance);
-            transform.position = Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime);
+            var point = Vector3.SmoothDamp(transform.position, DesiredPosition(), ref velocity, smoothTime);
+            var center = target.position + targetOffset;
+            var offset = point - center;
+            if (offset.sqrMagnitude > .01f && Physics.SphereCast(center, .15f, offset.normalized, out var hit,
+                offset.magnitude, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                point = center + offset.normalized * Mathf.Max(.15f, hit.distance - .04f);
+            transform.position = point;
+        }
+
+        private Vector3 DesiredPosition()
+        {
+            var center = target.position + targetOffset;
+            var offset = Quaternion.Euler(pitch, yaw, 0f) * Vector3.back;
+            float length = distance;
+            if (Physics.SphereCast(center, .18f, offset, out var hit, distance, Physics.DefaultRaycastLayers,
+                    QueryTriggerInteraction.Ignore))
+                length = Mathf.Max(.6f, hit.distance - .08f);
+            return center + offset * length;
         }
     }
 }

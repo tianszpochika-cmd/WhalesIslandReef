@@ -1,0 +1,63 @@
+A07-02 / A07-11 预研    SQLite v3 候选第一版独立复核
+2026-12-26 13:24–13:29    Windows x64    .NET SDK 9.0.304    C# 9    项目 sqlite3.dll
+
+范围
+以主库当前 v2 Systems 为底，按 market-candidate/game 的文件白名单覆盖 Save、Economy 和 Navigation。只在新临时目录编译并写合成数据库，真实默认路径用抛异常的 Application 替身禁止。未修改主库代码、候选目录和实际存档，未运行 Unity。以下是首版反例，若有修复应另列验证，不能由这些记录推断修复后状态。
+
+复现条件
+创建初始小渔船，船长起始 500，固定航向 90，位于 (0,3.45)，时钟种子 68，镇港授权、锚泊、船长掌舵。通过真实 OpenTradeHost 和 Market API 按报价买 sugar 十件，订单 first，载重 180 kg，毛额 132、税额 7、应余 361。每项用独立库，以原始市场代码重新验权、提交、查回执、预览和 Load。
+
+第一组结果
+baseline result=Applied expected-id=first lookup=first memory=361/sugar=10 status=Ready load=True loaded=361/sugar=10
+trigger-money result=Applied expected-id=first lookup=first memory=361/sugar=10 status=Ready load=True loaded=461/sugar=10
+trigger-cargo result=Applied expected-id=first lookup=first memory=361/sugar=10 status=Ready load=True loaded=361/hides=10
+trigger-order result=Applied expected-id=first lookup=NONE memory=361/sugar=10 status=Ready load=True loaded=361/sugar=10
+disk-money result=Applied expected-id=first lookup=first memory=361/sugar=10 status=Ready load=True loaded=9999/sugar=10
+same-weight-swap result=Applied expected-id=first lookup=first memory=361/sugar=10 status=Ready load=True loaded=361/hides=10
+memory-money result=Applied expected-id=first lookup=first memory=461/sugar=10 status=Ready load=True loaded=461/sugar=10
+memory-cargo result=Applied expected-id=first lookup=first memory=361/hides=10 status=Ready load=True loaded=361/hides=10
+trigger-suppress result=SaveFailed expected-id= lookup=NONE memory=500/ status=Ready load=True loaded=500/
+malformed-id result=Applied expected-id=first lookup=NONE memory=361/sugar=10 status=Corrupt load=False loaded=361/sugar=10
+mutation-before-confirm status=Applied, available=8861, before-revision-equal=False
+advanced-in-callback SaveFailed actual vessel=1 persisted=
+
+解释与所需修复
+1. trigger-money、trigger-cargo、trigger-order 各在临时库加入一条 AFTER INSERT 触发器，分别修改 players.money=money+100，ships.cargo_json 为十件 hides，trade_receipts.order_id 为格式合法的 different。三种情形都应回滚。实测返回 Applied，回读的金额或货种不同，第三例给调用者的原订单号已查不到。Persist 只对比最终修订号。建议 COMMIT 前重新核对已批准的玩家金额、货舱逐项、耐久、质量、完整订单身份与成交时刻，不仅校验市场状态。
+2. disk-money、same-weight-swap 在普通成交后把玩家余额改为 9999，或将十件糖换成十件兽皮。后者重量相同。两项均绕过港口重建和重量检查。memory-money、memory-cargo 是用公开内存字段模拟业务外写入再调用 Save()，也被接受。报价后把余额直接改到 9000 时下单仍成功，扣后 8861。需由所有者维护迁移时的授权期初值和后续合法变化，保护不同于新建世界的旧资产，不得一律强填起始金额。
+3. trigger-suppress 用触发器删除新回执，实测事务失败且保留原状态。malformed-id 在提交后改成带空格的非法订单号，识别为坏档。这两项是通过的对照。
+4. advanced-in-callback 在第二次资格回调中前进一个物理步，尝试用不一致的船体与天气保存。本例拒绝提交，回调本身造成的物理推进不能由存档回滚。资格和快照函数应无副作用。
+
+第二组结果
+v2_unknown: preview=Ready load=True saved=yes version=3 unchanged=False
+42_slots_in_40: status=Ready load=True
+lost_capture_same_world: lookup=NONE retry=Unavailable
+same_id_same_request
+
+actor=A request=order units=10 result=Replay memory=500 db=361
+actor=B request=order units=10 result=Applied memory=361 db=361
+reopened count=1 total=6500 money=361 sugar=10
+same_id_different_request
+
+actor=A request=order units=10 result=Conflict memory=500 db=377
+actor=B request=order units=9 result=Applied memory=377 db=377
+reopened count=1 total=6500 money=377 sugar=9
+different_id_same_revision
+
+actor=A request=order units=10 result=Unavailable memory=500 db=361
+actor=B request=other units=10 result=Applied memory=361 db=361
+reopened count=1 total=6500 money=361 sugar=10
+
+复现与结论
+- v2_unknown 用测试库清除两个 v3 表并还原 user_version=2，再置货舱为 salt 一件。另有 v2 既有仅存档测试以 salt 作为样本。当前十商品中无该 ID，VOYAGE_ECONOMY §5.1 要求未知商品拒绝写回，预览或读档通过不能成为升级授权。
+- 42_slots_in_40 在首单之后改写为 herbs 42 件，船体载重同步置 252 kg。仅校对总质量无法识别 40 格容量被超出。lost_capture_same_world 在首单提交后保持当前角色和数据库不变，但令现场读取函数返回 null，查找已提交回执失败。历史回执查询应与创建新单的现场资格分开。
+- 三组并发均由两个独立 .NET 进程先读取同一个版本，再以文件屏障同步 TryCommit，结束后另起进程复查。首次提交者不固定。三组均只落一单，玩家与镇港现金、税款合计 6500。相同 ID 同请求返回 Replay 时，落败进程内存余额仍是 500，而数据库为 361。调用方需明确重载或显示待刷新状态。相同 ID 改单拒绝，异 ID 同版败者本轮返回 Unavailable。不能把该结果推断为任意争用下的可靠性或性能结论。
+- 可复核的模型局限。v3 回放依赖当下的价格、库存与税率规则。调整规则前需版本化或迁移旧回执，避免按新规则把旧存档判坏。尚未覆盖真实港口到达资格、批次成本、工资、分红、事件损失、长期日志增长和 UI 操作。
+
+首版复核的关键文件 SHA-256
+Save/SaveSystem.cs 05C9CE2D388CCA5DB300810E468EE8786AC611938A630453B417EAA9B897FBB9
+Save/MarketStore.cs 51CB19A4F2B3E37A5AD2E3352FC2DC1B2E35D7FD004426B3D43A37F242F0519C
+Save/SavedTradeHost.cs ABA47415E79D21661A7EABD0DD072463241E5A8CFC0DBCFFA364DCCE5807B953
+Navigation/VesselLoading.cs 8832CEC58B0C99717417707FA9656917CA19CCEA55CF9DA4121173F2BDBC9056
+Economy/Market.cs 0FA00BABBFFA532F96B417FF3D38AB5251C648667117DA494A3C264A560AAE7A
+Economy/MarketBook.cs 681AC8B0E4B7CA196B1CDC7C115B13081C9E858E2B777968C1AAFCF65EC759FC
+Economy/TradePost.cs 643122BC8DEC65940FB52158301E136CB67085FAF4044F6757B36E42542BE5E8

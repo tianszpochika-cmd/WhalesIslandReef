@@ -1,0 +1,38 @@
+Trade sandbox | .NET 9.0.8 | checked integers | isolated SQLite
+  inventory ladders checked=488, quote writes=0
+PASS 01 10-item catalogue x 2 ports | exact decimal reference, repricing and round-trip loss
+  santa_margarita Buy sugar n=10 gross=132 tax=7 net=-139 money=361 mass=180 draft=0.30084
+  cove_village Sell sugar n=10 gross=170 tax=5 net=165 money=526 mass=0 draft=0.26500
+  cove_village Buy herbs n=10 gross=145 tax=4 net=-149 money=377 mass=60 draft=0.27695
+  santa_margarita Sell herbs n=10 gross=192 tax=10 net=182 money=559 mass=0 draft=0.26500
+  cash spread before supplies, repair, wages and shares=59
+PASS 02 Town sugar to village, herbs back | load, treasury, net and cash reconciliation
+  four sugar bought and resold money=486
+PASS 03 Local resale incurs actual spread | no money creation
+PASS 04 Bad quantities, unknown item/side, invalid policy and missing request ID
+PASS 05 No inventory, insufficient wallet, slot cap, empty hold, full port
+PASS 06 Insufficient buyer liquidity preserves cargo
+PASS 07 Cannot trade at sea, inaccessible sites, island or with a different captain
+PASS 08 Price, tax and net independently rechecked against offer
+PASS 09 Validity [0,750), pause and clock regression
+  stock 42 -> 34 -> 36 -> 36 -> 40 -> reload 40; external production=6
+PASS 10 Day cursor catches up once, pauses, invalidates old price, survives reopen
+  1 unit ask=12, 10 units=132, shock 15000bp ask=18
+PASS 11 Market shock and tax version repricing, stock pressure
+PASS 12 Same token same content replay; conflicting reuse rejected
+PASS 13 Two independent writers competing on last unit
+PASS 14 16 concurrent duplicates issue one posting
+PASS 15 Repair town-only, cost + tax, over-repair rejected
+PASS 16 Checked overflow at money, merchant cash, treasury, expiry and revision
+PASS 17 Write faults at 4 boundaries roll back disk and memory; same ID may retry
+  exact capacity: units=20 slots=40 kg=720 draft=0.40835 paid=359 remaining=141
+PASS 18 Full capacity accepts exactly 40 slots, rejects the 41st before posting
+PASS 19 A real deferred foreign-key failure at SQLite COMMIT keeps the old version
+  5 replay races and 5 payload conflicts; 10 postings total
+PASS 20 Cross-connection duplicate and conflicting request ledger
+PASS 21 Negative policy and excessive multiplier fail without repricing
+  bid first=18 gross ten=170 next bid=16; village after day=18
+PASS 22 Selling oversupply retreats from original quote at each marginal unit
+  cold child: player=487 cargo=1 mass=18 receipts=1 replay=Replay funds=8300
+PASS 23 Post-COMMIT reply lost; another process restores one receipt
+PASS total_groups=23 parent_assertions=1760

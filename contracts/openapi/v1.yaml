@@ -82,13 +82,20 @@ paths:
               properties:
                 crew_id: { type: string, description: 船员实例 ID }
                 player_input: { type: string, minLength: 1 }
-                persona_snapshot: { type: string, description: [待定] 客户端侧 Persona+记忆快照或改为服务端拉取 }
+                persona_snapshot: { type: string, description: '[待定] 客户端侧 Persona+记忆快照或改为服务端拉取' }
       responses:
         '200':
           description: AgentReply（契约见 agent-reply.schema.json）
+          headers:
+            X-WIR-Reply-Source:
+              description: 可选降级提示。model 为模型提议，template 为中性模板。不得据此判定动作、计费或身份。
+              required: false
+              schema:
+                type: string
+                enum: [model, template]
           content:
             application/json:
-              schema: { $ref: './agent-reply.schema.json' }
+              schema: { $ref: '../agent-reply.schema.json' }
         '402':
           description: 点数余额不足（可降级本地/模板对话）
         '429':
@@ -101,6 +108,7 @@ paths:
         - bearerAuth: []
       responses:
         '200':
+          description: 玩家点数余额与用量
           content:
             application/json:
               schema:
@@ -108,7 +116,7 @@ paths:
                 properties:
                   points_balance: { type: number, description: 玩家点数余额 }
                   monthly_usage_tokens: { type: integer, description: 本月已消耗上游 token }
-                  monthly_limit_tokens: { type: integer, description: 本月额度 [待定] }
+                  monthly_limit_tokens: { type: integer, description: '本月额度 [待定]' }
 
   /billing/orders:
     post:
@@ -123,7 +131,7 @@ paths:
             schema:
               type: object
               properties:
-                plan: { type: string, description: 点数套餐 ID [待定] }
+                plan: { type: string, description: '点数套餐 ID [待定]' }
       responses:
         '200':
           description: 支付参数（渠道相关）

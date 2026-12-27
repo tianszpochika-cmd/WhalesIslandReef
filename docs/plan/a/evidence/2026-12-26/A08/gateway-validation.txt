@@ -1,0 +1,51 @@
+A08-05/06 · 2026-12-26 · 本机回环
+master ff065e72 加当日改动。Windows x64，Node 22.14.0，npm 10.9.2。
+依赖与源码在临时目录，npm ci --offline --ignore-scripts --no-audit --no-fund 安装 162 个包。
+server/package-lock.json SHA-256 157150A3E44D023EBD32C8DC90FEFAE43D1DC20C0F12BECCCC73F22099016C64
+npm run test:gateway 编译、共享契约与独立回环测试摘录。假上游使用动态本机端口。
+requests 12/12
+replies 65/65
+PASS bearerAuth JWT, 200/402/429, external AgentReply
+ok 1 - llama validates real wire format and isolates role context
+ok 2 - ollama validates real wire format and isolates role context
+ok 3 - invalid +50 then valid retries once and charges one RPM slot
+ok 4 - repeated +50 returns only a safe template
+ok 5 - broken envelope returns only a safe template
+ok 6 - duplicate keys returns only a safe template
+ok 7 - wrong endpoint returns only a safe template
+ok 8 - redirect refused returns only a safe template
+ok 9 - disconnect returns only a safe template
+ok 10 - timeout returns only a safe template
+ok 11 - oversize returns only a safe template
+ok 12 - offline returns only a safe template
+ok 13 - reject missing, bad, expired and foreign session before upstream
+ok 14 - schema and business input limits before upstream
+ok 15 - simulated entitlement denied returns 402
+ok 16 - concurrent duplicate blocked, cancellation closes upstream and releases the slot
+ok 17 - production AppModule cannot use lab identity or opt into test assembly
+ok 18 - launch file, isolated JWT, private traces, marker shutdown and token removal
+# tests 18
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 3812.8241
+
+真实模型依次启动，使用合成角色和事实，回环 Nest POST /api/v1/agent/chat，包含 JWT 鉴权。
+回答结构及完整模型来源真实断言。动作、参数和关键词记录观察值，不把固定文案当断言。
+elapsedMs 是网关内部等待模型至解析完成的时间，不含模型进程启动、访问令牌发布或渲染。
+第一次 llama 在本轮由主 Agent 以 -ExpertCacheMiB 0 -TextOnly -Context 8192 启动。
+node tests/gateway-smoke.cjs --backend llama
+{"name":"memory","status":200,"backend":"llama","attempts":1,"outcome":"model","elapsedMs":8269,"valid":true,"action":"none","args":[],"mentionsFish":true}
+{"name":"trim","status":200,"backend":"llama","attempts":1,"outcome":"model","elapsedMs":2190,"valid":true,"action":"trim_sail","args":["main","50"]}
+{"name":"anchor","status":200,"backend":"llama","attempts":1,"outcome":"model","elapsedMs":1900,"valid":true,"action":"weigh_anchor","args":[]}
+node tests/gateway-smoke.cjs --backend ollama
+{"name":"memory","status":200,"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":6167,"valid":true,"action":"none","args":[],"mentionsFish":true}
+{"name":"trim","status":200,"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":785,"valid":true,"action":"trim_sail","args":["main","50"]}
+{"name":"anchor","status":200,"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":579,"valid":true,"action":"weigh_anchor","args":[]}
+
+人工复核启动器。单独启动 offline 测试进程，读取连接文件 ACL 仅有当前用户一条完全控制、无继承项。临时端口 HTTP 200，事件记录 outcome=offline、attempts=0。写入关闭标记后退出码 0，连接文件不存在。
+构建 dist 中未搜到 gateway-lab、WIR_SESSION_JWT、WIR_GATEWAY_URL、gateway.json、wir-lab 等测试标记。
+每个模型均只测 3 条短请求。没有接入实际账号或账本，没有使用真实个人数据、外部模型、云调用或付款，没有验证长期幂等与负载上限。
+
+兼容性复核。Node 20.19.5 同一 18 项断言全绿，0 跳过。A08-07 的 -BuildOnly 另用 Node 22 离线复建 162 个包，tsc 与回环健康检查 HTTP 200。

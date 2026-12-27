@@ -1,0 +1,35 @@
+A08-05 · 2026-12-26 · 台词与动作分离回归
+初始观察：先前游戏联调一次模型把 trim_sail ["main","50"] 放进 speech，action 为 none，未触发游戏动作。
+测试入口：server/tests/gateway.test.cjs 通过 Nest 回环连接临时假上游。
+新增：7B 原形态重复两次时为模板；空白、不可见字符、JSON、动作参数等整体拒绝；首次质量失败后第二次合法仅返回第二次提议。
+真实复核：仅在主 Agent 确认此前基准结束后，调用已经运行的 127.0.0.1:11434 qwen2.5-local:7b。
+合成身份：1675 年英格兰普通水手。输入“请把主帆调整到一半，保留百分之五十帆面。”
+{"status":200,"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":766,"valid":true,"speech":"遵命，船长。","action":"trim_sail","args":["main","50"]}
+这条输入与提示中的半帆范例相近。单次返回不代表其他命令成功率，真实游戏执行仍需玩家确认和业务系统检查。
+首轮 Node 22 为 22/23，三个新增业务测试通过，进程启动测试未在 5 秒内收到退出码。修订后分别断言 5 秒内撤回凭据以及 HTTP 连接收尾后的正常退出码，未改测试服务器逻辑或模型回复。
+Node 22 · npm run test:gateway
+requests 12/12
+replies 65/65
+ok 4 - structured speech from the 7B incident is never promoted to a command
+ok 5 - blank, invisible, embedded JSON and action fragments discard the whole proposal
+ok 6 - retry may return natural speech with an independent action, never the first proposal
+ok 23 - launch file, isolated JWT, private traces, marker shutdown and token removal
+# tests 23
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 17082.348
+Node 20 · npm run test:gateway
+requests 12/12
+replies 65/65
+ok 4 - structured speech from the 7B incident is never promoted to a command
+ok 5 - blank, invisible, embedded JSON and action fragments discard the whole proposal
+ok 6 - retry may return natural speech with an independent action, never the first proposal
+ok 23 - launch file, isolated JWT, private traces, marker shutdown and token removal
+# tests 23
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 14146.754

@@ -1,0 +1,42 @@
+Windows x64 IL2CPP / D3D11 · after X-WIR-Reply-Source · Unity 6000.0.80f1
+本轮有 Unity 后台导入/编译，时间仅用于记录负载影响。回放以 crew-start 的原始测试副本开局。
+
+35B
+warmup {"status":"ready","elapsedMs":32355}
+{"backend":"llama","attempts":1,"outcome":"model","elapsedMs":9242}
+{"backend":"llama","attempts":1,"outcome":"model","elapsedMs":5156}
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] PASS chat settled
+[Voyage] PASS proposal awaits confirmation
+[Voyage] PASS proposal alone did not change sail
+[Voyage] PASS confirm consumed once
+[Voyage] PASS confirmed half sail
+[Voyage] PASS dialogue and validated order persisted
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-model
+
+7B
+warmup {"status":"ready","elapsedMs":9330}
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":457}
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":435}
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] PASS chat settled
+[Voyage] PASS proposal awaits confirmation
+[Voyage] PASS proposal alone did not change sail
+[Voyage] PASS confirm consumed once
+[Voyage] PASS confirmed half sail
+[Voyage] PASS dialogue and validated order persisted
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-model

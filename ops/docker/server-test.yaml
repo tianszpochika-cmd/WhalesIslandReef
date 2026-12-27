@@ -1,0 +1,31 @@
+# 测试脚本分配独立项目名与随机口令。由 Docker 选择本机空闲端口。
+services:
+  db:
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    environment:
+      POSTGRES_USER: wir
+      POSTGRES_DB: wir_lab
+      POSTGRES_PASSWORD: ${WIR_LAB_SECRET:?run test-local-server.ps1}
+    ports:
+      - "127.0.0.1::5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "wir", "-d", "wir_lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  cache:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    environment:
+      REDISCLI_AUTH: ${WIR_LAB_SECRET:?run test-local-server.ps1}
+    command: ["sh", "-ec", 'exec redis-server --requirepass "$$REDISCLI_AUTH"']
+    ports:
+      - "127.0.0.1::6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata:

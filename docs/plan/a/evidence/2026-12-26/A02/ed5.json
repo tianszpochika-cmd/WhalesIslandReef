@@ -1,0 +1,172 @@
+[
+  {
+    "fullname": "Save.Tests.SaveSystemTests.ConflictAndLegacy_DoNotPickOrModifyEitherFile",
+    "result": "Passed",
+    "duration": "0.107098"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.HasSave_WithoutNewGame_IsFalse",
+    "result": "Passed",
+    "duration": "0.000909"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE players SET money=4294967796\")",
+    "result": "Passed",
+    "duration": "0.048032"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE players SET inventory_json='[]'\")",
+    "result": "Passed",
+    "duration": "0.053471"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE ships SET cargo_json='null'\")",
+    "result": "Passed",
+    "duration": "0.060976"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE crew_agents SET stats_json='{}'\")",
+    "result": "Passed",
+    "duration": "0.077784"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE crew_agents SET stats_json=json_set(stats_json,'$.affinity',999)\")",
+    "result": "Passed",
+    "duration": "0.078236"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE crew_agents SET stats_json=json_set(stats_json,'$.skills.Trading',9999999999)\")",
+    "result": "Passed",
+    "duration": "0.047330"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE crew_agents SET memory_json='{}'\")",
+    "result": "Passed",
+    "duration": "0.059049"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE crew_agents SET memory_json=json_set(memory_json,'$.extra','unknown')\")",
+    "result": "Passed",
+    "duration": "0.052055"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE crew_agents SET traits_json='[\\\"unknown\\\"]'\")",
+    "result": "Passed",
+    "duration": "0.043811"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"UPDATE crew_agents SET role='bogus'\")",
+    "result": "Passed",
+    "duration": "0.052815"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"DROP TABLE trait_defs\")",
+    "result": "Passed",
+    "duration": "0.046601"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.InvalidPayload_BlocksPreviewLoadAndReplacement(\"CREATE TABLE other_game (now TEXT)\")",
+    "result": "Passed",
+    "duration": "0.046612"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.LegacyMemoryAndMigration_RollBackThenUpgradeOnce",
+    "result": "Passed",
+    "duration": "0.082276"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.Memory_RejectsUnknownOrForeignSnapshotWithoutReset(\"version\",\"99\")",
+    "result": "Passed",
+    "duration": "0.022867"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.Memory_RejectsUnknownOrForeignSnapshotWithoutReset(\"crew_id\",\"'other'\")",
+    "result": "Passed",
+    "duration": "0.034019"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.Memory_ReopensTwiceWithExactFactsAndCrewMetadata",
+    "result": "Passed",
+    "duration": "0.056645"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.MissingEmptyCorruptAndFuture_AreDistinct",
+    "result": "Passed",
+    "duration": "0.051930"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.NewGame_CreatesPersistentSave",
+    "result": "Passed",
+    "duration": "0.018095"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.NewGame_FaultRestoresPreviousSnapshot(\"BEFORE INSERT ON players\")",
+    "result": "Passed",
+    "duration": "0.036196"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.NewGame_FaultRestoresPreviousSnapshot(\"AFTER INSERT ON ships\")",
+    "result": "Passed",
+    "duration": "0.036523"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.NewGame_FaultRestoresPreviousSnapshot(\"BEFORE INSERT ON crew_agents\")",
+    "result": "Passed",
+    "duration": "0.042007"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.NewGame_GeneratesExpectedInitialState",
+    "result": "Passed",
+    "duration": "0.022919"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.RecoveryCopy_IncludesCommittedWalAndCanBeReopened",
+    "result": "Passed",
+    "duration": "0.081550"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.Save_FaultDoesNotPublishPartialChanges",
+    "result": "Passed",
+    "duration": "0.035640"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.Save_RejectsStaleConfirmationAndBrokenReferences",
+    "result": "Passed",
+    "duration": "0.063139"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.Save_Then_Load_RestoresAllFields",
+    "result": "Passed",
+    "duration": "0.036679"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.SaveJson_RejectsAmbiguousOrDeepInput",
+    "result": "Passed",
+    "duration": "0.001360"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.SchemaOnlyUpgrade_PreservesMemory(True)",
+    "result": "Passed",
+    "duration": "0.080957"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.SchemaOnlyUpgrade_PreservesMemory(False)",
+    "result": "Passed",
+    "duration": "0.078775"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.SeedData_Category_Distribution_Is_8_8_4",
+    "result": "Passed",
+    "duration": "0.021593"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.SeedData_Counts_AreCorrect",
+    "result": "Passed",
+    "duration": "0.021076"
+  },
+  {
+    "fullname": "Save.Tests.SaveSystemTests.SeedData_Is_Idempotent",
+    "result": "Passed",
+    "duration": "0.023245"
+  }
+]

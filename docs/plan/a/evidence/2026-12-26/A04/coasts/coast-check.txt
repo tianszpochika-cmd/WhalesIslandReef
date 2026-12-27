@@ -1,0 +1,19 @@
+scene=Assets/Scenes/InitialHarbor.unity unity=6000.0.80f1 walkable=18 boat=1 camera=1 controller=1 sea=1 plank=1 markets=2
+plank fileID=540429183 same reference in walkable, outside islands
+santa_margarita root=TownIsland pivot=(0.000, 0.000, 3.450) deck=Center: (0.00, 0.39, -0.30), Extents: (13.00, 0.09, 1.70) ramp=Center: (0.00, 0.33, -2.50), Extents: (2.20, 0.16, 0.66) terrain=Center: (0.00, 1.47, -26.00), Extents: (36.00, 2.07, 24.00)
+renders=108 meshTriangles=497884 trunk/stone/pile/bollard=33 floors=Beach,DockDeck,ShoreRamp,Porch,BottomStep,TopStep
+pier start=(-0.860, 0.480, 1.210) end=(-0.860, 0.280, -4.500) roundTripSamples=178 maxStep=0.0277
+market start=(-0.860, 0.280, -4.500) end=(0.400, 0.280, -4.850) roundTripSamples=44 maxStep=0.0000
+warehouse start=(-0.860, 0.280, -4.500) end=(-4.700, 2.230, -13.630) roundTripSamples=396 maxStep=0.2724
+counter=PortMarket objectFileId=1411165909 origin=(2.100, 0.280, -4.850) service=(0.400, 0.280, -4.850) porch=(-4.700, 2.230, -13.630)
+cove_village root=VillageIsland pivot=(650.000, 0.000, 340.000) deck=Center: (650.00, 0.39, 336.25), Extents: (9.00, 0.09, 1.70) ramp=Center: (650.00, 0.33, 334.05), Extents: (2.20, 0.16, 0.66) terrain=Center: (650.00, 1.05, 315.55), Extents: (28.00, 1.68, 19.00)
+renders=129 meshTriangles=339346 trunk/stone/pile/bollard=34 floors=CoveBeach,VillageDeck,VillageRamp,Porch,BottomStep,TopStep
+pier start=(649.140, 0.480, 337.760) end=(649.140, 0.280, 332.050) roundTripSamples=178 maxStep=0.0271
+market start=(649.140, 0.280, 332.050) end=(650.400, 0.280, 331.700) roundTripSamples=44 maxStep=0.0000
+warehouse start=(649.140, 0.280, 332.050) end=(644.694, 1.270, 326.938) roundTripSamples=284 maxStep=0.1200
+counter=VillageMarket objectFileId=1857569235 origin=(652.100, 0.280, 331.700) service=(650.400, 0.280, 331.700) porch=(644.694, 1.270, 326.938)
+reef_islet root=ReefIsland pivot=(255.000, 0.000, 460.000) deck=Center: (255.00, 0.39, 456.25), Extents: (5.00, 0.09, 1.70) ramp=Center: (255.00, 0.33, 454.05), Extents: (2.20, 0.16, 0.66) terrain=Center: (255.00, 1.18, 441.55), Extents: (18.00, 1.81, 13.00)
+renders=93 meshTriangles=241292 trunk/stone/pile/bollard=30 floors=ReefBeach,ReefDeck,ReefRamp
+pier start=(254.140, 0.480, 457.760) end=(254.140, 0.280, 452.050) roundTripSamples=178 maxStep=0.0271
+gather start=(254.140, 0.280, 452.050) end=(255.900, 0.628, 446.400) roundTripSamples=186 maxStep=0.0162
+ReefGatherPoint=(255.900, 0.628, 446.400)

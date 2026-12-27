@@ -1,0 +1,142 @@
+{
+  "group": "report",
+  "python": "3.10.11",
+  "result": "passed",
+  "started": "2026-12-27T09:56:41.019799+00:00",
+  "git": "git version 2.46.2.windows.1",
+  "head": "ff065e72e2536cefb62562ba7627dd3567fd3c66",
+  "projectUnity": "6000.0.80f1",
+  "passed": 627,
+  "required": 627,
+  "original": 7,
+  "testStarted": "2026-12-27 09:53:46Z",
+  "durationSeconds": "46.256288",
+  "ended": "2026-12-27T09:56:41.818774+00:00"
+}
+
+{
+  "group": "core",
+  "python": "3.10.11",
+  "result": "passed",
+  "started": "2026-12-27T09:55:45.824105+00:00",
+  "git": "git version 2.46.2.windows.1",
+  "head": "ff065e72e2536cefb62562ba7627dd3567fd3c66",
+  "projectUnity": "6000.0.80f1",
+  "dotnet": "9.0.304",
+  "tests": 17,
+  "mockAffinity": [
+    0,
+    1
+  ],
+  "ended": "2026-12-27T09:55:50.818749+00:00"
+}
+
+{
+  "group": "contract",
+  "python": "3.10.11",
+  "result": "passed",
+  "started": "2026-12-27T09:55:50.940407+00:00",
+  "git": "git version 2.46.2.windows.1",
+  "head": "ff065e72e2536cefb62562ba7627dd3567fd3c66",
+  "projectUnity": "6000.0.80f1",
+  "ended": "2026-12-27T09:55:53.157651+00:00"
+}
+
+equipment
+
+已用时间 00:00:02.13
+Checks 374
+
+armory
+
+build 已用时间 00:00:02.18
+run Checks 98
+
+prize
+
+build 已用时间 00:00:02.19
+run Checks 125
+
+hull-host
+
+已用时间 00:00:02.59
+Host checks passed 84
+
+hull-ledger
+
+已用时间 00:00:02.46
+Checks passed 66
+
+yardledger
+
+已用时间 00:00:02.76
+Checks passed 93
+
+checkpoints
+
+19 / 19 read + negative control
+
+earnings
+
+已用时间 00:00:02.24
+PURCHASED after 10 voyages. Final 17
+Verified boundary cases 24
+Isolated before.db and after.db verified
+Verified boundary cases 24
+Archived eleven-voyage boundary suite verified
+
+interop
+
+build-mono OK
+build-dotnet 已用时间 00:00:02.67
+mono-reject ﻿PASS rejected 9 copied negative controls unchanged
+net-reject PASS rejected 9 copied negative controls unchanged
+write ﻿PASS two cross-runtime saves, delivery and all cold reads
+read PASS all three files returned to originating runtime
+write PASS two cross-runtime saves, delivery and all cold reads
+read ﻿PASS all three files returned to originating runtime
+Both directions passed, originals preserved
+
+tale
+
+Passed 33/33 isolated tests
+
+launcher
+
+test_direct_offline_replay_does_not_request_a_model (__main__.LocalTalesLauncherTests) ... ok
+test_malformed_trade_fixture_never_starts_a_player (__main__.LocalTalesLauncherTests) ... ok
+test_missing_replay_gateway_never_becomes_a_success (__main__.LocalTalesLauncherTests) ... ok
+test_offline_never_inherits_opt_in_or_identity (__main__.LocalTalesLauncherTests) ... ok
+test_other_apps_are_not_launched (__main__.LocalTalesLauncherTests) ... ok
+test_preload_fails_closed (__main__.LocalTalesLauncherTests) ... ok
+test_preload_uses_no_prompt_or_identity (__main__.LocalTalesLauncherTests) ... ok
+test_preview_requires_successful_local_assembly (__main__.LocalTalesLauncherTests) ... ok
+test_tale_flag_alone_is_rejected (__main__.LocalTalesLauncherTests) ... ok
+test_tale_replay_is_explicit_and_scoped_to_fixture (__main__.LocalTalesLauncherTests) ... ok
+test_unmarked_player_is_rejected (__main__.LocalTalesLauncherTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.449s
+
+OK
+
+Battery trial twice matched prior byte for byte. SHA256 4cdf980276bb21b22b504e69b06d76bb550a13832da593430bdbb1e59bb91cbf
+
+links 14 tables 3 examples 14 single-item combinations 14641 SHA256 bd37f3770db1a9ff9436b60b112c32f05cb1a6911cbc5bf93533565ab20c8692
+
+
+sloop pump z=-0.370 sweep 341 positions, closest (17.0, 'fork1', 'tiller'), min projection gap 0.000 mm
+projection overlaps (degrees, part, Z span in mm) [(17.0, 'fork1', 0.305)]
+sloop pump z=-0.400 sweep 341 positions, closest (17.0, 'fork1', 'tiller'), min projection gap 28.684 mm
+continuous projection lower bound 27.452 mm (subtract arc travel 1.232 mm)
+lever vs tiller >= 94.76 mm
+piston vs tiller >= 37.54 mm
+lever vs lamp >= 48.49 mm
+outlet vs aft rail top >= 134.50 mm
+elbow vs rail back >= 184.00 mm
+fishing pump vs steering handle, 701 positions, continuous projection >= 144.16 mm
+fishing lever above handle >= 241.24 mm
+PASS
+
+
+tsc --noEmit exit 0. Server sources, lock and project matched the isolated server.

@@ -1,0 +1,9 @@
+control old load=OK tick=128741 count=1 state=Ready
+control new preview=Ready count=1 phase=Returned originalStart=1196 oldArrival=
+control observe=Returned wage=Ready refuse=Ready hire=Unpaid F5=ok staleExit=False originalUnchanged=False
+new-hand old load=OK tick=128741 count=2 state=Ready
+new-hand new preview=Ready count=2 phase=Returned originalStart=1196 oldArrival=
+new-hand observe=SaveFailed wage=MissingReturn refuse=MissingReturn hire=Unpaid F5=InvalidOperationException staleExit=False originalUnchanged=True
+empty old load=OK tick=2700 count=0 state=Ready
+empty new preview=Ready count=0 phase=Returned originalStart=1047 oldArrival=
+empty observe=Returned wage=NoCrew refuse=NoCrew hire=Unpaid F5=ok staleExit=False originalUnchanged=False

@@ -9,7 +9,7 @@
 // ============================================================
 
 using System.Collections.Generic;
-using Whalebone.Agent;
+using Whalebone.Systems.Crew;
 
 namespace Whalebone.Systems.Save
 {
@@ -18,28 +18,29 @@ namespace Whalebone.Systems.Save
     /// </summary>
     public static class GameState
     {
+        internal static string Revision { get; set; }
         public static PlayerState CurrentPlayer;
         public static ShipState CurrentShip;
 
-        /// <summary>当前船上的船员 Agent 列表（AgentCore.CrewAgent）。</summary>
-        public static readonly List<CrewAgent> CrewAgents = new List<CrewAgent>();
+        /// <summary>上一次提交或完整读回的航行状态。新游戏及无此字段的旧档为空。</summary>
+        public static VoyageSnapshot Voyage { get; internal set; }
 
-        /// <summary>
-        /// 船员特质引用表：crewId → TraitId[]。
-        /// AgentCore 的 PersonaDefinition.Traits 目前是"显示名"列表（List&lt;string&gt;），
-        /// 而 DATA_MODELS §3 要求 crew_agents.traits_json 存 TraitId 引用。
-        /// 在 AgentCore 扩展完成前，由存档域在此维护 id 映射（P2 特质系统接手时迁移）。
-        /// </summary>
-        public static readonly Dictionary<string, List<string>> CrewAgentTraitIds =
-            new Dictionary<string, List<string>>();
+        private static readonly List<CrewMember> Members = new List<CrewMember>();
 
-        /// <summary>清空内存状态（NewGame / Load 前调用；不触碰数据库）。</summary>
+        /// <summary>当前船员只读视图，运行时行为经船员系统裁决。</summary>
+        public static IReadOnlyList<CrewMember> CrewAgents { get; } = Members.AsReadOnly();
+
+        internal static void PublishCrew(IEnumerable<CrewMember> crew) => Members.AddRange(crew);
+
+        /// <summary>切换世界时立即停止旧船员的在途会话，不触碰数据库。</summary>
         public static void Reset()
         {
+            foreach (var member in Members) member.Retire();
+            Members.Clear();
+            Revision = null;
+            Voyage = null;
             CurrentPlayer = null;
             CurrentShip = null;
-            CrewAgents.Clear();
-            CrewAgentTraitIds.Clear();
         }
     }
 }

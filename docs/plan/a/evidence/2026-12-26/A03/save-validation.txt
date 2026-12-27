@@ -1,0 +1,83 @@
+A02-06 / A02-07 / A02-10 / A03-06  2026-12-26  master ff065e72 + 当日工作区
+独立副本。使用 .NET SDK 9.0.304，C# 9，UNITY_5_3_OR_NEWER，项目 sqlite3.dll，Unity 6000.0.80f1 自带 nunit.framework.dll。
+在仓库外直接调用每个测试方法和 TestCase，并逐例运行 SetUp / TearDown。Application.persistentDataPath 替身一旦被调用即抛异常，所有 DB 均位于临时目录。
+复测以 game/Assets/Tests/EditMode/SaveSystemTests.cs 中新增三个方法及各组参数为准。此处为同源独立 .NET 运行结果，实际 Unity、跨进程重开另验。
+
+输入保护收紧前，先运行已有的 19 个测试，再在新建的独立档里逐条注入合成异常。额外的重复版本探针因字段不全原本就拒绝，另用解析器测试隔离检查重复键。
+passed=19/19
+UPDATE players SET money=4294967796: Ready load=True
+UPDATE players SET inventory_json='[]': Ready load=True
+UPDATE ships SET cargo_json='null': Ready load=True
+UPDATE crew_agents SET stats_json='{}': Ready load=True
+UPDATE crew_agents SET stats_json=json_set(stats_json,'$.affinity',999): Ready load=True
+UPDATE crew_agents SET memory_json='{}': Ready load=True
+UPDATE crew_agents SET memory_json='{"version":99,"version":1,"summary":"","events":[]}': Corrupt load=False
+UPDATE crew_agents SET stats_json=json_set(stats_json,'$.skills.Trading',9999999999): Ready load=True
+UPDATE crew_agents SET traits_json='["unknown"]': Ready load=True
+UPDATE crew_agents SET role='bogus': Ready load=True
+UPDATE crew_agents SET memory_json=json_set(memory_json,'$.extra','unknown'): Ready load=True
+DROP TABLE trait_defs: Ready load=True
+CREATE TABLE other_game (now TEXT): Ready load=True
+
+修复初轮 18/19。Memory_ReopensTwiceWithExactFactsAndCrewMetadata 使用未登记的 esp。按 DATA_MODELS §6 修正为 spa 后复测。
+输入保护收紧后。旧 19 + 12 组非法载荷 + 1 组解析器歧义与深度 + 2 组仅迁移保留记忆。
+OK HasSave_WithoutNewGame_IsFalse 
+OK NewGame_CreatesPersistentSave 
+OK NewGame_GeneratesExpectedInitialState 
+OK Save_Then_Load_RestoresAllFields 
+OK SeedData_Counts_AreCorrect 
+OK SeedData_Category_Distribution_Is_8_8_4 
+OK SeedData_Is_Idempotent 
+OK NewGame_FaultRestoresPreviousSnapshot BEFORE INSERT ON players
+OK NewGame_FaultRestoresPreviousSnapshot AFTER INSERT ON ships
+OK NewGame_FaultRestoresPreviousSnapshot BEFORE INSERT ON crew_agents
+OK Save_RejectsStaleConfirmationAndBrokenReferences 
+OK Save_FaultDoesNotPublishPartialChanges 
+OK ConflictAndLegacy_DoNotPickOrModifyEitherFile 
+OK MissingEmptyCorruptAndFuture_AreDistinct 
+OK RecoveryCopy_IncludesCommittedWalAndCanBeReopened 
+OK LegacyMemoryAndMigration_RollBackThenUpgradeOnce 
+OK Memory_ReopensTwiceWithExactFactsAndCrewMetadata 
+OK Memory_RejectsUnknownOrForeignSnapshotWithoutReset version 99
+OK Memory_RejectsUnknownOrForeignSnapshotWithoutReset crew_id 'other'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE players SET money=4294967796
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE players SET inventory_json='[]'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE ships SET cargo_json='null'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET stats_json='{}'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET stats_json=json_set(stats_json,'$.affinity',999)
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET stats_json=json_set(stats_json,'$.skills.Trading',9999999999)
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET memory_json='{}'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET memory_json=json_set(memory_json,'$.extra','unknown')
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET traits_json='["unknown"]'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement UPDATE crew_agents SET role='bogus'
+OK InvalidPayload_BlocksPreviewLoadAndReplacement DROP TABLE trait_defs
+OK InvalidPayload_BlocksPreviewLoadAndReplacement CREATE TABLE other_game (now TEXT)
+OK SaveJson_RejectsAmbiguousOrDeepInput 
+OK SchemaOnlyUpgrade_PreservesMemory True
+OK SchemaOnlyUpgrade_PreservesMemory False
+passed=34/34
+UPDATE players SET money=4294967796: Corrupt load=False
+UPDATE players SET inventory_json='[]': Corrupt load=False
+UPDATE ships SET cargo_json='null': Corrupt load=False
+UPDATE crew_agents SET stats_json='{}': Corrupt load=False
+UPDATE crew_agents SET stats_json=json_set(stats_json,'$.affinity',999): Corrupt load=False
+UPDATE crew_agents SET memory_json='{}': Corrupt load=False
+UPDATE crew_agents SET memory_json='{"version":99,"version":1,"summary":"","events":[]}': Corrupt load=False
+UPDATE crew_agents SET stats_json=json_set(stats_json,'$.skills.Trading',9999999999): Corrupt load=False
+UPDATE crew_agents SET traits_json='["unknown"]': Corrupt load=False
+UPDATE crew_agents SET role='bogus': Corrupt load=False
+UPDATE crew_agents SET memory_json=json_set(memory_json,'$.extra','unknown'): Corrupt load=False
+DROP TABLE trait_defs: Corrupt load=False
+CREATE TABLE other_game (now TEXT): Corrupt load=False
+
+独立进程复核（.NET 9，沿用上方隔离路径和 sqlite3.dll，所有数据均合成）。
+P0 仅从 git archive ff065e72 提取 game/AgentCore 和 Systems/Save 的旧版源码编译，在新目录建档、改玩家金额和老水手士气、保存、退出。
+P1 以新版读取 v1，验证旧档预览未改字节、名字和数值还原，单独升级种子再读，给甲录入 9 轮与承诺，新增西班牙瞭望员乙并写另一事件。
+P2 独立启动后验证第 9 轮待摘要批次完整，补第 10 轮触发摘要并保存。
+P3 再启动后验证摘要保留首轮事实、未摘要批次为空，再保存。P4 重开仅验证。
+P1–4 逐次断言预览与读取前后数据库字节一致，甲乙各且仅各有一个事件，记忆无交叉，乙的 spa / lookout 如实恢复，旧金额与士气不变。每步都启动新进程，未运行 Unity 游戏客户端。
+P0 legacy writer pid=28760 money=717 morale=86
+P1 pid=25508 status=Ready records=2 turns=9 events=1+1 read_unchanged=true memories_and_roles_isolated=true
+P2 pid=28564 status=Ready records=2 turns=10 events=1+1 read_unchanged=true memories_and_roles_isolated=true
+P3 pid=39600 status=Ready records=2 turns=10 events=1+1 read_unchanged=true memories_and_roles_isolated=true
+P4 pid=42488 status=Ready records=2 turns=10 events=1+1 read_unchanged=true memories_and_roles_isolated=true

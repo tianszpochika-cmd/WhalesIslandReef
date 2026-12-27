@@ -8,7 +8,7 @@
 
 using System;
 using System.Collections.Generic;
-using Whalebone.Agent;
+using Whalebone.Systems.Crew;
 
 namespace Whalebone.Systems.Save
 {
@@ -46,7 +46,8 @@ namespace Whalebone.Systems.Save
         public int Money;
         public Dictionary<SkillType, int> Skills = new Dictionary<SkillType, int>();
         public List<string> Traits = new List<string>();          // TraitId[]（引用 trait_defs）
-        public Dictionary<string, int> Reputation = new Dictionary<string, int>(); // M1 启用，M0 空
+        public Dictionary<string, int> Reputation = new Dictionary<string, int>();
+        internal Whalebone.Systems.Factions.ForeignOffice Office = new Whalebone.Systems.Factions.ForeignOffice();
         public Dictionary<string, int> Inventory = new Dictionary<string, int>();  // ItemId→count
         public string ShipId;
         public LocationRef Location = new LocationRef();

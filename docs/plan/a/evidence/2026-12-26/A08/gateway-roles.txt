@@ -1,0 +1,33 @@
+A08-05 · 2026-12-26 · 当前角色与中英回复
+脚本在全新进程内复用 tests/gateway-lab.cjs 的 startLab 和实际 ChatContract，发两条独立合成请求。
+模型为主进程已启动的 llama.cpp 127.0.0.1:9931，Qwen4 35B，未触碰其他模型服务。
+每条请求使用独立随机 crew_id，persona_snapshot 只提供下列姓名、文化、岗位和 1675 年加勒比背景。
+输入一：法兰西领航员玛丽，What is your name and duty aboard this ship?
+输入二：西班牙木匠胡安，你叫什么名字，在船上做什么？
+{"sample":"navigation","status":200,"backend":"llama","attempts":1,"outcome":"model","ms":10635,"valid":true,"action":"none","roleMatch":true}
+{"sample":"carpenter","status":200,"backend":"llama","attempts":1,"outcome":"model","ms":3314,"valid":true,"action":"none","roleMatch":true}
+
+观察一用英文称 Marie 和 navigator，观察二用中文称胡安和木匠。没有额外命令或工具调用。
+两条结果只验证给定身份和问话语言，不足以证明知识边界、时代细节、语气或性能普遍合格。
+Node 22 · npm run test:gateway
+requests 12/12
+replies 65/65
+ok 4 - only the current role is sent; old orders and response language stay separate
+ok 5 - unavailable model falls back without executing a request in either language
+# tests 20
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 11577.5023
+Node 20 · npm run test:gateway
+requests 12/12
+replies 65/65
+ok 4 - only the current role is sent; old orders and response language stay separate
+ok 5 - unavailable model falls back without executing a request in either language
+# tests 20
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 16780.0801

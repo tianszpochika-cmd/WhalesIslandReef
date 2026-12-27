@@ -1,0 +1,125 @@
+before
+[Audio] START dry sampleRate=48000 frames=1024 buffers=4
+[Audio] PASS scene MainMenu
+[Audio] PASS MainMenu single listener and persistent HarborAudio
+[Audio] PASS nine channels + five loop references
+[Audio] LOOP Music music_harbor_wake channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Sea sea_wash_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Wind wind_rigging_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Rain rain_deck_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Harbor harbor_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] WINDOW menu master=1.000 dsp=7.808 blocks=67 listenerRms=0.0126996 mixPeak=0.0151947 Music=0.54399/0.015195/1 Sea=0.00000/0.000000/1 Wind=0.00000/0.000000/1 Rain=0.00000/0.000000/1 Harbor=0.00000/0.000000/1 Interface=0.80000/0.000000/0 Vessel=0.80000/0.000000/0 Footsteps=0.80000/0.000000/0 Thunder=0.80000/0.000000/0
+[Audio] PASS music and four beds advance
+[Audio] CUE Interface ui_click
+[Audio] WINDOW settings_click master=1.000 dsp=8.000 blocks=76 listenerRms=0.0279637 mixPeak=0.1253012 Music=0.54400/0.088848/1 Sea=0.00000/0.000000/1 Wind=0.00000/0.000000/1 Rain=0.00000/0.000000/1 Harbor=0.00000/0.000000/1 Interface=0.80000/0.082477/1 Vessel=0.80000/0.000000/0 Footsteps=0.80000/0.000000/0 Thunder=0.80000/0.000000/0
+[Audio] PASS button plays UI source
+[Audio] WINDOW effects_only master=0.380 dsp=9.856 blocks=163 listenerRms=0.0000005 mixPeak=0.0000020 Music=0.00001/0.000002/1 Sea=0.00000/0.000000/1 Wind=0.00000/0.000000/1 Rain=0.00000/0.000000/1 Harbor=0.00000/0.000000/1 Interface=1.00000/0.000000/0 Vessel=1.00000/0.000000/0 Footsteps=1.00000/0.000000/0 Thunder=1.00000/0.000000/0
+[Audio] FAIL music off / SFX on
+
+dry
+[Audio] START dry sampleRate=48000 frames=1024 buffers=4
+[Audio] PASS scene MainMenu
+[Audio] PASS MainMenu single listener and persistent HarborAudio
+[Audio] SCENE MainMenu bus=8918 listener=-162
+[Audio] PASS nine channels + five loop references
+[Audio] LOOP Music music_harbor_wake channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Sea sea_wash_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Wind wind_rigging_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Rain rain_deck_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Harbor harbor_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] PASS music and four beds advance
+[Audio] CUE Interface ui_click
+[Audio] PASS button plays UI source
+[Audio] PASS music off / SFX on
+[Audio] PASS music on / SFX off
+[Audio] PASS master zero preserves music clock
+[Audio] PASS audio output data available
+[Audio] CUE Interface ui_click
+[Audio] CUE Interface ui_click
+[Audio] CUE Interface ui_click
+[Audio] PASS scene InitialHarbor
+[Audio] PASS InitialHarbor single listener and persistent HarborAudio
+[Audio] SCENE InitialHarbor bus=8918 listener=10204
+[Audio] PASS nine channels + five loop references
+[Audio] LOOP Music music_harbor_wake channels=2 state=Loaded position=435200 playing=True
+[Audio] LOOP Sea sea_wash_loop channels=2 state=Loaded position=435200 playing=True
+[Audio] LOOP Wind wind_rigging_loop channels=2 state=Loaded position=435200 playing=True
+[Audio] LOOP Rain rain_deck_loop channels=2 state=Loaded position=435200 playing=True
+[Audio] LOOP Harbor harbor_loop channels=2 state=Loaded position=435200 playing=True
+[Audio] PASS clear harbor layers
+[Audio] PASS paused world gain 18 percent
+[Audio] CUE Interface ui_click
+[Audio] PASS resume restores world gain
+[Audio] CUE Footsteps step_plank_01
+[Audio] CUE Footsteps step_plank_02
+[Audio] CUE Footsteps step_plank_03
+[Audio] CUE Footsteps step_plank_01
+[Audio] CUE Footsteps step_plank_02
+[Audio] CUE Footsteps step_plank_03
+[Audio] CUE Footsteps step_plank_01
+[Audio] CUE Vessel hull_creak
+[Audio] CUE Footsteps step_plank_02
+[Audio] PASS wooden footfalls play
+[Audio] PASS at helm
+[Audio] CUE Vessel sail_snap
+[Audio] PASS sail raised
+[Audio] CUE Vessel rope_pull
+[Audio] PASS sail reduced
+[Audio] CUE Vessel anchor_weigh
+[Audio] PASS weigh anchor
+[Audio] CUE Vessel anchor_drop
+[Audio] PASS drop anchor
+[Audio] CUE Vessel anchor_weigh
+[Audio] PASS saved at helm
+[Audio] CUE Interface ui_click
+[Audio] PASS scene MainMenu
+[Audio] PASS MainMenu single listener and persistent HarborAudio
+[Audio] SCENE MainMenu bus=8918 listener=-1556
+[Audio] PASS nine channels + five loop references
+[Audio] LOOP Music music_harbor_wake channels=2 state=Loaded position=1256448 playing=True
+[Audio] LOOP Sea sea_wash_loop channels=2 state=Loaded position=296448 playing=True
+[Audio] LOOP Wind wind_rigging_loop channels=2 state=Loaded position=392448 playing=True
+[Audio] LOOP Rain rain_deck_loop channels=2 state=Loaded position=536448 playing=True
+[Audio] LOOP Harbor harbor_loop channels=2 state=Loaded position=200448 playing=True
+[Audio] PASS return clears world cues
+[Audio] PASS no Unity errors
+[Audio] DONE dry
+
+rain
+[Audio] START rain sampleRate=48000 frames=1024 buffers=4
+[Audio] PASS scene MainMenu
+[Audio] PASS MainMenu single listener and persistent HarborAudio
+[Audio] SCENE MainMenu bus=8918 listener=-162
+[Audio] PASS nine channels + five loop references
+[Audio] LOOP Music music_harbor_wake channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Sea sea_wash_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Wind wind_rigging_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Rain rain_deck_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] LOOP Harbor harbor_loop channels=2 state=Loaded position=7168 playing=True
+[Audio] PASS music and four beds advance
+[Audio] PASS stored mixer levels
+[Audio] CUE Interface ui_click
+[Audio] PASS scene InitialHarbor
+[Audio] PASS InitialHarbor single listener and persistent HarborAudio
+[Audio] SCENE InitialHarbor bus=8918 listener=10204
+[Audio] PASS nine channels + five loop references
+[Audio] LOOP Music music_harbor_wake channels=2 state=Loaded position=95232 playing=True
+[Audio] LOOP Sea sea_wash_loop channels=2 state=Loaded position=95232 playing=True
+[Audio] LOOP Wind wind_rigging_loop channels=2 state=Loaded position=95232 playing=True
+[Audio] LOOP Rain rain_deck_loop channels=2 state=Loaded position=95232 playing=True
+[Audio] LOOP Harbor harbor_loop channels=2 state=Loaded position=95232 playing=True
+[Audio] PASS synthetic rainy voyage loaded
+[Audio] PASS no anchor replay + rain and wind activated
+[Audio] CUE Vessel hull_creak
+[Audio] CUE Thunder thunder
+[Audio] PASS weather thunder and timed hull creak
+[Audio] PASS no Unity errors
+[Audio] DONE rain
+
+SHA-256
+Assets/Scripts/Gameplay/HarborAudio.cs 814286e4f102b45d6e77b4585a45c23c7c5731073f3988d20a123e2ee00f3b1e
+Assets/Prefabs/Audio/HarborAudio.prefab a93820f937bfd0a1c4edb159ee3bbeb7b3eedd34c498f698077ab07138390513
+Assets/Scenes/MainMenu.unity 1937634ef775f55b5e6e4686fbfc4580cae6177ec9515ef70e801d64ca97ca11
+Assets/Scenes/InitialHarbor.unity dfdda78fb8612fd8021748582b1926d5400afa6233e74151d99dfde9f65e16b0
+Assets/Scripts/Gameplay/HarborWalker.cs 64f13c2060c696dcdb34b9a096e02837135c4aa48db679d5699d07eb78487e72
+Assets/Scripts/Gameplay/HarborVoyage.cs 675914ff2fc2736b2dbbd24ca25574e37b0229a6fb575c72aaa03c33c288a2d2

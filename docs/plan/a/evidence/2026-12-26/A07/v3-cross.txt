@@ -1,0 +1,40 @@
+---- Smoke.exe seed
+PASS real Persist transaction
+v3 ready
+---- Old.exe read only
+PASS unmodified v2 Preview=NewerVersion, Load=false, NewGame rejected, unchanged bytes
+---- Smoke.exe reopen
+PASS read full committed save
+PASS receipt -139
+PASS idempotent replay
+PASS two members with separate events
+PASS clock, actor, sail, anchored, cargo and mass
+PASS single receipt, 361 + 6132 + 7 = 6500
+PASS plain Save preserves journal
+---- Smoke.exe reopen
+PASS read full committed save
+PASS receipt -139
+PASS idempotent replay
+PASS two members with separate events
+PASS clock, actor, sail, anchored, cargo and mass
+PASS single receipt, 361 + 6132 + 7 = 6500
+PASS plain Save preserves journal
+---- Smoke.exe race-base
+PASS read full committed save
+PASS prepared
+PASS barrier
+CAS Committed
+Retry Replay
+PASS read full committed save
+PASS prepared
+PASS barrier
+CAS Conflict
+Retry Replay
+---- Smoke.exe race-check
+PASS read full committed save
+PASS one committed race receipt
+PASS two members with separate events
+PASS clock, actor, sail, anchored, cargo and mass
+PASS single receipt, 361 + 6132 + 7 = 6500
+PASS plain Save preserves journal
+ALL COLD CHECKS PASSED

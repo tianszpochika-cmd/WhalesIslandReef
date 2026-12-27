@@ -1,0 +1,135 @@
+crew-start
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS out of range
+[Voyage] PASS ready at helm
+[Voyage] PASS one active body
+[Voyage] PASS veteran binding
+[Voyage] PASS other people unchanged
+[Voyage] PASS torch hand unchanged
+[Voyage] PASS crew open
+[Voyage] PASS veteran portrait assigned
+[Voyage] PASS actual posting
+[Voyage] PASS blank send disabled
+[Voyage] PASS focus blocks controls
+[Voyage] PASS pledge visible
+[Voyage] PASS duplicate pledge ignored
+[Voyage] PASS unauthorized steer
+[Voyage] PASS explicit handover
+[Voyage] PASS anchored steer rejected
+[Voyage] PASS already at anchor
+[Voyage] PASS typing did not raise sail
+[Voyage] PASS crew took helm and saved
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-start
+crew-faults
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Unauthorized
+[Voyage] PASS no state mutation Unauthorized
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Quota
+[Voyage] PASS no state mutation Quota
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Throttled
+[Voyage] PASS no state mutation Throttled
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Unreachable
+[Voyage] PASS no state mutation Unreachable
+[Voyage] PASS chat settled
+[Voyage] PASS rejected InvalidReply
+[Voyage] PASS no state mutation InvalidReply
+[Voyage] PASS chat settled
+[Voyage] PASS rejected Template
+[Voyage] PASS no state mutation Template
+[Voyage] PASS waiting lock
+[Voyage] PASS pause during wait
+[Voyage] PASS late reply discarded
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS no cross-scene mutation
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-faults
+crew-expired
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS expired credential rejected before transport
+[Voyage] PASS expired session leaves memory unchanged
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-expired
+crew-pair
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS load verified single crew
+[Voyage] PASS clean single-crew pledge before enrolment
+[Voyage] PASS saved roster and provisions before continue
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS two crew in the active ship
+[Voyage] PASS first pledge
+[Voyage] PASS second actor
+[Voyage] PASS other actor has no veteran portrait
+[Voyage] PASS previous actor hidden
+[Voyage] PASS pending actor replaced without credit
+[Voyage] PASS chat settled
+[Voyage] PASS second affinity only
+[Voyage] PASS second pledge
+[Voyage] PASS off-duty member cannot steer
+[Voyage] PASS return isolated
+[Voyage] PASS late and rejected orders left helm unchanged
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-pair
+crew-offline
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS offline fallback
+[Voyage] PASS template is not a completed turn
+[Voyage] PASS offline delegated rudder
+[Voyage] PASS captain regained control
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-offline
+crew-veteran-ollama
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] PASS chat settled
+[Voyage] PASS proposal awaits confirmation
+[Voyage] PASS proposal alone did not change sail
+[Voyage] PASS confirm consumed once
+[Voyage] PASS confirmed half sail
+[Voyage] PASS dialogue and validated order persisted
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-model
+warmup {"status":"ready","elapsedMs":4449}
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":567}
+{"backend":"ollama","attempts":1,"outcome":"model","elapsedMs":428}
+crew-veteran-llama
+[Voyage] PASS MainMenu state + single controller/input
+[Voyage] PASS InitialHarbor state + single controller/input
+[Voyage] PASS crew/pledge restored
+[Voyage] PASS pledge reappeared
+[Voyage] PASS chat settled
+[Voyage] PASS recall from dialogue
+[Voyage] PASS one reply added
+[Voyage] PASS chat settled
+[Voyage] PASS proposal awaits confirmation
+[Voyage] PASS proposal alone did not change sail
+[Voyage] PASS confirm consumed once
+[Voyage] PASS confirmed half sail
+[Voyage] PASS dialogue and validated order persisted
+[Voyage] PASS no Unity error
+[Voyage] DONE crew-model
+warmup {"status":"ready","elapsedMs":20917}
+{"backend":"llama","attempts":1,"outcome":"model","elapsedMs":3691}
+{"backend":"llama","attempts":1,"outcome":"model","elapsedMs":3242}

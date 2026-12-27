@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <DefineConstants>UNITY_5_3_OR_NEWER</DefineConstants>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NuGetAudit>false</NuGetAudit>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Scripts>../../../game/Assets/Scripts</Scripts>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="GameProbe.cs" />
+    <Compile Include="$(Scripts)/Agent/HarborGatewayClient.cs" />
+    <Compile Include="$(Scripts)/Agent/AgentCore/AgentModels.cs" />
+    <Compile Include="$(Scripts)/Agent/AgentCore/LLMClient.cs" />
+    <Compile Include="$(Scripts)/Systems/Crew/*.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 登录信息与游戏角色完全分离。可用邮箱或 Steam 关联，不保存明文密码和票据。
+model User {
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String?    @unique
+  passwordHash String?    @map("password_hash")
+  nickname     String
+  status       String
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  steamLink    SteamLink?
+  sessions     Session[]
+
+  // 旧账号升级后等级为空，发放配额由计费模块决定。
+  tier         String?
+  quota        Quota?        @relation(fields: [tier], references: [tier], onDelete: Restrict)
+  wallet       Wallet?
+  usageRecords UsageRecord[]
+
+  @@map("users")
+}
+
+model SteamLink {
+  userId      String @id @map("user_id") @db.Uuid
+  steamId     String @unique @map("steam_id")
+  displayName String @map("display_name")
+  user        User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@map("steam_links")
+}
+
+model Session {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, expiresAt])
+  @@map("sessions")
+}
+
+model Quota {
+  tier          String @id
+  rpmLimit      Int    @map("rpm_limit")
+  tpmLimit      Int    @map("tpm_limit")
+  dailyPoints   BigInt @map("daily_points")
+  monthlyPoints BigInt @map("monthly_points")
+  users         User[]
+
+  @@map("quotas")
+}
+
+model Wallet {
+  userId        String        @id @map("user_id") @db.Uuid
+  pointsBalance BigInt        @default(0) @map("points_balance")
+  version       Int           @default(0)
+  user          User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  transactions  Transaction[]
+
+  @@map("wallets")
+}
+
+enum TransactionType {
+  grant
+  purchase
+  consume
+  refund
+}
+
+model Transaction {
+  id        String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String          @map("user_id") @db.Uuid
+  type      TransactionType
+  // 有符号点数差额。与供应商 token 数分开记录。
+  points    BigInt
+  refId     String          @map("ref_id")
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  wallet    Wallet          @relation(fields: [userId], references: [userId], onDelete: Restrict)
+
+  @@unique([userId, type, refId])
+  @@index([userId, createdAt])
+  @@map("transactions")
+}
+
+enum UsageSource {
+  local
+  template
+  cloud
+}
+
+model UsageRecord {
+  id               String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId           String      @map("user_id") @db.Uuid
+  requestId        String      @map("request_id")
+  source           UsageSource
+  model            String
+  promptTokens     Int         @map("prompt_tokens")
+  completionTokens Int         @map("completion_tokens")
+  cacheHit         Boolean     @map("cache_hit")
+  latencyMs        Int         @map("latency_ms")
+  pointsDeducted   BigInt      @map("points_deducted")
+  createdAt        DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  user             User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, requestId])
+  @@index([userId, createdAt])
+  @@map("usage_records")
+}

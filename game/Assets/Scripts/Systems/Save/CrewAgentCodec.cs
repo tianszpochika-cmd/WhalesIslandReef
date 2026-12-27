@@ -1,23 +1,13 @@
-// ============================================================
-// CrewAgentCodec —— 船员 Agent <-> crew_agents 表行 的编解码
-//
-// 归属：2 船员系统（存档域负责序列化；数值裁决仍在船员系统内）
-// 对应表：crew_agents（DATA_MODELS §7）
-// M0 已知限制（记录在案，P2 解除）：
-//   - AgentMemory 内部状态（短期上下文/摘要/事件）为私有，M0 不做还原，
-//     Load 后以空记忆重建（memory_json 仅存骨架占位）；
-//   - traits_json 存 TraitId[]；AgentCore 的 Persona.Traits 存对应中文名（展示/LLM 用），
-//     两者由 GameState.CrewAgentTraitIds 桥接（见 GameState.cs 注释）。
-// ============================================================
-
+using System.Globalization;
+using System.IO;
 using System;
 using System.Collections.Generic;
-using Whalebone.Agent;
+using Whalebone.Systems.Crew;
 
 namespace Whalebone.Systems.Save
 {
     /// <summary>
-    /// CrewAgent 存档编解码（纯逻辑，无 Unity 依赖）。
+    /// 船员快照存档编解码（纯逻辑，无 Unity 依赖）。
     /// </summary>
     internal static class CrewAgentCodec
     {
@@ -29,130 +19,127 @@ namespace Whalebone.Systems.Save
 
         /// <summary>老水手（初始船员）固定名与岗位。</summary>
         public const string OldSailorName = "老水手";
-        public const string OldSailorPersonaRole = "普通水手";
 
-        /// <summary>把船员序列化为表行参数字典（与 crew_agents 列一一对应）。</summary>
-        public static Dictionary<string, object> ToRow(CrewAgent agent, List<string> traitIds)
+        /// <summary>只序列化同一时刻导出的船员快照。</summary>
+        internal static Dictionary<string, object> ToRow(CrewSnapshot member)
         {
-            var persona = agent.Persona ?? new PersonaDefinition(agent.DisplayName, "");
-            var stats = agent.Stats ?? new CrewStats(agent.Id);
-
-            var statsObj = new Dictionary<string, object>
+            var skills = new Dictionary<string, object>();
+            foreach (var pair in member.Skills) skills.Add(pair.Key.ToString(), pair.Value);
+            var stats = new Dictionary<string, object>
             {
-                ["morale"] = stats.Morale,
-                ["loyalty"] = stats.Loyalty,
-                ["health"] = stats.Health,
-                ["fatigue"] = stats.Fatigue,
-                ["affinity"] = stats.Affinity,
+                ["morale"] = member.Morale, ["loyalty"] = member.Loyalty, ["health"] = member.Health,
+                ["fatigue"] = member.Fatigue, ["affinity"] = member.Affinity, ["skills"] = skills
             };
-            var skillsObj = new Dictionary<string, object>();
-            foreach (var kv in stats.Skills) skillsObj[kv.Key.ToString()] = kv.Value;
-            statsObj["skills"] = skillsObj;
-
-            var personaObj = new Dictionary<string, object>
-            {
-                ["name"] = persona.Name,
-                ["role"] = persona.Role,
-                ["traits"] = ToList(persona.Traits),
-                ["constraints"] = ToList(persona.Constraints),
-                ["backstory"] = persona.Backstory ?? "",
-                ["speech_style"] = persona.SpeechStyle ?? "",
-            };
-
             return new Dictionary<string, object>
             {
-                ["id"] = agent.Id,
-                ["name"] = persona.Name,
-                ["role"] = RoleFor(),   // RoleId 存档列
-                ["culture"] = CultureFor(),
-                ["traits_json"] = SaveJson.Stringify(traitIds ?? new List<string>()),
-                ["stats_json"] = SaveJson.Stringify(statsObj),
-                ["persona_json"] = SaveJson.Stringify(personaObj),
-                ["memory_json"] = SaveJson.Stringify(new Dictionary<string, object>
-                {
-                    ["summary"] = "",
-                    ["events"] = new List<object>(),
-                }),
-                ["relations_json"] = SaveJson.Stringify(new Dictionary<string, object>()),
+                ["id"] = member.Id,
+                ["name"] = member.Name,
+                ["role"] = member.Role,
+                ["culture"] = member.Culture,
+                ["traits_json"] = SaveJson.Stringify(member.TraitIds),
+                ["stats_json"] = SaveJson.Stringify(stats),
+                ["persona_json"] = CrewDetails.Serialize(member),
+                ["memory_json"] = EncodeMemory(member.Memory),
+                ["relations_json"] = SaveJson.Stringify(member.Relations)
             };
         }
 
-        /// <summary>从表行还原 CrewAgent 与特质 id 引用。</summary>
-        public static CrewAgent FromRow(Dictionary<string, object> row)
+        /// <summary>存档域只解码字段，交给船员模型验证和恢复。</summary>
+        internal static CrewMember FromRow(Dictionary<string, object> row, bool allowLegacyMemory = false)
         {
-            var id = SaveJson.GetStr(row, "id", "");
-            var personaJson = SaveJson.ParseDict(SaveJson.GetStr(row, "persona_json", "{}"));
-            var statsJson = SaveJson.ParseDict(SaveJson.GetStr(row, "stats_json", "{}"));
-
-            var persona = new PersonaDefinition(
-                SaveJson.GetStr(personaJson, "name", "船员"),
-                SaveJson.GetStr(personaJson, "role", ""));
-            persona.Constraints.Clear();
-            persona.Constraints.AddRange(ReadStringList(personaJson, "constraints"));
-            persona.Traits.Clear();
-            persona.Traits.AddRange(ReadStringList(personaJson, "traits"));
-            persona.Backstory = SaveJson.GetStr(personaJson, "backstory", "");
-            persona.SpeechStyle = SaveJson.GetStr(personaJson, "speech_style", "");
-
-            var agent = new CrewAgent(id, persona, new InMemoryStore());
-            RestoreStats(agent.Stats, statsJson);
-            return agent;
+            var record = new CrewSnapshot
+            {
+                Id = SaveJson.RequiredString(row, "id"),
+                Name = SaveJson.RequiredString(row, "name"),
+                Role = SaveJson.RequiredString(row, "role"),
+                Culture = SaveJson.RequiredString(row, "culture"),
+                TraitIds = ReadTraitIds(row),
+                Memory = ReadMemory(SaveJson.RequiredString(row, "memory_json"), allowLegacyMemory)
+            };
+            CrewDetails.Read(record, SaveJson.RequiredString(row, "persona_json"));
+            ReadStats(record, SaveJson.ParseDict(SaveJson.RequiredString(row, "stats_json")));
+            foreach (var pair in SaveJson.ParseDict(SaveJson.RequiredString(row, "relations_json")))
+                record.Relations.Add(pair.Key, SaveJson.ReadInt(pair.Value));
+            return new CrewMember(record);
         }
 
-        /// <summary>从表行还原"特质 id 引用"（独立于 Agent 对象，由调用方存入 GameState）。</summary>
+        /// <summary>玩家与船员使用同一特质种子表，不能把未知引用当作空列表。</summary>
         public static List<string> ReadTraitIds(Dictionary<string, object> row)
         {
-            var list = new List<string>();
-            var parsed = SaveJson.ParseArray(SaveJson.GetStr(row, "traits_json", "[]"));
-            if (parsed != null)
-                foreach (var o in parsed) list.Add(Convert.ToString(o));
-            return list;
+            var ids = SaveJson.RequiredStrings(SaveJson.ParseArray(SaveJson.RequiredString(row, "traits_json")));
+            var seen = new HashSet<string>();
+            foreach (var id in ids)
+                if (!seen.Add(id) || TraitSeed.Find(id) == null) throw new InvalidDataException("未知或重复特质");
+            return ids;
         }
 
-        private static void RestoreStats(CrewStats stats, Dictionary<string, object> json)
+        internal static Dictionary<SkillType, int> ReadSkills(Dictionary<string, object> data)
         {
-            if (json == null || stats == null) return;
-            stats.Morale = SaveJson.GetFloat(json, "morale", stats.Morale);
-            stats.Loyalty = SaveJson.GetFloat(json, "loyalty", stats.Loyalty);
-            stats.Health = SaveJson.GetFloat(json, "health", stats.Health);
-            stats.Fatigue = SaveJson.GetFloat(json, "fatigue", stats.Fatigue);
-            stats.Affinity = SaveJson.GetFloat(json, "affinity", stats.Affinity);
-            if (json.TryGetValue("skills", out object s) && s is Dictionary<string, object> skills)
-            {
-                foreach (var kv in skills)
+            var skills = new Dictionary<SkillType, int>();
+            string[] names = Enum.GetNames(typeof(SkillType));
+            SaveJson.RequireFields(data, names);
+            foreach (var key in names)
+                skills.Add((SkillType)Enum.Parse(typeof(SkillType), key), SaveJson.GetInt(data, key));
+            return skills;
+        }
+
+        private static void ReadStats(CrewSnapshot stats, Dictionary<string, object> json)
+        {
+            SaveJson.RequireFields(json, "morale", "loyalty", "health", "fatigue", "affinity", "skills");
+            stats.Morale = SaveJson.GetFloat(json, "morale", 0, 100);
+            stats.Loyalty = SaveJson.GetFloat(json, "loyalty", 0, 100);
+            stats.Health = SaveJson.GetFloat(json, "health", 0, 100);
+            stats.Fatigue = SaveJson.GetFloat(json, "fatigue", 0, 100);
+            stats.Affinity = SaveJson.GetFloat(json, "affinity", -100, 100);
+            stats.Skills = ReadSkills(json["skills"] as Dictionary<string, object>
+                ?? throw new InvalidDataException("需要技能表"));
+        }
+
+        internal static string EncodeMemory(MemorySnapshot m)
+        {
+            var events = new List<object>();
+            foreach (var e in m.Events)
+                events.Add(new Dictionary<string, object>
                 {
-                    if (Enum.TryParse(kv.Key, true, out SkillType st) && kv.Value is long lv)
-                        stats.Skills[st] = (int)lv;
-                }
+                    ["utc"] = e.Time.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture),
+                    ["kind"] = e.Kind, ["text"] = e.Text, ["importance"] = e.Importance
+                });
+            return SaveJson.Stringify(new Dictionary<string, object>
+            {
+                ["version"] = m.Version, ["crew_id"] = m.CrewId, ["turn_count"] = m.TurnCount,
+                ["summary"] = m.Summary, ["recent"] = m.Recent, ["pending"] = m.Pending,
+                ["events"] = events
+            });
+        }
+
+        private static MemorySnapshot ReadMemory(string json, bool allowLegacy)
+        {
+            var data = SaveJson.ParseDict(json);
+            // v1 旧档只有空摘要和空事件。未知格式必须保留原档，不降级为空记忆。
+            if (allowLegacy && (data.Count == 0 || (data.Count == 2 && SaveJson.GetStr(data, "summary") == "" &&
+                data.TryGetValue("events", out var old) && old is List<object> list && list.Count == 0)))
+                return null;
+            SaveJson.RequireFields(data, "version", "crew_id", "turn_count", "summary", "recent", "pending", "events");
+            if (!(data["version"] is long version) || version != MemorySnapshot.CurrentVersion ||
+                !(data["turn_count"] is long turns) || !(data["events"] is List<object> items))
+                throw new InvalidDataException("未知记忆格式");
+            var snapshot = new MemorySnapshot
+            {
+                CrewId = (string)data["crew_id"], TurnCount = checked((int)turns),
+                Summary = (string)data["summary"],
+                Recent = SaveJson.RequiredStrings(data["recent"]), Pending = SaveJson.RequiredStrings(data["pending"])
+            };
+            foreach (var item in items)
+            {
+                if (!(item is Dictionary<string, object> e) || e.Count != 4 ||
+                    !DateTime.TryParseExact((string)e["utc"], "O", CultureInfo.InvariantCulture,
+                        DateTimeStyles.RoundtripKind, out var utc) || utc.Kind != DateTimeKind.Utc ||
+                    !(e["importance"] is double || e["importance"] is long))
+                    throw new InvalidDataException("记忆事件格式错误");
+                snapshot.Events.Add(new MemoryEvent((string)e["kind"], (string)e["text"],
+                    SaveJson.GetFloat(e, "importance", 0, 1)) { Time = utc });
             }
-        }
-
-        /// <summary>RoleId（DATA_MODELS §6）；M0 初始船员统一 deckhand，P2 由船员系统接管维护。</summary>
-        private static string RoleFor()
-        {
-            return RoleDeckhand;
-        }
-
-        /// <summary>CultureId（DATA_MODELS §6）；M0 初始船员固定 eng，P2 由船员系统接管维护。</summary>
-        private static string CultureFor()
-        {
-            return CultureEng;
-        }
-
-        private static List<object> ToList(List<string> source)
-        {
-            var list = new List<object>();
-            if (source != null)
-                foreach (var s in source) list.Add(s);
-            return list;
-        }
-
-        private static List<string> ReadStringList(Dictionary<string, object> json, string key)
-        {
-            var result = new List<string>();
-            if (json == null || !json.TryGetValue(key, out object v) || !(v is List<object> list)) return result;
-            foreach (var o in list) result.Add(Convert.ToString(o));
-            return result;
+            return snapshot;
         }
     }
 }

@@ -1,26 +1,3 @@
-﻿// ============================================================
-// HarborArtInstaller —— 港口场景 CC0 资产美化安装器（P1C-U2）
-//
-// 归属：Editor 工具（场景美术搭建职责，见 DEVELOPMENT_STANDARDS §1）
-// 菜单：Tools > Whalebone > Install Harbor Art (占位美化, 幂等)
-//
-// 职责：
-//   1. 用 Quaternius CC0 资产（FBX 船/人形）替换灰盒几何体
-//   2. 植被/岩石用内置几何体 + URP 纯色材质（Blender 缺失的降级方案）
-//   3. 全代码重建 InitialHarbor 场景（绝不手写场景 YAML——D1 fileID 重复教训）
-//   4. 幂等：重复执行先清旧产物再重建；不触碰 Assets/Scripts/ 任何逻辑代码
-//
-// 素材来源（全部 CC0，详见 Art/Placeholder/PH_ASSET_SOURCES.md）：
-//   - ph_ship_fishing.fbx / ph_crew_male.fbx ← Quaternius（CC0 1.0）
-//   - 其余 ← Unity 内置几何体 + 自写 URP 材质
-//
-// 设计决策：
-//   - fbx 实例统一覆盖占位材质（船=船体棕、人=亚麻色），避免贴图引用断裂显示粉红
-//   - 椰树 = 圆柱树干 + 扁 Cube 叶冠（4 片斜插）；岩石 = 压扁球体；草丛/花 = 小几何体
-//   - 天空 = Procedural Skybox（纯代码创建，零下载）；海 = 半透明蓝 URP Lit
-//   - CameraFollow 保留运行时自动 Find("ph_ship_fishing") 的绑定方式
-// ============================================================
-
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -31,143 +8,77 @@ using UnityEngine.UI;
 
 namespace Whalebone.EditorTools
 {
-    /// <summary>
-    /// 初始环境场景（圣玛格丽特港）CC0 资产美化安装器。菜单：Tools > Whalebone > Install Harbor Art (占位美化, 幂等)
-    /// </summary>
-    [InitializeOnLoad]
-    public static class HarborArtInstaller
+    /// <summary>旧占位样板仅用于对照。每次生成都使用独立目录，绝不重写手工场景。</summary>
+    public sealed class HarborArtInstaller
     {
-        private const string ScenePath = "Assets/Scenes/InitialHarbor.unity";
         private const string ArtRoot = "Assets/Art/Placeholder";
-        private const string MatDir = ArtRoot + "/Materials";
-        private const string PrefabDir = "Assets/Prefabs/Placeholder";
-        private const string FontPath = ArtRoot + "/Fonts/ph_font_noto_sans_cjk_sc.otf";
+        private const string FontPath = "Assets/Resources/Fonts/ph_font_noto_sans_cjk_sc.otf";
+        private readonly string MatDir;
+        private readonly string PrefabDir;
 
+        private HarborArtInstaller(string root)
+        {
+            MatDir = CreateDirectory(root, "Materials");
+            PrefabDir = CreateDirectory(root, "Prefabs");
+        }
         private const string ShipFbx = ArtRoot + "/Models/Ships/ph_ship_fishing.fbx";
         private const string CrewFbx = ArtRoot + "/Models/Crew/ph_crew_male.fbx";
 
-        // 旧几何体 Prefab（被 fbx 替换，清理）
-        private const string LegacyShipPrefab = PrefabDir + "/ph_ship_fishing.prefab";
-        private const string LegacyCrewPrefab = PrefabDir + "/ph_crew_male.prefab";
-        private const string AutoRepairSessionKey = "Whalebone.HarborArtInstaller.AutoRepairAttempted";
-
-        // 世界布局常量（米：海面 y=0；陆地 -Z；码头沿 X；船停码头南侧、船头朝 +Z 面向大海）
         private static readonly Vector3 ShipPos = new Vector3(0f, 0f, -5.2f);
         private const float BeachTopY = 0.28f;      // 沙滩顶面
-        private const float DockTopY = 0.19f;       // 码头平台顶面
 
-        static HarborArtInstaller()
-        {
-            // 资产目录被清理、首次导入中断或旧场景引用失效时，自动修复一次。
-            // 延迟到编辑器空闲后执行，避免在 Unity 正在导入脚本/模型时重建场景。
-            EditorApplication.delayCall += TryAutoRepair;
-            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
-        }
-
-        // ---------------- 入口 ----------------
-
-        [MenuItem("Tools/Whalebone/Install Harbor Art (占位美化, 幂等)")]
+        /// <summary>在独立附加场景中生成旧港口预览。正式场景和构建列表始终保持原状。</summary>
+        [MenuItem("Tools/Whalebone/生成旧港口预览副本")]
         public static void Install()
         {
-            EnsureFolders();
-            DeleteLegacyAssets();
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new System.InvalidOperationException("请先退出 Play");
+            foreach (string path in new[] { ShipFbx, CrewFbx })
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null)
+                    throw new System.IO.FileNotFoundException("缺少模型", path);
 
-            Dictionary<string, Material> mats = CreateMaterials();
-            CreateVegetationPrefabs(mats);
-            // 修复 106 删除事件后 Prefabs/Placeholder 目录为空导致船/人不可见（2026-08-09 统筹）：
-            // 从 FBX 自动生成 Prefab 到 Prefabs/Placeholder/，避免 LoadAssetAtPath 返回 null
-            EnsurePrefabFromFbx(ShipFbx, LegacyShipPrefab);
-            EnsurePrefabFromFbx(CrewFbx, LegacyCrewPrefab);
-
-            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            BuildScene(scene, mats);
-
-            EditorSceneManager.SaveScene(scene, ScenePath);
-            AddToBuildSettings();
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
-
-            Debug.Log("[HarborArtInstaller] 安装完成: " + ScenePath);
-        }
-
-        private static void OnPlayModeStateChanged(PlayModeStateChange state)
-        {
-            if (state == PlayModeStateChange.ExitingPlayMode)
-                EditorApplication.delayCall += TryAutoRepair;
-        }
-
-        private static void TryAutoRepair()
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode ||
-                SessionState.GetBool(AutoRepairSessionKey, false) ||
-                HasRequiredHarborAssets())
-                return;
-
-            SessionState.SetBool(AutoRepairSessionKey, true);
-            Debug.LogWarning("[HarborArtInstaller] 检测到港口船只/水手 Prefab 缺失，自动执行一次港口占位资源安装。");
+            var previous = SceneManager.GetActiveScene();
+            if (string.IsNullOrEmpty(previous.path)) throw new System.InvalidOperationException("请先保存或打开一个场景，避免丢失未命名场景。");
+            var random = Random.state;
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
             try
             {
-                Install();
+                if (SceneManager.GetActiveScene() != scene) SceneManager.SetActiveScene(scene);
+                if (!scene.isLoaded || SceneManager.GetActiveScene() != scene)
+                    throw new System.InvalidOperationException("无法激活空预览场景");
+                string root = CreateDirectory(ArtRoot, "HarborPreview");
+                var previewBuilder = new HarborArtInstaller(root);
+
+                Random.InitState(1675);
+                var mats = previewBuilder.CreateMaterials();
+                previewBuilder.CreateVegetationPrefabs(mats);
+                previewBuilder.BuildScene(scene, mats);
+                string preview = root + "/HarborPreview.unity";
+                if (!EditorSceneManager.SaveScene(scene, preview))
+                    throw new System.IO.IOException("无法保存 " + preview);
+                Debug.Log("[HarborArtInstaller] 预览已保存 " + preview);
             }
-            catch (System.Exception ex)
+            finally
             {
-                Debug.LogError("[HarborArtInstaller] 自动安装失败：" + ex);
+                Random.state = random;
+                SceneManager.SetActiveScene(previous);
+                EditorSceneManager.CloseScene(scene, true);
+
             }
         }
 
-        private static bool HasRequiredHarborAssets()
+        private static string CreateDirectory(string parent, string name)
         {
-            return AssetDatabase.LoadAssetAtPath<GameObject>(LegacyShipPrefab) != null &&
-                   AssetDatabase.LoadAssetAtPath<GameObject>(LegacyCrewPrefab) != null &&
-                   AssetDatabase.LoadAssetAtPath<Material>(MatDir + "/ph_mat_sea.mat") != null;
-        }
-
-        // ---------------- 目录与清理 ----------------
-
-        private static void EnsureFolders()
-        {
-            EnsureFolder("Assets", "Art");
-            EnsureFolder("Assets", "Prefabs");
-            EnsureFolder("Assets/Art", "Placeholder");
-            EnsureFolder("Assets/Art/Placeholder", "Materials");
-            EnsureFolder("Assets/Prefabs", "Placeholder");
-        }
-
-        private static void EnsureFolder(string parent, string child)
-        {
-            if (!AssetDatabase.IsValidFolder(parent))
-            {
-                string grand = parent.Substring(0, parent.LastIndexOf('/'));
-                string leaf = parent.Substring(parent.LastIndexOf('/') + 1);
-                if (grand.Length > 0 && !AssetDatabase.IsValidFolder(grand))
-                    EnsureFolder(grand, leaf);
-                AssetDatabase.CreateFolder(grand.Length == 0 ? "Assets" : grand, leaf);
-            }
-            if (!AssetDatabase.IsValidFolder(parent + "/" + child))
-                AssetDatabase.CreateFolder(parent, child);
-        }
-
-        /// <summary>删除旧产物（幂等重建）：旧场景 + 旧几何体 Prefab。只删本任务已知路径。</summary>
-        private static void DeleteLegacyAssets()
-        {
-            string[] legacy = { ScenePath, LegacyShipPrefab, LegacyCrewPrefab };
-            foreach (string path in legacy)
-            {
-                if (AssetDatabase.LoadAssetAtPath<Object>(path) != null)
-                    AssetDatabase.DeleteAsset(path);
-            }
-            string[] guids = AssetDatabase.FindAssets("ph_mat_", new[] { MatDir });
-            foreach (string g in guids)
-            {
-                string p = AssetDatabase.GUIDToAssetPath(g);
-                if (p.StartsWith(MatDir)) AssetDatabase.DeleteAsset(p);
-            }
-            AssetDatabase.SaveAssets();
+            // Unity 在重名时会分配新目录；始终以实际返回的 GUID 定位。
+            string path = AssetDatabase.GUIDToAssetPath(AssetDatabase.CreateFolder(parent, name));
+            if (string.IsNullOrEmpty(path) || !path.StartsWith(parent + "/"))
+                throw new System.IO.IOException("无法创建预览目录 " + name);
+            return path;
         }
 
         // ---------------- 材质 ----------------
 
-        private static Dictionary<string, Material> CreateMaterials()
+        private Dictionary<string, Material> CreateMaterials()
         {
             var mats = new Dictionary<string, Material>();
             AddLit(mats, "ph_mat_sea", new Color(0.05f, 0.32f, 0.48f, 0.85f), transparent: true);
@@ -186,7 +97,7 @@ namespace Whalebone.EditorTools
             return mats;
         }
 
-        private static void AddLit(Dictionary<string, Material> mats, string name, Color color, bool transparent = false)
+        private void AddLit(Dictionary<string, Material> mats, string name, Color color, bool transparent = false)
         {
             string path = MatDir + "/" + name + ".mat";
             Shader shader = Shader.Find("Universal Render Pipeline/Lit");
@@ -214,7 +125,7 @@ namespace Whalebone.EditorTools
 
         // ---------------- 植被 Prefab（内置几何体降级方案） ----------------
 
-        private static void CreateVegetationPrefabs(Dictionary<string, Material> mats)
+        private void CreateVegetationPrefabs(Dictionary<string, Material> mats)
         {
             // 椰树：圆柱树干 + 4 片斜插扁 Cube 叶冠
             var palm = new GameObject("ph_palm_tree");
@@ -276,7 +187,7 @@ namespace Whalebone.EditorTools
 
         // ---------------- 场景重建 ----------------
 
-        private static void BuildScene(Scene scene, Dictionary<string, Material> mats)
+        private void BuildScene(Scene scene, Dictionary<string, Material> mats)
         {
             // ---- 海面：半透明蓝 ----
             var sea = GameObject.CreatePrimitive(PrimitiveType.Plane);
@@ -375,53 +286,11 @@ namespace Whalebone.EditorTools
             return go;
         }
 
-        /// <summary>从 FBX 生成 Prefab 到 Prefabs/Placeholder/（修复 106 删除后船/人不可见，2026-08-09 统筹）。
-        /// 如果 Prefab 已存在 → 跳过；如果 FBX 不存在 → 打 Error 跳过（避免静默失败）。</summary>
-        private static void EnsurePrefabFromFbx(string fbxPath, string prefabPath)
-        {
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return;
-
-            // 强制导入 FBX（首次打开工程可能没导入完）
-            AssetDatabase.ImportAsset(fbxPath, ImportAssetOptions.ForceUpdate);
-            var fbxAsset = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
-            if (fbxAsset == null)
-            {
-                Debug.LogError("[HarborArtInstaller] EnsurePrefabFromFbx 失败：FBX 资产加载不到 " + fbxPath + "（请手动 Reimport）");
-                return;
-            }
-
-            // 在临时场景实例化 → 保存为 Prefab → 清理
-            var tempScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
-            GameObject instance = null;
-            try
-            {
-                instance = (GameObject)PrefabUtility.InstantiatePrefab(fbxAsset);
-                PrefabUtility.SaveAsPrefabAsset(instance, prefabPath);
-            }
-            finally
-            {
-                if (instance != null) Object.DestroyImmediate(instance);
-                EditorSceneManager.CloseScene(tempScene, true);
-            }
-            Debug.Log("[HarborArtInstaller] 生成 Prefab: " + prefabPath);
-        }
-
         /// <summary>实例化 FBX 模型：按包围盒缩放到目标尺寸、覆盖占位材质、长轴对齐 +Z（船头朝海）。</summary>
         private static GameObject InstantiateModel(string fbxPath, string instanceName, Vector3 position,
             Material overrideMat, float targetLength, float targetHeight)
         {
-            // 优先 Prefab 路径（更稳）；fallback FBX 直接加载
-            string prefabPath = fbxPath
-                .Replace("/Models/Ships/ph_ship_fishing.fbx", "/Prefabs/Placeholder/ph_ship_fishing.prefab")
-                .Replace("/Models/Crew/ph_crew_male.fbx", "/Prefabs/Placeholder/ph_crew_male.prefab")
-                .Replace("/Models/Props/", "/Prefabs/Placeholder/");
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
-            if (prefab == null) prefab = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
-            if (prefab == null)
-            {
-                Debug.LogError("[HarborArtInstaller] 找不到模型资产: " + fbxPath + "（请确认 Unity 已完成素材导入）");
-                return new GameObject(instanceName);
-            }
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
             var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             go.name = instanceName;
             go.transform.position = position;
@@ -446,7 +315,7 @@ namespace Whalebone.EditorTools
             return go;
         }
 
-        private static void PlaceVegetation(Dictionary<string, Material> mats)
+        private void PlaceVegetation(Dictionary<string, Material> mats)
         {
             // 椰树 ×5：沿沙滩边缘
             float[] palmXs = { -15f, -9f, -3f, 3f, 9f };
@@ -496,7 +365,7 @@ namespace Whalebone.EditorTools
         }
 
         /// <summary>灯光/环境光调亮 + Procedural Skybox（加勒比晴空，零下载）。</summary>
-        private static void ConfigureLighting(Scene scene)
+        private void ConfigureLighting(Scene scene)
         {
             var lightGo = new GameObject("Directional Light");
             var light = lightGo.AddComponent<Light>();
@@ -592,21 +461,6 @@ namespace Whalebone.EditorTools
             return text;
         }
 
-        // ---------------- Build Settings ----------------
-
-        /// <summary>幂等追加场景到 Build Settings；若已存在但 guid 过期（场景被重建/删除后 meta 变化）则更新。</summary>
-        private static void AddToBuildSettings()
-        {
-            string guid = AssetDatabase.AssetPathToGUID(ScenePath);
-            var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
-            int idx = scenes.FindIndex(s => s.path == ScenePath);
-            if (idx >= 0 && scenes[idx].guid.ToString() == guid) return;   // 已存在且 guid 一致
-            if (idx >= 0) scenes.RemoveAt(idx);                             // guid 过期 → 移除重加
-            scenes.Add(new EditorBuildSettingsScene(ScenePath, true));
-            EditorBuildSettings.scenes = scenes.ToArray();
-            Debug.Log("[HarborArtInstaller] Build Settings 已更新: " + ScenePath + " guid=" + guid);
-        }
-
         // ---------------- 辅助 ----------------
 
         private static int CountInScene(string name)
@@ -614,7 +468,7 @@ namespace Whalebone.EditorTools
             var all = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None);
             int n = 0;
             foreach (var t in all)
-                if (t.name == name) n++;
+                if (t.gameObject.scene == SceneManager.GetActiveScene() && t.name == name) n++;
             return n;
         }
     }

@@ -25,6 +25,7 @@ namespace Whalebone.Systems.Save
         internal const int SQLITE_DONE = 101;
 
         // 打开标志
+        internal const int SQLITE_OPEN_READONLY = 1;
         internal const int SQLITE_OPEN_READWRITE = 0x00000002;
         internal const int SQLITE_OPEN_CREATE = 0x00000004;
         internal const int SQLITE_OPEN_FULLMUTEX = 0x00010000;
@@ -40,7 +41,7 @@ namespace Whalebone.Systems.Save
         internal const int SQLITE_NULL = 5;
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
-        internal static extern int sqlite3_open_v2(string filename, out IntPtr db, int flags, string vfs);
+        internal static extern int sqlite3_open_v2([MarshalAs(UnmanagedType.LPUTF8Str)] string filename, out IntPtr db, int flags, string vfs);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
         internal static extern int sqlite3_close(IntPtr db);
@@ -49,10 +50,10 @@ namespace Whalebone.Systems.Save
         internal static extern IntPtr sqlite3_errmsg(IntPtr db);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
-        internal static extern int sqlite3_exec(IntPtr db, string sql, IntPtr callback, IntPtr userData, out IntPtr errMsg);
+        internal static extern int sqlite3_exec(IntPtr db, [MarshalAs(UnmanagedType.LPUTF8Str)] string sql, IntPtr callback, IntPtr userData, out IntPtr errMsg);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
-        internal static extern int sqlite3_prepare_v2(IntPtr db, string sql, int nByte, out IntPtr stmt, out IntPtr tail);
+        internal static extern int sqlite3_prepare_v2(IntPtr db, [MarshalAs(UnmanagedType.LPUTF8Str)] string sql, int nByte, out IntPtr stmt, out IntPtr tail);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
         internal static extern int sqlite3_step(IntPtr stmt);
@@ -61,10 +62,10 @@ namespace Whalebone.Systems.Save
         internal static extern int sqlite3_finalize(IntPtr stmt);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
-        internal static extern int sqlite3_bind_text(IntPtr stmt, int index, string value, int n, IntPtr destructor);
+        internal static extern int sqlite3_bind_text(IntPtr stmt, int index, [MarshalAs(UnmanagedType.LPUTF8Str)] string value, int n, IntPtr destructor);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int sqlite3_bind_int(IntPtr stmt, int index, int value);
+        internal static extern int sqlite3_bind_int64(IntPtr stmt, int index, long value);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
         internal static extern int sqlite3_bind_double(IntPtr stmt, int index, double value);
@@ -85,7 +86,7 @@ namespace Whalebone.Systems.Save
         internal static extern IntPtr sqlite3_column_text(IntPtr stmt, int col);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int sqlite3_column_int(IntPtr stmt, int col);
+        internal static extern long sqlite3_column_int64(IntPtr stmt, int col);
 
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
         internal static extern double sqlite3_column_double(IntPtr stmt, int col);
@@ -99,9 +100,21 @@ namespace Whalebone.Systems.Save
         [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
         internal static extern int sqlite3_changes(IntPtr db);
 
+        [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern IntPtr sqlite3_backup_init(IntPtr dest, string destName, IntPtr source, string sourceName);
+
+        [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern int sqlite3_backup_step(IntPtr handle, int pages);
+
+        [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern int sqlite3_backup_finish(IntPtr handle);
+
+        [DllImport("sqlite3", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern void sqlite3_free(IntPtr memory);
+
         internal static string PtrToString(IntPtr ptr)
         {
-            return ptr == IntPtr.Zero ? null : Marshal.PtrToStringAnsi(ptr);
+            return ptr == IntPtr.Zero ? null : Marshal.PtrToStringUTF8(ptr);
         }
     }
 }

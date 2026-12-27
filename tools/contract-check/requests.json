@@ -1,0 +1,14 @@
+[
+  {"name":"basic","valid":true,"body":{"crew_id":"crew_01","player_input":"风向如何？"}},
+  {"name":"snapshot","valid":true,"body":{"crew_id":"crew_02","player_input":"请报“东南风”。\nOver.","persona_snapshot":"[合成样本]"}},
+  {"name":"empty-crew-allowed-by-current-schema","valid":true,"body":{"crew_id":"","player_input":"OK"}},
+  {"name":"missing-crew","valid":false,"body":{"player_input":"起锚"}},
+  {"name":"missing-input","valid":false,"body":{"crew_id":"crew_01"}},
+  {"name":"empty-input","valid":false,"body":{"crew_id":"crew_01","player_input":""}},
+  {"name":"wrong-crew-type","valid":false,"body":{"crew_id":1,"player_input":"起锚"}},
+  {"name":"wrong-input-type","valid":false,"body":{"crew_id":"crew_01","player_input":false}},
+  {"name":"wrong-snapshot-type","valid":false,"body":{"crew_id":"crew_01","player_input":"起锚","persona_snapshot":{}}},
+  {"name":"null-snapshot","valid":false,"body":{"crew_id":"crew_01","player_input":"起锚","persona_snapshot":null}},
+  {"name":"array","valid":false,"body":[]},
+  {"name":"null","valid":false,"body":null}
+]

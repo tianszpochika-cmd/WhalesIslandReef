@@ -1,0 +1,95 @@
+damage-seed  13
+  MainMenu state + single controller/input
+  InitialHarbor state + single controller/input
+  no free repair or salvage on intact ship
+  board dismissed without pause
+  correct port santa_margarita
+  trader rig and apron santa_margarita
+  repair limited to town
+  settled sugar 10 purse=361
+  board and take helm santa_margarita
+  condition met at 33016 / 60 hp / 0 kg
+  waited for gale in port with 180 kg, no damage at anchor
+  branch checkpoint
+  no Unity error
+
+damage-patch  10
+  MainMenu state + single controller/input
+  InitialHarbor state + single controller/input
+  registered boat with sugar
+  condition met at 33324 / 0 hp / 0 kg
+  starboard breach on real pier at 3811 mm/s
+  able to stop against pier
+  patch first
+  patch started
+  saved with work in progress
+  no Unity error
+
+damage-seal  10
+  MainMenu state + single controller/input
+  English from settings
+  InitialHarbor state + single controller/input
+  patch resumed from saved step
+  condition met at 33762 / 0 hp / 540 kg
+  sealed hold ready for pump
+  pump started
+  condition met at 34042 / 0 hp / 0 kg
+  patch does not credit hull or money, cargo retained
+  no Unity error
+
+damage-sink  20
+  MainMenu state + single controller/input
+  restored Chinese from settings
+  InitialHarbor state + single controller/input
+  registered boat with sugar
+  condition met at 33324 / 0 hp / 0 kg
+  starboard breach on real pier at 3812 mm/s
+  able to stop against pier
+  patch first
+  condition met at 34154 / 0 hp / 1020 kg
+  more than 25 degrees, before loss
+  condition met at 34500 / 0 hp / 1440 kg
+  deck parcel slides to starboard above 25 degrees
+  condition met at 34950 / 0 hp / 1980 kg
+  one unit lost before wreck
+  condition met at 35300 / 0 hp / 2562 kg
+  wreck held, no cash reset
+  wreck notice can close
+  no hidden movement after sinking
+  ship settles below the surface and the camera stays with drifting cargo
+  no Unity error
+
+damage-tow  10
+  MainMenu state + single controller/input
+  English from settings
+  InitialHarbor state + single controller/input
+  wreck survived restart
+  InitialHarbor state + single controller/input
+  towed to port, no free repair or cargo
+  one rescue memory for the surviving sailor
+  log labels fit, clock paused
+  all purchase costs charged once
+  no Unity error
+
+damage-salvage  14
+  MainMenu state + single controller/input
+  restored Chinese from settings
+  InitialHarbor state + single controller/input
+  debris survived tow
+  condition met at 35844 / 0 hp / 0 kg
+  rowed back to within 12 m of debris
+  marked lot visible within recovery range
+  salvage in progress
+  condition met at 36148 / 0 hp / 0 kg
+  salvage in progress
+  condition met at 36375 / 0 hp / 0 kg
+  no cargo display after recovery
+  all cargo recovered once
+  no Unity error
+
+damage-finish  5
+  MainMenu state + single controller/input
+  InitialHarbor state + single controller/input
+  recovered cargo persists
+  log labels fit, clock paused
+  no Unity error

@@ -1,56 +1,50 @@
-# ============================================================
-# rebuild_agentcore_links.ps1 —— 重建 AgentCore → Unity Assets 硬链接
-#
-# 用途：
-#   git checkout / clone 后，Assets/Scripts/Agent/AgentCore/ 下的文件
-#   可能被 Git 重建为独立副本（硬链接失效），导致与 game/AgentCore/
-#   产生双份漂移。运行本脚本删除 Unity 侧副本并重建 NTFS 硬链接。
-#
-# 用法（仓库根目录）：
-#   powershell -ExecutionPolicy Bypass -File tools/rebuild_agentcore_links.ps1
-#
-# 注意：
-#   - 只在硬链接失效时执行（正常开发不用跑）
-#   - 会删除 Unity 侧副本（内容与 AgentCore 相同，安全）
-# ============================================================
+﻿# A02-03 维护源为 game/AgentCore。全部文件核对成功后才可显式恢复硬链接。
+[CmdletBinding()]
+param([switch]$Link)
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$source = Join-Path $root 'game/AgentCore'
+$mirror = Join-Path $root 'game/Assets/Scripts/Agent/AgentCore'
+$names = @(Get-ChildItem -LiteralPath $source,$mirror -File -Filter '*.cs' |
+    Select-Object -ExpandProperty Name | Sort-Object -Unique)
+if (!$names.Count) { throw '未找到 AgentCore 源码' }
 
-$RepoRoot   = Split-Path -Parent $PSScriptRoot
-$SrcDir     = Join-Path $RepoRoot "game\AgentCore"
-$DstDir     = Join-Path $RepoRoot "game\Assets\Scripts\Agent\AgentCore"
-
-$files = @(
-  "AgentCoreTests.cs", "AgentMemory.cs", "AgentModels.cs",
-  "Bootstrap.cs", "CrewAgent.cs", "DialogueSession.cs",
-  "LLMClient.cs", "MutinyMonitor.cs"
-)
-
-if (!(Test-Path $SrcDir)) { Write-Error "源目录不存在: $SrcDir"; exit 1 }
-New-Item -ItemType Directory -Force -Path $DstDir | Out-Null
-
-$rebuilt = 0
-foreach ($f in $files) {
-  $src = Join-Path $SrcDir $f
-  $dst = Join-Path $DstDir $f
-  if (!(Test-Path $src)) { Write-Warning "跳过（源缺失）: $f"; continue }
-
-  # 已是硬链接（LinkCount>=2 且指向同一文件）→ 跳过
-  $item = Get-Item $dst -ErrorAction SilentlyContinue
-  if ($item -and $item.LinkType -eq "HardLink") {
-    Write-Output "OK（已是硬链接）: $f"
-    continue
-  }
-
-  # 删除旧副本（普通文件或失效链接）
-  if ($item) { Remove-Item $dst -Force }
-  New-Item -ItemType HardLink -Path $dst -Target $src | Out-Null
-  Write-Output "REBUILT: $f"
-  $rebuilt++
+$copies = @()
+foreach ($name in $names) {
+    $a = Get-Item -LiteralPath (Join-Path $source $name)
+    $b = Get-Item -LiteralPath (Join-Path $mirror $name)
+    if (($a.Attributes -bor $b.Attributes) -band [IO.FileAttributes]::ReparsePoint) {
+        throw "拒绝符号链接 $name"
+    }
+    $hash = (Get-FileHash -LiteralPath $a.FullName).Hash
+    if ($hash -ne (Get-FileHash -LiteralPath $b.FullName).Hash) {
+        throw "分叉，未同步 $name"
+    }
+    # 文件可能与无关副本存在硬链接。按文件身份核对实际配对。
+    $kind = python -c 'import os,sys; print("linked" if os.path.samefile(*sys.argv[1:]) else "copy")' $a.FullName $b.FullName
+    if ($LASTEXITCODE -ne 0) { throw "无法检查文件身份 $name" }
+    Write-Output "$kind $name"
+    if ($kind -eq 'copy') {
+        $copies += [pscustomobject]@{Source=$a.FullName; Target=$b.FullName; Hash=$hash}
+    }
 }
-
-Write-Output ""
-Write-Output "完成。重建 $rebuilt 个硬链接。"
-if ($rebuilt -gt 0) {
-  Write-Output "提醒：unity 侧 .meta 文件由 Unity 首次导入时自动生成。"
+if (!$Link) { return }
+foreach ($pair in $copies) {
+    $temp = $pair.Target + '.' + [guid]::NewGuid()
+    $backup = "$temp.original"
+    New-Item -ItemType HardLink -Path $temp -Target $pair.Source | Out-Null
+    try {
+        if ((Get-FileHash -LiteralPath $temp).Hash -ne $pair.Hash -or
+            (Get-FileHash -LiteralPath $pair.Target).Hash -ne $pair.Hash) {
+            throw "文件已变化，停止 $($pair.Target)"
+        }
+        [IO.File]::Replace($temp, $pair.Target, $backup)
+        if ((Get-FileHash -LiteralPath $backup).Hash -ne $pair.Hash) {
+            throw "并发修改，保留旧副本 $backup"
+        }
+        Remove-Item -LiteralPath $backup
+    } finally {
+        if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp }
+    }
 }
